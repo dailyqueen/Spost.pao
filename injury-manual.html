@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือการเฝ้าระวังการบาดเจ็บและการฟื้นฟูคืนสู่สนาม (Injuries & RTP) | นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #0f2557;
+      --accent: #059669;
+      --gold: #d97706;
+      --crimson: #b91c1c;
+      --bg: #e2e8f0;
+      --text: #111827;
+      --border: #94a3b8;
+      --sarabun: 'TH Sarabun New', 'TH SarabunPSK', 'Sarabun', sans-serif;
+    }
+
+    * { box-sizing: border-box; font-family: var(--sarabun); }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sarabun);
+      font-size: 16pt;
+      line-height: 1.4;
+    }
+
+    /* Floating Toolbar (No-Print) */
+    .manual-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #0b1b3d 0%, #991b1b 100%);
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+    }
+
+    .manual-toolbar-title { font-size: 16pt; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .manual-toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .tbtn, .tbtn-select {
+      font-family: var(--sarabun);
+      font-size: 14pt;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .tbtn-back { background: rgba(255,255,255,0.16); color: #fff; }
+    .tbtn-back:hover { background: rgba(255,255,255,0.26); }
+    .tbtn-select { background: rgba(255,255,255,0.95); color: #0f172a; padding: 6px 10px; }
+    .tbtn-word { background: #0284c7; color: #fff; }
+    .tbtn-word:hover { background: #0369a1; }
+    .tbtn-print { background: #059669; color: #fff; }
+    .tbtn-print:hover { background: #047857; }
+
+    .quick-toc-bar {
+      background: #fff;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      font-size: 13.5pt;
+    }
+    .quick-toc-bar a {
+      color: var(--primary);
+      text-decoration: none;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: #eff6ff;
+      font-weight: 700;
+    }
+    .quick-toc-bar a:hover { background: var(--primary); color: #fff; }
+
+    .book-wrap {
+      margin: 22px auto 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      padding: 0 16px;
+    }
+
+    /* A4 Portrait Sheet */
+    .page-sheet {
+      background: #fff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 1.5cm 2cm 2cm 3cm; /* ซ้าย 3 ซม., ขวา 2 ซม., บน 1.5 ซม., ล่าง 2 ซม. */
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+      position: relative;
+      page-break-before: always;
+      break-before: page;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page-sheet:first-child { page-break-before: auto; break-before: auto; }
+    .page-sheet:last-child { page-break-after: auto; break-after: auto; }
+
+    /* A4 Landscape Sheet */
+    .page-sheet.landscape-sheet {
+      page: landscape_page;
+      width: 297mm;
+      min-height: 210mm;
+      padding: 1.5cm 2cm 2cm 3cm;
+    }
+
+    /* ================= COVER PAGE ================= */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-top: 10px solid var(--primary);
+      border-bottom: 10px solid var(--gold);
+    }
+
+    .cover-frame {
+      border: 2pt double var(--primary);
+      padding: 14mm 10mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-logo { width: 40mm; height: 40mm; margin: 2mm auto 6mm; }
+
+    .cover-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 4pt 18pt;
+      border-radius: 999px;
+      font-size: 16pt;
+      font-weight: 700;
+      margin-bottom: 10pt;
+    }
+
+    .cover-title {
+      font-size: 24pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.3;
+      margin: 6pt 0 8pt;
+    }
+
+    .cover-subtitle {
+      font-size: 17.5pt;
+      font-weight: 700;
+      color: var(--crimson);
+      margin: 0 0 10pt;
+    }
+
+    .cover-desc { font-size: 16pt; color: #334155; max-width: 142mm; margin: 0 auto; }
+
+    .cover-divider {
+      width: 90mm;
+      height: 2.5pt;
+      background: linear-gradient(90deg, var(--primary), var(--crimson), var(--accent), var(--gold));
+      margin: 12pt auto;
+      border-radius: 999px;
+    }
+
+    .cover-author-box {
+      margin-top: 10pt;
+      padding: 10pt 18pt;
+      border: 1pt solid #cbd5e1;
+      border-radius: 8pt;
+      background: #ffffff;
+      width: 100%;
+    }
+    .cover-author-box .by-label { font-size: 15.5pt; color: #475569; }
+    .cover-author-box .author-name { font-size: 21pt; font-weight: 700; color: var(--primary-dark); margin: 2pt 0; }
+    .cover-author-box .author-role { font-size: 16.5pt; font-weight: 700; color: #059669; }
+
+    .cover-footer { margin-top: 12pt; font-size: 16.5pt; font-weight: 700; color: #0f172a; line-height: 1.42; }
+
+    /* ================= TYPOGRAPHY ================= */
+    h1.doc-heading {
+      text-align: center;
+      font-size: 22pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0 0 11pt;
+      padding-bottom: 4pt;
+      border-bottom: 1.5pt solid var(--primary);
+    }
+    h2.sec-heading { font-size: 18pt; font-weight: 700; color: var(--primary); margin: 11pt 0 5pt; page-break-after: avoid; }
+    p { margin: 0 0 6pt; text-align: justify; }
+    p.indent { text-indent: 2.5cm; }
+    ul, ol { margin: 3pt 0 7pt; padding-left: 1.15cm; }
+    li { margin-bottom: 2.5pt; text-align: justify; }
+
+    .toc-row { display: flex; align-items: baseline; margin-bottom: 4.5pt; font-size: 16pt; }
+    .toc-row.toc-main { font-weight: 700; margin-top: 5pt; }
+    .toc-row.toc-sub { padding-left: 11mm; font-weight: 400; }
+    .toc-dots { flex: 1; border-bottom: 1pt dotted #64748b; margin: 0 6pt; }
+
+    .info-box {
+      border: 1pt solid #93c5fd;
+      border-left: 4pt solid var(--primary);
+      background: #eff6ff;
+      padding: 7pt 11pt;
+      border-radius: 4pt;
+      margin: 7pt 0 9pt;
+      page-break-inside: avoid;
+    }
+    .warn-box {
+      border: 1pt solid #fca5a5;
+      border-left: 4pt solid #dc2626;
+      background: #fef2f2;
+      padding: 7pt 11pt;
+      border-radius: 4pt;
+      margin: 7pt 0 9pt;
+      page-break-inside: avoid;
+    }
+
+    .step-card {
+      border: 0.75pt solid #cbd5e1;
+      border-radius: 6pt;
+      padding: 8pt 11pt;
+      margin-bottom: 10pt;
+      page-break-inside: avoid;
+    }
+    .step-card-header {
+      background: #f1f5f9;
+      margin: -8pt -11pt 7pt;
+      padding: 5.5pt 11pt;
+      border-bottom: 0.75pt solid #cbd5e1;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 16.5pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tag-pill { font-size: 13pt; background: var(--crimson); color: #fff; padding: 1pt 9pt; border-radius: 999px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+
+    .web-figure {
+      margin: 7pt auto 8pt;
+      padding: 6pt;
+      border: 1pt solid #94a3b8;
+      border-radius: 6pt;
+      background: #f8fafc;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .web-figure img {
+      width: 100%;
+      max-height: 98mm;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+      border: 0.5pt solid #cbd5e1;
+      border-radius: 4pt;
+      background: #fff;
+    }
+    .web-figure.diagram img { width: auto; max-width: 100%; max-height: 66mm; border: none; }
+    .web-figure figcaption { margin-top: 5pt; font-size: 14pt; font-weight: 700; color: #1e3a8a; }
+
+    .table-caption { font-weight: 700; margin: 8pt 0 4pt; color: var(--primary-dark); font-size: 15.5pt; page-break-after: avoid; }
+
+    table.norm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8pt;
+      margin-bottom: 10pt;
+      page-break-inside: avoid;
+    }
+    table.norm-table th, table.norm-table td { border: 0.75pt solid #334155; padding: 3.5pt 5pt; text-align: center; vertical-align: middle; }
+    table.norm-table th { background: #1e3a8a; color: #fff; font-weight: 700; }
+    table.norm-table tbody tr:nth-child(even) { background: #f8fafc; }
+    table.norm-table td.left { text-align: left; }
+
+    .col-vg { background: #dcfce7 !important; font-weight: 700; color: #14532d; }
+    .col-g  { background: #dbeafe !important; color: #1e3a8a; }
+    .col-f  { background: #fef9c3 !important; color: #713f12; }
+    .col-vl { background: #fee2e2 !important; font-weight: 700; color: #7f1d1d; }
+
+    .bib-item { padding-left: 1.5cm; text-indent: -1.5cm; margin-bottom: 7pt; text-align: justify; }
+    .sign-right { margin-top: 22pt; margin-left: 48%; text-align: center; }
+
+    .page-num-footer {
+      position: absolute;
+      bottom: 8mm;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 13.5pt;
+      color: #475569;
+    }
+
+    table.field-sheet { font-size: 13pt; table-layout: fixed; }
+    table.field-sheet td { height: 21pt; }
+
+    .landscape-badge {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: 999px;
+      font-size: 12.5pt;
+      font-weight: 700;
+      padding: 1pt 10pt;
+      margin-bottom: 6pt;
+    }
+
+    @media (max-width: 1160px) { .page-sheet.landscape-sheet { width: 100%; min-height: auto; overflow-x: auto; } }
+    @media (max-width: 860px) {
+      .book-wrap { margin: 10px; padding: 0 8px; }
+      .page-sheet { width: 100%; min-height: auto; padding: 18px; }
+      table.norm-table { font-size: 12pt; }
+    }
+
+    @page { size: A4 portrait; margin: 1.5cm 2cm 2cm 3cm; }
+    @page landscape_page { size: A4 landscape; margin: 1.5cm 2cm 2cm 3cm; }
+
+    @media print {
+      body { background: #fff !important; }
+      .manual-toolbar, .quick-toc-bar, .no-print { display: none !important; }
+      .book-wrap { margin: 0 !important; padding: 0 !important; gap: 0 !important; display: block !important; }
+      .page-sheet, .page-sheet.landscape-sheet {
+        width: auto !important; min-height: auto !important; padding: 0 !important;
+        box-shadow: none !important; margin: 0 !important;
+      }
+      .cover-page { min-height: 260mm !important; }
+      .page-num-footer { display: none !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- School Emblem SVG (TH Sarabun) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="skp-logo" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#1e3a8a" stroke-width="5"/>
+        <circle cx="100" cy="100" r="64" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
+        <path id="topArcI" d="M 24,100 A 76,76 0 1,1 176,100" fill="none"/>
+        <path id="botArcI" d="M 22,102 A 78,78 0 0,0 178,102" fill="none"/>
+        <text font-size="14" font-weight="700" fill="#1e3a8a" font-family="TH Sarabun New, TH SarabunPSK, Sarabun, sans-serif">
+          <textPath href="#topArcI" startOffset="50%" text-anchor="middle">โรงเรียนอบจ.สงขลาพิทยานุสรณ์</textPath>
+        </text>
+        <text font-size="13" font-weight="700" fill="#1e3a8a" font-family="TH Sarabun New, TH SarabunPSK, Sarabun, sans-serif">
+          <textPath href="#botArcI" startOffset="50%" text-anchor="middle">องค์การบริหารส่วนจังหวัดสงขลา</textPath>
+        </text>
+        <circle cx="20" cy="100" r="4" fill="#1e3a8a"/>
+        <circle cx="180" cy="100" r="4" fill="#1e3a8a"/>
+        <path d="M 55,122 C 42,100 44,75 56,58 C 52,78 55,100 62,118 Z" fill="#059669"/>
+        <path d="M 145,122 C 158,100 156,75 144,58 C 148,78 145,100 138,118 Z" fill="#059669"/>
+        <path d="M 65,86 L 100,56 L 135,86" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 76,86 L 100,66 L 124,86" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="100" cy="96" rx="18" ry="8" fill="#f59e0b"/>
+        <path d="M 80,104 Q 100,114 120,104 L 112,116 L 88,116 Z" fill="#d97706"/>
+        <rect x="91" y="116" width="18" height="5" rx="2" fill="#b45309"/>
+        <path d="M 72,128 Q 86,124 100,128 T 128,128" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 78,136 Q 90,132 100,136 T 122,136" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 85,144 Q 93,141 100,144 T 115,144" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Toolbar -->
+  <div class="manual-toolbar">
+    <div class="manual-toolbar-title">
+      <span>🩹 คู่มือการเฝ้าระวังการบาดเจ็บและการฟื้นฟูคืนสู่สนาม (RTP) — โรงเรียนอบจ.สงขลาพิทยานุสรณ์</span>
+    </div>
+    <div class="manual-toolbar-actions">
+      <a href="index.html" class="tbtn tbtn-back">← กลับหน้าหลักระบบ</a>
+      <select class="tbtn-select" onchange="if(this.value) location.href=this.value" aria-label="สลับคู่มือวิชาการทั้ง ๖ หมวด">
+        <option value="">📚 สลับดูคู่มือทั้ง ๖ หมวด...</option>
+        <option value="manual.html">📘 ๑. คู่มือสมรรถภาพทางกาย (DPE)</option>
+        <option value="fitdays-manual.html">📙 ๒. คู่มือองค์ประกอบร่างกาย (Fitdays)</option>
+        <option value="nutrition-manual.html">📗 ๓. คู่มือโภชนาการนักกีฬา (กรมอนามัย)</option>
+        <option value="psychology-manual.html">💜 ๔. คู่มือจิตวิทยาการกีฬา &amp; RPE</option>
+        <option value="injury-manual.html" selected>❤️ ๕. คู่มือการบาดเจ็บ &amp; ฟื้นฟู (RTP)</option>
+        <option value="gym-manual.html">🏋️ ๖. คู่มือห้องออกกำลังกาย &amp; PM</option>
+      </select>
+      <button type="button" class="tbtn tbtn-word" onclick="exportInjuryManualToWord()">📝 ส่งออก Word (.doc)</button>
+      <button type="button" class="tbtn tbtn-print" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF (A4)</button>
+    </div>
+  </div>
+
+  <!-- Quick Jump Nav -->
+  <nav class="quick-toc-bar">
+    <a href="#cover">หน้าปก</a>
+    <a href="#preface">คำนำ</a>
+    <a href="#toc">สารบัญ</a>
+    <a href="#ch1">บทที่ ๑ หลักปฐมพยาบาล &amp; RTP ๔ ระยะ</a>
+    <a href="#ch2">บทที่ ๒ ขั้นตอนบันทึกบนเว็บจริง</a>
+    <a href="#ch3">บทที่ ๓ เกณฑ์คัดกรอง &amp; ผ่านด่าน RTP</a>
+    <a href="#bib">บรรณานุกรม</a>
+    <a href="#appendix">ภาคผนวก (แบบบันทึกแนวนอน A4)</a>
+  </nav>
+
+  <main class="book-wrap" id="injuryManualDoc">
+
+    <!-- ==================== หน้าปก ==================== -->
+    <section class="page-sheet cover-page" id="cover">
+      <div class="cover-frame">
+        <div>
+          <div class="cover-logo" id="coverLogoSlot">
+            <svg width="100%" height="100%"><use href="#skp-logo"/></svg>
+          </div>
+          <div class="cover-badge">เอกสารวิชาการงานพัฒนาการกีฬา (ฝ่ายกีฬา)</div>
+          <div class="cover-title">คู่มือการเฝ้าระวังการบาดเจ็บและการฟื้นฟู<br/>คืนสู่สนาม (Injuries &amp; Return to Play)</div>
+          <div class="cover-subtitle">หลักปฐมพยาบาลฉุกเฉิน ระดับความรุนแรง และกระบวนการฟื้นฟู RTP ๔ ระยะ</div>
+          <div class="cover-divider"></div>
+          <div class="cover-desc">
+            สำหรับนักกีฬาโรงเรียน ๖ ชนิดกีฬา นักเรียนระดับชั้นมัธยมศึกษาปีที่ ๑ – ๖<br/>
+            และบุคลากรในสถานศึกษา โรงเรียนอบจ.สงขลาพิทยานุสรณ์<br/>
+            (พร้อมภาพหน้าจอประกอบขั้นตอนการบันทึกและติดตามสถานะ RTP จากเว็บไซต์จริง)
+          </div>
+        </div>
+
+        <div style="width:100%">
+          <div class="cover-author-box">
+            <div class="by-label">จัดทำโดย</div>
+            <div class="author-name">นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</div>
+            <div class="author-role">ผู้ช่วยนักพัฒนาการกีฬา</div>
+          </div>
+
+          <div class="cover-footer">
+            งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ<br/>
+            โรงเรียนอบจ.สงขลาพิทยานุสรณ์ สังกัดองค์การบริหารส่วนจังหวัดสงขลา<br/>
+            ปีการศึกษา ๒๕๖๙
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== คำนำ ==================== -->
+    <section class="page-sheet" id="preface">
+      <h1 class="doc-heading">คำนำ</h1>
+      <p class="indent">
+        การบาดเจ็บทางการกีฬาเป็นเหตุการณ์ที่อาจเกิดขึ้นได้ทั้งในระหว่างการฝึกซ้อมและแข่งขัน หากขาดการปฐมพยาบาลเบื้องต้นที่ถูกต้อง การคัดกรองระดับความรุนแรงที่ชัดเจน หรือเร่งรีบให้นักกีฬากลับลงสนามก่อนเนื้อเยื่อจะฟื้นตัวสมบูรณ์ ย่อมนำไปสู่การบาดเจ็บซ้ำเรื้อรังและกระทบต่ออนาคตทางการกีฬาของนักเรียนโดยตรง
+      </p>
+      <p class="indent">
+        <strong>คู่มือการเฝ้าระวังการบาดเจ็บและการฟื้นฟูคืนสู่สนาม (Injuries &amp; Return to Play)</strong> ฉบับนี้ จัดทำขึ้นเพื่อใช้เป็นแนวทางปฏิบัติมาตรฐานของงานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ โรงเรียนอบจ.สงขลาพิทยานุสรณ์ โดยรวบรวมหลักการปฐมพยาบาลฉุกเฉินตามแนวทางสากล <strong>R.I.C.E. และ P.E.A.C.E. &amp; L.O.V.E.</strong> การจำแนกระดับความรุนแรง ๓ ระดับ กระบวนการฟื้นฟูคืนสู่สนาม ๔ ระยะ (Rest → Rehab → Light Training → Full Return) ขั้นตอนการบันทึกและอัปเดตสถานะบนเว็บไซต์จริงพร้อมภาพหน้าจอประกอบ ตลอดจนแนวทางคัดกรองอาการบาดเจ็บที่พบบ่อยใน ๖ ชนิดกีฬา
+      </p>
+      <p class="indent">
+        ผู้จัดทำหวังเป็นอย่างยิ่งว่า คู่มือฉบับนี้จะช่วยเสริมสร้างมาตรฐานความปลอดภัยทางการกีฬา ช่วยให้ผู้ฝึกสอนและเจ้าหน้าที่สามารถดูแลและส่งต่อนักกีฬาบาดเจ็บได้อย่างถูกต้อง แม่นยำ และปลอดภัยสูงสุด
+      </p>
+
+      <div class="sign-right">
+        <div style="margin-bottom:18pt"></div>
+        <div><strong>นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</strong></div>
+        <div>ผู้ช่วยนักพัฒนาการกีฬา</div>
+        <div>งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ</div>
+        <div>โรงเรียนอบจ.สงขลาพิทยานุสรณ์</div>
+        <div>ปีการศึกษา ๒๕๖๙</div>
+      </div>
+
+      <div class="page-num-footer">- ก -</div>
+    </section>
+
+    <!-- ==================== สารบัญ ==================== -->
+    <section class="page-sheet" id="toc">
+      <h1 class="doc-heading">สารบัญ</h1>
+
+      <div class="toc-row toc-main"><span>คำนำ</span><span class="toc-dots"></span><span>ก</span></div>
+      <div class="toc-row toc-main"><span>สารบัญ</span><span class="toc-dots"></span><span>ข</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๑ หลักการปฐมพยาบาลฉุกเฉินและกระบวนการฟื้นฟูคืนสู่สนาม (RTP)</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๑ ขั้นตอนการฟื้นฟูคืนสู่สนาม ๔ ระยะ (Return to Play Protocol)</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๒ หลักปฐมพยาบาลเบื้องต้น R.I.C.E. และ P.E.A.C.E. &amp; L.O.V.E.</span><span class="toc-dots"></span><span>๒</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๒ ขั้นตอนการบันทึกทะเบียนบาดเจ็บและอัปเดตสถานะ RTP บนเว็บไซต์จริง</span><span class="toc-dots"></span><span>๓</span></div>
+      <div class="toc-row toc-sub"><span>๒.๑ ขั้นตอนที่ ๑ การขึ้นทะเบียนผู้บาดเจ็บในเมนู "ทะเบียนบาดเจ็บ &amp; ฟื้นฟู (RTP)"</span><span class="toc-dots"></span><span>๓</span></div>
+      <div class="toc-row toc-sub"><span>๒.๒ ขั้นตอนที่ ๒ การติดตามสถานะและเลื่อนขั้น RTP ด้วยปุ่ม "ขั้นต่อไป"</span><span class="toc-dots"></span><span>๔</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๓ เกณฑ์คัดกรองระดับความรุนแรง แนวทางดูแล ๖ ชนิดกีฬา และเกณฑ์ผ่านด่าน RTP</span><span class="toc-dots"></span><span>๕</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๑ เกณฑ์จำแนกระดับความรุนแรงของการบาดเจ็บ ๓ ระดับ</span><span class="toc-dots"></span><span>๕</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๒ อาการบาดเจ็บที่พบบ่อยใน ๖ ชนิดกีฬาและแนวทางปฐมพยาบาลเบื้องต้น</span><span class="toc-dots"></span><span>๖</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๓ เกณฑ์ตรวจสอบความพร้อมก่อนผ่านด่านกลับลงสนาม (RTP Clearance)</span><span class="toc-dots"></span><span>๗</span></div>
+
+      <div class="toc-row toc-main"><span>บรรณานุกรม</span><span class="toc-dots"></span><span>๘</span></div>
+      <div class="toc-row toc-main"><span>ภาคผนวก : แบบบันทึกทะเบียนการบาดเจ็บและติดตามสถานะ RTP (แนวนอน A4)</span><span class="toc-dots"></span><span>๙</span></div>
+
+      <div class="page-num-footer">- ข -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๑ (หน้า ๑) ==================== -->
+    <section class="page-sheet" id="ch1">
+      <h1 class="doc-heading">บทที่ ๑<br/>หลักการปฐมพยาบาลฉุกเฉินและกระบวนการฟื้นฟูคืนสู่สนาม (RTP)</h1>
+
+      <h2 class="sec-heading">๑.๑ ขั้นตอนการฟื้นฟูคืนสู่สนาม ๔ ระยะ (Return to Play Protocol)</h2>
+      <p class="indent">
+        <strong>กระบวนการฟื้นฟูคืนสู่สนาม (Return to Play : RTP)</strong> คือ แนวทางที่เป็นลำดับขั้นในการนำนักกีฬาที่ได้รับบาดเจ็บกลับเข้าสู่การฝึกซ้อมและแข่งขันอย่างปลอดภัย โดยมีหลักการสำคัญว่า <em>"ต้องไม่ข้ามขั้นตอน และต้องไม่มีอาการปวดหรือบวมกำเริบหลังผ่านการทดสอบในระยะก่อนหน้า"</em> ในระบบฐานข้อมูลโรงเรียนอบจ.สงขลาพิทยานุสรณ์ แบ่งสถานะ RTP เป็น <strong>๔ ระยะชัดเจน</strong> ดังภาพที่ ๑.๑
+      </p>
+
+      <figure class="web-figure diagram">
+        <img src="assets/injury-manual/injury_rtp_stages.jpg" alt="แผนภาพขั้นตอนการฟื้นฟูคืนสู่สนาม 4 ระยะ (Rest, Rehab, Light Training, Full Return)" />
+        <figcaption>ภาพที่ ๑.๑ ขั้นตอนการฟื้นฟูคืนสู่สนาม ๔ ระยะ — (๑) พักฟื้น/ปฐมพยาบาล → (๒) ฝึกฟื้นฟูสมรรถภาพ → (๓) ซ้อมเบาแบบไม่ปะทะ → (๔) หายปกติคืนสู่สนามเต็มรูปแบบ</figcaption>
+      </figure>
+
+      <ol>
+        <li><strong>ระยะที่ ๑ พักฟื้น (Rest):</strong> ควบคุมอาการบวมและปวดใน ๒๔–๗๒ ชั่วโมงแรก ป้องกันการลงน้ำหนักที่ทำให้เนื้อเยื่อฉีกเพิ่ม</li>
+        <li><strong>ระยะที่ ๒ ฝึกฟื้นฟู (Rehab):</strong> ฟื้นฟูพิสัยการเคลื่อนไหวของข้อ (ROM), ยืดเหยียดเบา ๆ และเริ่มเสริมแรงกล้ามเนื้อด้วยยางยืดโดยไม่ปวด</li>
+        <li><strong>ระยะที่ ๓ ซ้อมเบาได้ (Light Training):</strong> วิ่งเหยาะ ฝึกทักษะเฉพาะกีฬาและเปลี่ยนทิศทางแบบ <em>ไม่ปะทะ (Non-Contact)</em> ความหนักร้อยละ ๕๐–๗๕</li>
+        <li><strong>ระยะที่ ๔ หายปกติ (Full Return):</strong> กำลังกล้ามเนื้อและความมั่นคงของข้อกลับมาเทียบเท่าข้างปกติ (≥ ร้อยละ ๙๐) สามารถซ้อมเต็มรูปแบบและลงแข่งขันได้</li>
+      </ol>
+
+      <div class="page-num-footer">- ๑ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๑ (หน้า ๒) ==================== -->
+    <section class="page-sheet">
+      <h2 class="sec-heading" style="margin-top:0">๑.๒ หลักปฐมพยาบาลเบื้องต้น R.I.C.E. และ P.E.A.C.E. &amp; L.O.V.E.</h2>
+      <p class="indent">
+        เมื่อเกิดการบาดเจ็บเนื้อเยื่ออ่อนเฉียบพลันในสนาม (เช่น ข้อเท้าแพลง กล้ามเนื้อกระตุก หรือฟกช้ำ) ในช่วง <strong>๒๔–๔๘ ชั่วโมงแรก</strong> ให้ปฐมพยาบาลตามหลัก <strong>R.I.C.E.</strong> ทันที และดูแลต่อเนื่องในระยะฟื้นฟูด้วยหลักสมัยใหม่ <strong>P.E.A.C.E. &amp; L.O.V.E.</strong> (Dubois &amp; Esculier, 2020) ดังตารางที่ ๑.๑
+      </p>
+
+      <div class="table-caption">ตารางที่ ๑.๑ สรุปหลักการปฐมพยาบาลเฉียบพลัน (R.I.C.E.) และการดูแลระยะฟื้นฟูต่อเนื่อง</div>
+      <table class="norm-table">
+        <thead>
+          <tr><th style="width:22%">หลักปฏิบัติ</th><th style="width:32%">ความหมาย</th><th style="width:46%">วิธีปฏิบัติที่ถูกต้องในสนามกีฬา</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-vl"><strong>R — Rest / Protect</strong></td>
+            <td class="left">หยุดพักและป้องกันการบาดเจ็บซ้ำ</td>
+            <td class="left">หยุดซ้อมทันที งดลงน้ำหนักหรือเคลื่อนไหวส่วนที่เจ็บ ๑–๓ วันแรก (ไม่นวดคลึงแรง ๆ บริเวณที่บวม)</td>
+          </tr>
+          <tr>
+            <td class="col-g"><strong>I — Ice</strong></td>
+            <td class="left">ประคบเย็นลดบวม–ลดปวด</td>
+            <td class="left">ใช้ถุงน้ำแข็งห่อผ้าขนหนูประคบครั้งละ <strong>๑๕–๒๐ นาที</strong> ทุก ๒–๓ ชั่วโมง (ห้ามวางน้ำแข็งแนบผิวหนังโดยตรง)</td>
+          </tr>
+          <tr>
+            <td class="col-g"><strong>C — Compression</strong></td>
+            <td class="left">พันผ้ายืดกระชับลดเลือดคั่ง</td>
+            <td class="left">พันผ้ายืด (Elastic Bandage) จากปลายอวัยวะไล่เข้าหาลำตัวให้กระชับพอดี ตรวจสีปลายนิ้วไม่ให้ซีดหรือชา</td>
+          </tr>
+          <tr>
+            <td class="col-vg"><strong>E — Elevation</strong></td>
+            <td class="left">ยกส่วนที่บาดเจ็บให้สูงกว่าหัวใจ</td>
+            <td class="left">หนุนหมอนใต้ข้อเท้าหรือเข่าให้สูงกว่าระดับหัวใจขณะพัก เพื่อช่วยให้เลือดและน้ำเหลืองไหลเวียนกลับได้ดี</td>
+          </tr>
+          <tr>
+            <td class="col-vg"><strong>L.O.V.E. (หลัง ๗๒ ชม.)</strong></td>
+            <td class="left">Load, Optimism, Vascularisation, Exercise</td>
+            <td class="left">ค่อย ๆ เพิ่มแรงต้านตามความทนได้ สร้างกำลังใจ ออกกำลังกายแบบแอโรบิกที่ไม่ปวด และฝึกทรงตัวเพื่อกันเจ็บซ้ำ</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>สัญญาณอันตรายฉุกเฉิน (Red Flags — ต้องนำส่งโรงพยาบาลทันที / โทร ๑๖๖๙):</strong> หมดสติหรือมึนงงหลังศีรษะกระแทก (สงสัยสมองกระทบกระเทือน Concussion), กระดูกผิดรูปหรือได้ยินเสียงหักดังชัดเจน, บวมแดงรุนแรงทันทีลงน้ำหนักไม่ได้เลย, อาการชาหรืออ่อนแรงปลายมือปลายเท้า หรืออาการลมแดด (ตัวร้อนจัด ผิวแห้ง สับสน)
+      </div>
+
+      <div class="page-num-footer">- ๒ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (ขึ้นหน้าใหม่ : ใช้งานเว็บจริง) ==================== -->
+    <section class="page-sheet" id="ch2">
+      <h1 class="doc-heading">บทที่ ๒<br/>ขั้นตอนการบันทึกทะเบียนบาดเจ็บและอัปเดตสถานะ RTP บนเว็บไซต์จริง</h1>
+
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๑ ขั้นตอนที่ ๑ : การขึ้นทะเบียนผู้บาดเจ็บในเมนู "ทะเบียนบาดเจ็บ &amp; ฟื้นฟู (RTP)"</span>
+          <span class="tag-pill">Step 1</span>
+        </div>
+
+        <figure class="web-figure">
+          <img src="assets/injury-manual/inj_step1_form.png" alt="ภาพหน้าจอจริง เมนูทะเบียนบาดเจ็บและฟื้นฟู RTP พร้อมแบบฟอร์มบันทึกข้อมูล" />
+          <figcaption>ภาพที่ ๒.๑ หน้าจอการใช้งานจริง — เมนู "🩹 ทะเบียนบาดเจ็บ &amp; ฟื้นฟู (RTP)" และแบบฟอร์มบันทึกอาการบาดเจ็บ</figcaption>
+        </figure>
+
+        <ol>
+          <li>คลิกเมนูด้านซ้าย <strong>🩹 ทะเบียนบาดเจ็บ &amp; ฟื้นฟู (RTP)</strong> (แถบเมนูจะแสดงตัวเลขแบดจ์สีแดงจำนวนผู้ที่ยังอยู่ระหว่างพักฟื้น/ฟื้นฟูตลอดเวลา)</li>
+          <li>พิมพ์เลือก <strong>ชื่อ-สกุล (นักเรียน/บุคลากร)</strong> ระบบ Autocomplete จะกรอก <strong>กลุ่มบุคคล, ระดับชั้น/ฝ่ายงาน</strong> และ <strong>ชนิดกีฬา</strong> ให้อัตโนมัติ</li>
+          <li>ตรวจสอบ <strong>วันที่บาดเจ็บ/ตรวจ</strong> และ <strong>เวลา</strong> ระบุ <strong>บริเวณที่บาดเจ็บ</strong> ให้ชัดเจน (เช่น <em>ข้อเท้าขวาแพลง</em>, <em>กล้ามเนื้อต้นขาด้านหลังตึง</em>)</li>
+          <li>เลือก <strong>ระดับความรุนแรง</strong> (ระดับ ๑–๓), เลือก <strong>สถานะ RTP เริ่มต้น</strong> (เช่น <code>พักฟื้น (Rest)</code>), กรอก <strong>การปฐมพยาบาล/แนวทางฟื้นฟู</strong> แล้วกด <strong>+ บันทึกการบาดเจ็บ</strong></li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๓ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (หน้า ๒ : ปุ่มขั้นต่อไป) ==================== -->
+    <section class="page-sheet">
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๒ ขั้นตอนที่ ๒ : การติดตามสถานะและเลื่อนขั้น RTP ด้วยปุ่ม "ขั้นต่อไป"</span>
+          <span class="tag-pill">Step 2</span>
+        </div>
+
+        <figure class="web-figure">
+          <img src="assets/injury-manual/inj_step2_table.png" alt="ภาพหน้าจอจริง ตารางทะเบียนบาดเจ็บแสดงแบดจ์สถานะ RTP และปุ่มขั้นต่อไป แก้ไข ลบ" />
+          <figcaption>ภาพที่ ๒.๒ หน้าจอการใช้งานจริง — ตารางทะเบียนบาดเจ็บแสดงความรุนแรง สถานะ RTP และปุ่มลัด "ขั้นต่อไป" สำหรับอัปเดตความคืบหน้า</figcaption>
+        </figure>
+
+        <ol>
+          <li>เมื่อผู้บาดเจ็บมีอาการดีขึ้นและผ่านเกณฑ์ประเมินของระยะปัจจุบัน เจ้าหน้าที่สามารถกดปุ่มสีฟ้า <strong>ขั้นต่อไป</strong> ท้ายรายการได้ทันที ระบบจะเลื่อนสถานะ RTP ให้ทีละขั้นโดยอัตโนมัติ (<code>พักฟื้น</code> → <code>ฝึกฟื้นฟู</code> → <code>ซ้อมเบาได้</code> → <code>หายปกติ</code>)</li>
+          <li>หากต้องการปรับรายละเอียดการรักษาหรือหมายเหตุเพิ่มเติม กดปุ่ม <strong>แก้ไข</strong> เพื่ออัปเดตข้อมูลโดยไม่ต้องสร้างรายการใหม่ซ้ำ</li>
+          <li>ผู้บาดเจ็บทุกคนที่สถานะยังไม่เป็น <strong>หายปกติ (Full Return)</strong> จะถูกนับขึ้นการ์ด KPI สีแดง <em>"อยู่ระหว่างฟื้นฟู (RTP)"</em> และแสดงบนแถบแจ้งเตือนหน้าแดชบอร์ดอัตโนมัติ ช่วยให้ผู้ฝึกสอนไม่เผลอส่งนักกีฬาที่ยังไม่หายสนิทลงสนาม</li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๔ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ (ขึ้นหน้าใหม่ : เกณฑ์ความรุนแรง) ==================== -->
+    <section class="page-sheet" id="ch3">
+      <h1 class="doc-heading">บทที่ ๓<br/>เกณฑ์คัดกรองระดับความรุนแรง แนวทางดูแล ๖ ชนิดกีฬา และเกณฑ์ผ่านด่าน RTP</h1>
+
+      <p class="indent">
+        เพื่อให้เจ้าหน้าที่และผู้ฝึกสอนระบุระดับความรุนแรงของการบาดเจ็บในระบบฐานข้อมูลเป็นมาตรฐานเดียวกัน และประเมินระยะเวลาพักฟื้นเบื้องต้นได้อย่างเหมาะสม ให้ยึดเกณฑ์จำแนก ๓ ระดับ ดังตารางที่ ๓.๑
+      </p>
+
+      <div class="table-caption">ตารางที่ ๓.๑ เกณฑ์มาตรฐานจำแนกระดับความรุนแรงของการบาดเจ็บทางการกีฬา ๓ ระดับ</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th style="width:18%">ระดับความรุนแรง</th>
+            <th style="width:28%">ลักษณะอาการทางคลินิกที่พบ</th>
+            <th style="width:18%">ระยะพักฟื้นโดยประมาณ</th>
+            <th style="width:36%">แนวทางการส่งต่อและการจัดการ RTP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-f"><strong>เล็กน้อย<br/>(ระดับ ๑ / Grade I)</strong></td>
+            <td class="left">เส้นใยกล้ามเนื้อหรือเอ็นยืดตึงเล็กน้อย กดเจ็บบ้าง บวมน้อย ยังพอเดินหรือขยับข้อได้เกือบปกติ</td>
+            <td>๓ – ๗ วัน</td>
+            <td class="left">ปฐมพยาบาล R.I.C.E. ในโรงเรียน บันทึกสถานะ <em>พักฟื้น/ฝึกฟื้นฟู</em> ติดตามอาการทุกวันจนผ่านด่าน RTP</td>
+          </tr>
+          <tr>
+            <td class="col-vl" style="background:#ffedd5 !important;color:#7c2d12"><strong>ปานกลาง<br/>(ระดับ ๒ / Grade II)</strong></td>
+            <td class="left">เอ็นหรือกล้ามเนื้อฉีกขาดบางส่วน บวมชัดเจน มีรอยช้ำ เจ็บเมื่อลงน้ำหนักหรือขยับข้อ พิสัยการเคลื่อนไหวลดลง</td>
+            <td>๒ – ๖ สัปดาห์</td>
+            <td class="left">ปฐมพยาบาลเบื้องต้นและ<strong>แจ้งผู้ปกครองพาพบแพทย์/นักกายภาพบำบัด</strong> เพื่อยืนยันการวินิจฉัยและจัดแผน Rehab</td>
+          </tr>
+          <tr>
+            <td class="col-vl"><strong>รุนแรง<br/>(ระดับ ๓ / Grade III)</strong></td>
+            <td class="left">เอ็น/กล้ามเนื้อฉีกขาดสมบูรณ์ ข้อหลุด กระดูกหัก ศีรษะกระแทกรุนแรง บวมมากทันที ลงน้ำหนักไม่ได้เลย</td>
+            <td>มากกว่า ๖ สัปดาห์ – หลายเดือน</td>
+            <td class="left"><strong>ห้ามเคลื่อนย้ายผิดวิธี รีบนำส่งโรงพยาบาลทันที</strong> ต้องมีใบรับรองแพทย์อนุญาตก่อนเริ่มขั้นตอน RTP</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>หลักการสื่อสารกับผู้ปกครองและผู้บริหาร:</strong> ทุกกรณีบาดเจ็บ <strong>ระดับ ๒ และระดับ ๓</strong> ต้องบันทึกเวลาเกิดเหตุ สาเหตุ การปฐมพยาบาล และแจ้งผู้ปกครองทราบทันที พร้อมรายงานในบันทึกข้อความประจำเดือนผ่านระบบงานสารบรรณของเว็บไซต์
+      </div>
+
+      <div class="page-num-footer">- ๕ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ (หน้า ๒ : ๖ ชนิดกีฬา) ==================== -->
+    <section class="page-sheet">
+      <div class="table-caption">ตารางที่ ๓.๒ อาการบาดเจ็บที่พบบ่อยใน ๖ ชนิดกีฬาของโรงเรียน และแนวทางปฐมพยาบาล–ป้องกันเบื้องต้น</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th style="width:18%">ชนิดกีฬา</th>
+            <th style="width:26%">อาการบาดเจ็บที่พบบ่อย</th>
+            <th style="width:30%">การปฐมพยาบาลเบื้องต้น</th>
+            <th style="width:26%">วิธีป้องกันการบาดเจ็บซ้ำ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>ฟุตบอล / ฟุตซอล</strong></td>
+            <td class="left">ข้อเท้าแพลง, กล้ามเนื้อต้นขาด้านหลัง (Hamstring) ตึง, เข่าบิด</td>
+            <td class="left">หยุดเล่นทันที ประคบเย็น ๑๕–๒๐ นาที พันผ้ายืด ยกขาสูง ประเมินการลงน้ำหนัก</td>
+            <td class="left">อบอุ่นร่างกายแบบ Dynamic (FIFA 11+) และฝึกทรงตัวข้อเท้าสม่ำเสมอ</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>วอลเลย์บอล</strong></td>
+            <td class="left">นิ้วมือซ้น, ข้อเท้าแพลงจากการลงพื้น, เอ็นหัวไหล่/เข่าอักเสบ</td>
+            <td class="left">ประคบเย็นทันที ห้ามดึงนิ้วแรง ๆ ใช้เทปดามนิ้ว (Buddy Taping) หากสงสัยหักให้ส่งเอกซเรย์</td>
+            <td class="left">ฝึกเทคนิคการลงพื้นนุ่มนวล (Soft Landing) และเสริมกล้ามเนื้อรอบสะบัก–หัวไหล่</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>ปันจักสีลัต</strong></td>
+            <td class="left">ฟกช้ำจากการปะทะ, ข้อเท้า/ข้อมือแพลง, กล้ามเนื้อโคนขาหนีบตึง</td>
+            <td class="left">ประคบเย็นจุดฟกช้ำ ห้ามทาน้ำมันร้อนใน ๔๘ ชม.แรก คัดกรองอาการศีรษะกระแทกหากถูกเตะศีรษะ</td>
+            <td class="left">สวมอุปกรณ์ป้องกันครบตามกติกา และฝึกความยืดหยุ่นสะโพกก่อน–หลังซ้อม</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>กรีฑา</strong></td>
+            <td class="left">ปวดหน้าแข้ง (Shin Splints), กล้ามเนื้อน่อง/แฮมสตริงฉีก, ตะคริว</td>
+            <td class="left">หากเป็นตะคริวให้ยืดเหยียดช้า ๆ และจิบน้ำเกลือแร่ หากกล้ามเนื้อฉีกให้ใช้ R.I.C.E. ทันที</td>
+            <td class="left">เพิ่มระยะวิ่งไม่เกิน ๑๐% ต่อสัปดาห์ ตรวจพื้นรองเท้าวิ่ง และดื่มน้ำให้เพียงพอ</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>เซปักตะกร้อ</strong></td>
+            <td class="left">กล้ามเนื้อหลังส่วนล่างตึง, ข้อเท้าแพลง, กล้ามเนื้อต้นขาตึงจากการฟาด</td>
+            <td class="left">ประคบเย็นบริเวณปวดเฉียบพลัน พักการกระโดดฟาดจนกว่าจะยืดเหยียดได้เต็มพิสัยโดยไม่เจ็บ</td>
+            <td class="left">เสริมสร้างความแข็งแรงแกนกลางลำตัว (Core) และยืดเหยียดสะโพก–หลังทุกมื้อ</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-num-footer">- ๖ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ (หน้า ๓ : เกณฑ์ผ่านด่าน RTP) ==================== -->
+    <section class="page-sheet">
+      <div class="table-caption">ตารางที่ ๓.๓ รายการตรวจสอบความพร้อมก่อนเลื่อนสถานะเป็น "หายปกติ (Full Return)" (RTP Clearance Checklist)</div>
+      <table class="norm-table">
+        <thead>
+          <tr><th style="width:8%">ข้อที่</th><th style="width:32%">หัวข้อประเมินก่อนคืนสู่สนาม</th><th style="width:60%">เกณฑ์ผ่านที่ต้องตรวจสอบครบทุกข้อ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>๑</td><td class="left"><strong>ไม่มีอาการปวดและบวม</strong></td><td class="left">ไม่ปวดขณะพัก ไม่กดเจ็บ ไม่มีอาการบวมหรืออุ่นบริเวณข้อหลังทดสอบซ้อมเบา ๒๔ ชั่วโมง</td></tr>
+          <tr><td>๒</td><td class="left"><strong>พิสัยการเคลื่อนไหวเต็มที่ (Full ROM)</strong></td><td class="left">งอ เหยียด หมุนข้อต่อได้สุดพิสัยเทียบเท่าอวัยวะข้างที่ปกติโดยไม่รู้สึกตึงรั้งผิดปกติ</td></tr>
+          <tr><td>๓</td><td class="left"><strong>กำลังกล้ามเนื้อคืนสู่ปกติ</strong></td><td class="left">ทดสอบกำลังกล้ามเนื้อและการกระโดดขาเดียว (Single-Leg Hop) ได้อย่างน้อย <strong>ร้อยละ ๙๐</strong> ของข้างปกติ</td></tr>
+          <tr><td>๔</td><td class="left"><strong>ผ่านการซ้อมทักษะเฉพาะกีฬา</strong></td><td class="left">สามารถวิ่งสปรินต์ เปลี่ยนทิศทาง (Agility) และทำทักษะกีฬาในระยะซ้อมเบาได้คล่องแคล่วไม่ลังเล</td></tr>
+          <tr><td>๕</td><td class="left"><strong>ความมั่นใจทางจิตใจ</strong></td><td class="left">นักกีฬามีความมั่นใจ ไม่กลัวการลงน้ำหนักหรือปะทะ (หากบาดเจ็บระดับ ๒–๓ ต้องมีใบรับรองแพทย์ประกอบ)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>ข้อปฏิบัติหลังกลับลงสนาม (Post-RTP Monitoring):</strong> ในสัปดาห์แรกหลังเปลี่ยนสถานะเป็น <em>หายปกติ (Full Return)</em> ควรติดตามค่า <strong>RPE หลังซ้อม</strong> และอาการตึงกล้ามเนื้อทุกวัน หากมีอาการเจ็บซ้ำให้ลดระดับกลับไปที่ <em>ซ้อมเบาได้ (Light Training)</em> ทันที
+      </div>
+
+      <div class="page-num-footer">- ๗ -</div>
+    </section>
+
+    <!-- ==================== บรรณานุกรม ==================== -->
+    <section class="page-sheet" id="bib">
+      <h1 class="doc-heading">บรรณานุกรม</h1>
+
+      <div class="bib-item">
+        กรมพลศึกษา กระทรวงการท่องเที่ยวและกีฬา. (๒๕๖๒). <em>คู่มือการป้องกันและการปฐมพยาบาลการบาดเจ็บทางการกีฬาสำหรับสถานศึกษา</em>. กรุงเทพฯ: สำนักวิทยาศาสตร์การกีฬา กรมพลศึกษา.
+      </div>
+      <div class="bib-item">
+        การกีฬาแห่งประเทศไทย. (๒๕๖๔). <em>แนวทางการดูแลฟื้นฟูนักกีฬาบาดเจ็บคืนสู่สนาม (Return to Play Guidelines)</em>. กรุงเทพฯ: ฝ่ายวิทยาศาสตร์การกีฬา การกีฬาแห่งประเทศไทย.
+      </div>
+      <div class="bib-item">
+        Bahr, R., Clarsen, B., Derman, W., Dvorak, J., Emery, C. A., Finch, C. F., et al. (2020). International Olympic Committee consensus statement: Methods for recording and reporting of epidemiological data on injury and illness in sport 2020. <em>British Journal of Sports Medicine</em>, 54(7), 372–389.
+      </div>
+      <div class="bib-item">
+        Brukner, P., Clarsen, B., Cook, J., Cools, A., Crossley, K., Hutchinson, M., et al. (2017). <em>Brukner &amp; Khan's Clinical Sports Medicine: Injuries</em> (5th ed., Vol. 1). Sydney: McGraw-Hill Education.
+      </div>
+      <div class="bib-item">
+        Dubois, B., &amp; Esculier, J. F. (2020). Soft-tissue injuries simply need PEACE and LOVE. <em>British Journal of Sports Medicine</em>, 54(2), 72–73.
+      </div>
+
+      <div class="page-num-footer">- ๘ -</div>
+    </section>
+
+    <!-- ==================== ภาคผนวก (A4 แนวนอน / LANDSCAPE) ==================== -->
+    <section class="page-sheet landscape-sheet" id="appendix">
+      <div style="text-align:center" class="no-print"><span class="landscape-badge">📐 หน้ากระดาษ A4 แนวนอน (Landscape ๒๙๗ × ๒๑๐ มม.) — แบบบันทึกทะเบียนการบาดเจ็บและติดตามสถานะ RTP</span></div>
+      <h1 class="doc-heading" style="margin-bottom:8pt">ภาคผนวก : แบบบันทึกทะเบียนการบาดเจ็บและการฟื้นฟูคืนสู่สนาม (Injuries &amp; RTP)</h1>
+
+      <p style="font-size:15pt;margin-bottom:7pt">
+        <strong>งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ โรงเรียนอบจ.สงขลาพิทยานุสรณ์</strong> &nbsp;&nbsp;
+        ประจำเดือน: ....................................... พ.ศ. ๒๕๖๙ &nbsp;&nbsp;
+        รายการแข่งขัน/รอบซ้อม: .............................................
+      </p>
+
+      <table class="norm-table field-sheet">
+        <thead>
+          <tr>
+            <th style="width:4%">ที่</th>
+            <th style="width:9%">วัน–เวลา</th>
+            <th style="width:23%">ชื่อ – นามสกุล</th>
+            <th style="width:7%">ชั้น / ฝ่าย</th>
+            <th style="width:9%">ชนิดกีฬา</th>
+            <th style="width:14%">บริเวณที่บาดเจ็บ</th>
+            <th style="width:9%">ระดับความรุนแรง<br/>(๑–๓)</th>
+            <th style="width:11%">สถานะ RTP<br/>(Rest / Rehab<br/>Light / Full)</th>
+            <th style="width:14%">การปฐมพยาบาล / แนวทางฟื้นฟู</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>๑</td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๒</td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๓</td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๔</td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๕</td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๖</td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๗</td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๘</td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๙</td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๑๐</td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๑๑</td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๑๒</td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:12pt;text-align:center;font-size:15pt">
+        <div>
+          <div style="height:22pt"></div>
+          <div>ลงชื่อ ............................................................ ผู้บันทึกและติดตามการฟื้นฟู</div>
+          <div>(นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์)</div>
+          <div>ผู้ช่วยนักพัฒนาการกีฬา</div>
+        </div>
+        <div>
+          <div style="height:22pt"></div>
+          <div>ลงชื่อ ............................................................ ผู้ฝึกสอน / ผู้รับรอง</div>
+          <div>(...........................................................)</div>
+          <div>ตำแหน่ง ............................................................</div>
+        </div>
+      </div>
+
+      <div class="page-num-footer">- ๙ -</div>
+    </section>
+
+  </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const customLogo = localStorage.getItem('skp_custom_logo');
+        if (customLogo) {
+          const slot = document.getElementById('coverLogoSlot');
+          if (slot) slot.innerHTML = `<img src="${customLogo}" style="width:100%;height:100%;object-fit:contain;border-radius:50%" alt="ตราโรงเรียน" />`;
+        }
+      } catch (e) {}
+    });
+
+    function imgToDataUri(imgEl) {
+      return new Promise(resolve => {
+        try {
+          if (!imgEl || !imgEl.complete || imgEl.naturalWidth === 0) return resolve(imgEl?.src || '');
+          const c = document.createElement('canvas');
+          const maxW = 760;
+          const scale = imgEl.naturalWidth > maxW ? maxW / imgEl.naturalWidth : 1;
+          c.width = Math.round(imgEl.naturalWidth * scale);
+          c.height = Math.round(imgEl.naturalHeight * scale);
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(imgEl, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', 0.86));
+        } catch (e) { resolve(imgEl?.src || ''); }
+      });
+    }
+
+    async function exportInjuryManualToWord() {
+      const clone = document.getElementById('injuryManualDoc').cloneNode(true);
+      const origImgs = document.querySelectorAll('#injuryManualDoc img');
+      const cloneImgs = clone.querySelectorAll('img');
+      for (let i = 0; i < origImgs.length; i++) {
+        const uri = await imgToDataUri(origImgs[i]);
+        if (cloneImgs[i] && uri) {
+          cloneImgs[i].src = uri;
+          cloneImgs[i].setAttribute('width', '520');
+        }
+      }
+      clone.querySelectorAll('.no-print, .page-num-footer').forEach(el => el.remove());
+
+      const landscapeEl = clone.querySelector('.landscape-sheet');
+      const landscapeHtml = landscapeEl ? landscapeEl.outerHTML : '';
+      if (landscapeEl) landscapeEl.remove();
+      const portraitHtml = clone.innerHTML;
+
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>คู่มือการบาดเจ็บและฟื้นฟู_RTP_นางสาวนัฏฐากานต์</title>
+          <style>
+            @page WordSection1 { size: 21.0cm 29.7cm; margin: 1.5cm 2.0cm 2.0cm 3.0cm; }
+            @page WordSection2 { size: 29.7cm 21.0cm; mso-page-orientation: landscape; margin: 1.5cm 2.0cm 2.0cm 3.0cm; }
+            div.WordSection1 { page: WordSection1; }
+            div.WordSection2 { page: WordSection2; }
+            body { font-family: "TH Sarabun New", "TH SarabunPSK", "Sarabun", sans-serif; font-size: 16pt; line-height: 1.38; color: #000; }
+            .page-sheet { page-break-before: always; page-break-after: always; }
+            .page-sheet:first-child { page-break-before: auto; }
+            .cover-page { text-align: center; }
+            .cover-title { font-size: 24pt; font-weight: bold; color: #0f2557; }
+            .cover-subtitle { font-size: 17.5pt; font-weight: bold; color: #b91c1c; }
+            .cover-author-box { border: 1pt solid #94a3b8; padding: 10pt; margin: 14pt 0; }
+            h1.doc-heading { text-align: center; font-size: 22pt; font-weight: bold; color: #0f2557; border-bottom: 1.5pt solid #1e3a8a; }
+            h2.sec-heading { font-size: 17.5pt; font-weight: bold; color: #1e3a8a; }
+            p.indent { text-indent: 2.5cm; text-align: justify; }
+            .web-figure { text-align: center; margin: 6pt 0; border: 0.75pt solid #94a3b8; padding: 6pt; }
+            table.norm-table { width: 100%; border-collapse: collapse; font-size: 13.5pt; margin-bottom: 10pt; }
+            table.norm-table th, table.norm-table td { border: 0.75pt solid #334155; padding: 3pt 4pt; text-align: center; }
+            table.norm-table th { background: #1e3a8a; color: #fff; font-weight: bold; }
+            .col-vg { background: #dcfce7; font-weight: bold; }
+            .col-g  { background: #dbeafe; }
+            .col-f  { background: #fef9c3; }
+            .col-vl { background: #fee2e2; font-weight: bold; }
+            .bib-item { margin-left: 1.5cm; text-indent: -1.5cm; margin-bottom: 6pt; }
+            .sign-right { margin-left: 8cm; text-align: center; margin-top: 20pt; }
+          </style>
+        </head>
+        <body>
+          <div class="WordSection1">${portraitHtml}</div>
+          <br clear="all" style="page-break-before:always;mso-break-type:section-break" />
+          <div class="WordSection2">${landscapeHtml}</div>
+        </body>
+        </html>
+      `;
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'คู่มือการบาดเจ็บและฟื้นฟู_RTP_นางสาวนัฏฐากานต์_ทิพย์สุราษฎร์.doc';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  </script>
+</body>
+</html>

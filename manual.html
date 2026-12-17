@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือการทดสอบสมรรถภาพทางกาย | นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #0f2557;
+      --accent: #059669;
+      --gold: #d97706;
+      --bg: #e2e8f0;
+      --text: #111827;
+      --border: #94a3b8;
+      --sarabun: 'TH Sarabun New', 'TH SarabunPSK', 'Sarabun', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: var(--sarabun);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sarabun);
+      font-size: 16pt;
+      line-height: 1.4;
+    }
+
+    /* Floating Toolbar (No-Print) */
+    .manual-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #0b1b3d 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+    }
+
+    .manual-toolbar-title {
+      font-size: 16pt;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .manual-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tbtn, .tbtn-select {
+      font-family: var(--sarabun);
+      font-size: 14pt;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .tbtn-back { background: rgba(255,255,255,0.16); color: #fff; }
+    .tbtn-back:hover { background: rgba(255,255,255,0.26); }
+    .tbtn-select { background: rgba(255,255,255,0.95); color: #0f172a; padding: 6px 10px; }
+    .tbtn-word { background: #0284c7; color: #fff; }
+    .tbtn-word:hover { background: #0369a1; }
+    .tbtn-print { background: #059669; color: #fff; }
+    .tbtn-print:hover { background: #047857; }
+
+    /* Quick Jump Nav */
+    .quick-toc-bar {
+      background: #fff;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      font-size: 13.5pt;
+    }
+    .quick-toc-bar a {
+      color: var(--primary);
+      text-decoration: none;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: #eff6ff;
+      font-weight: 700;
+    }
+    .quick-toc-bar a:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Book Container */
+    .book-wrap {
+      margin: 22px auto 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      padding: 0 16px;
+    }
+
+    /* A4 Portrait Sheet */
+    .page-sheet {
+      background: #fff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 1.5cm 2cm 2cm 3cm; /* ซ้าย 3 ซม., ขวา 2 ซม., บน 1.5 ซม., ล่าง 2 ซม. */
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+      position: relative;
+      page-break-before: always;
+      break-before: page;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page-sheet:first-child {
+      page-break-before: auto;
+      break-before: auto;
+    }
+    .page-sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* A4 Landscape Sheet (สำหรับภาคผนวกแบบบันทึกผลภาคสนาม) */
+    .page-sheet.landscape-sheet {
+      page: landscape_page;
+      width: 297mm;
+      min-height: 210mm;
+      padding: 1.5cm 2cm 2cm 3cm;
+    }
+
+    /* ================= COVER PAGE ================= */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-top: 10px solid var(--primary);
+      border-bottom: 10px solid var(--gold);
+    }
+
+    .cover-frame {
+      border: 2pt double var(--primary);
+      padding: 14mm 10mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-logo {
+      width: 40mm;
+      height: 40mm;
+      margin: 2mm auto 6mm;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 4pt 18pt;
+      border-radius: 999px;
+      font-size: 16pt;
+      font-weight: 700;
+      margin-bottom: 10pt;
+    }
+
+    .cover-title {
+      font-size: 25pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.3;
+      margin: 6pt 0 8pt;
+    }
+
+    .cover-subtitle {
+      font-size: 18pt;
+      font-weight: 700;
+      color: #1e40af;
+      margin: 0 0 10pt;
+    }
+
+    .cover-desc {
+      font-size: 16pt;
+      color: #334155;
+      max-width: 140mm;
+      margin: 0 auto;
+    }
+
+    .cover-divider {
+      width: 90mm;
+      height: 2.5pt;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--gold));
+      margin: 12pt auto;
+      border-radius: 999px;
+    }
+
+    .cover-author-box {
+      margin-top: 10pt;
+      padding: 10pt 18pt;
+      border: 1pt solid #cbd5e1;
+      border-radius: 8pt;
+      background: #ffffff;
+      width: 100%;
+    }
+
+    .cover-author-box .by-label {
+      font-size: 15.5pt;
+      color: #475569;
+    }
+
+    .cover-author-box .author-name {
+      font-size: 21pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 2pt 0;
+    }
+
+    .cover-author-box .author-role {
+      font-size: 16.5pt;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .cover-footer {
+      margin-top: 12pt;
+      font-size: 16.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.42;
+    }
+
+    /* ================= TYPOGRAPHY ================= */
+    h1.doc-heading {
+      text-align: center;
+      font-size: 22pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0 0 11pt;
+      padding-bottom: 4pt;
+      border-bottom: 1.5pt solid var(--primary);
+    }
+
+    h2.sec-heading {
+      font-size: 18pt;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 11pt 0 5pt;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 6pt;
+      text-align: justify;
+    }
+
+    p.indent {
+      text-indent: 2.5cm;
+    }
+
+    ul, ol {
+      margin: 3pt 0 7pt;
+      padding-left: 1.15cm;
+    }
+
+    li {
+      margin-bottom: 2.5pt;
+      text-align: justify;
+    }
+
+    /* Table of Contents */
+    .toc-row {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 4.5pt;
+      font-size: 16pt;
+    }
+    .toc-row.toc-main {
+      font-weight: 700;
+      margin-top: 5pt;
+    }
+    .toc-row.toc-sub {
+      padding-left: 11mm;
+      font-weight: 400;
+    }
+    .toc-dots {
+      flex: 1;
+      border-bottom: 1pt dotted #64748b;
+      margin: 0 6pt;
+    }
+
+    /* Info & Caution Boxes */
+    .info-box {
+      border: 1pt solid #93c5fd;
+      border-left: 4pt solid var(--primary);
+      background: #eff6ff;
+      padding: 7pt 11pt;
+      border-radius: 4pt;
+      margin: 7pt 0 9pt;
+      page-break-inside: avoid;
+    }
+
+    .warn-box {
+      border: 1pt solid #fca5a5;
+      border-left: 4pt solid #dc2626;
+      background: #fef2f2;
+      padding: 7pt 11pt;
+      border-radius: 4pt;
+      margin: 7pt 0 9pt;
+      page-break-inside: avoid;
+    }
+
+    .step-card {
+      border: 0.75pt solid #cbd5e1;
+      border-radius: 6pt;
+      padding: 8pt 11pt;
+      margin-bottom: 10pt;
+      page-break-inside: avoid;
+    }
+
+    .step-card-header {
+      background: #f1f5f9;
+      margin: -8pt -11pt 7pt;
+      padding: 5.5pt 11pt;
+      border-bottom: 0.75pt solid #cbd5e1;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 16.5pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag-pill {
+      font-size: 13pt;
+      background: var(--primary);
+      color: #fff;
+      padding: 1pt 9pt;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Illustration Figure Box inside Step Cards */
+    .step-figure {
+      margin: 6pt auto 7pt;
+      padding: 6pt;
+      border: 0.75pt solid #cbd5e1;
+      border-radius: 6pt;
+      background: #ffffff;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+
+    .step-figure img {
+      max-width: 100%;
+      max-height: 46mm;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .step-figure figcaption {
+      margin-top: 4pt;
+      font-size: 14pt;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    /* Norm Tables */
+    .table-caption {
+      font-weight: 700;
+      margin: 8pt 0 4pt;
+      color: var(--primary-dark);
+      font-size: 15.5pt;
+      page-break-after: avoid;
+    }
+
+    table.norm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14pt;
+      margin-bottom: 10pt;
+      page-break-inside: avoid;
+    }
+
+    table.norm-table th,
+    table.norm-table td {
+      border: 0.75pt solid #334155;
+      padding: 3.5pt 5pt;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    table.norm-table th {
+      background: #1e3a8a;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    table.norm-table tr.sub-th th {
+      background: #dbeafe;
+      color: #0f172a;
+    }
+
+    table.norm-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    table.norm-table td.left {
+      text-align: left;
+    }
+
+    .col-vg { background: #dcfce7 !important; font-weight: 700; color: #14532d; }
+    .col-g  { background: #dbeafe !important; color: #1e3a8a; }
+    .col-f  { background: #fef9c3 !important; color: #713f12; }
+    .col-l  { background: #ffedd5 !important; color: #7c2d12; }
+    .col-vl { background: #fee2e2 !important; color: #7f1d1d; }
+
+    /* Bibliography Hanging Indent */
+    .bib-item {
+      padding-left: 1.5cm;
+      text-indent: -1.5cm;
+      margin-bottom: 7pt;
+      text-align: justify;
+    }
+
+    .sign-right {
+      margin-top: 22pt;
+      margin-left: 48%;
+      text-align: center;
+    }
+
+    .page-num-footer {
+      position: absolute;
+      bottom: 8mm;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 13.5pt;
+      color: #475569;
+    }
+
+    /* Field Record Sheet (Landscape Spacious Rows) */
+    table.field-sheet {
+      font-size: 13.5pt;
+      table-layout: fixed;
+    }
+    table.field-sheet td {
+      height: 22pt;
+    }
+
+    .landscape-badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      border-radius: 999px;
+      font-size: 12.5pt;
+      font-weight: 700;
+      padding: 1pt 10pt;
+      margin-bottom: 6pt;
+    }
+
+    @media (max-width: 1160px) {
+      .page-sheet.landscape-sheet {
+        width: 100%;
+        min-height: auto;
+        overflow-x: auto;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .book-wrap { margin: 10px; padding: 0 8px; }
+      .page-sheet { width: 100%; min-height: auto; padding: 18px; }
+      table.norm-table { font-size: 12pt; }
+    }
+
+    /* ================= PRINT A4 (ซ้าย 3 ซม. / ขวา 2 ซม. / บน 1.5 ซม. / ล่าง 2 ซม.) ================= */
+    @page {
+      size: A4 portrait;
+      margin: 1.5cm 2cm 2cm 3cm;
+    }
+
+    @page landscape_page {
+      size: A4 landscape;
+      margin: 1.5cm 2cm 2cm 3cm;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+      }
+      .manual-toolbar,
+      .quick-toc-bar,
+      .no-print {
+        display: none !important;
+      }
+      .book-wrap {
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+      .page-sheet,
+      .page-sheet.landscape-sheet {
+        width: auto !important;
+        min-height: auto !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+      .cover-page {
+        min-height: 260mm !important;
+      }
+      .page-num-footer {
+        display: none !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden School Emblem SVG (ใช้ฟอนต์ TH Sarabun / Sarabun ทั้งหมด) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="skp-logo" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#1e3a8a" stroke-width="5"/>
+        <circle cx="100" cy="100" r="64" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
+        <path id="topArcM" d="M 24,100 A 76,76 0 1,1 176,100" fill="none"/>
+        <path id="botArcM" d="M 22,102 A 78,78 0 0,0 178,102" fill="none"/>
+        <text font-size="14" font-weight="700" fill="#1e3a8a" font-family="TH Sarabun New, TH SarabunPSK, Sarabun, sans-serif">
+          <textPath href="#topArcM" startOffset="50%" text-anchor="middle">โรงเรียนอบจ.สงขลาพิทยานุสรณ์</textPath>
+        </text>
+        <text font-size="13" font-weight="700" fill="#1e3a8a" font-family="TH Sarabun New, TH SarabunPSK, Sarabun, sans-serif">
+          <textPath href="#botArcM" startOffset="50%" text-anchor="middle">องค์การบริหารส่วนจังหวัดสงขลา</textPath>
+        </text>
+        <circle cx="20" cy="100" r="4" fill="#1e3a8a"/>
+        <circle cx="180" cy="100" r="4" fill="#1e3a8a"/>
+        <path d="M 55,122 C 42,100 44,75 56,58 C 52,78 55,100 62,118 Z" fill="#059669"/>
+        <path d="M 145,122 C 158,100 156,75 144,58 C 148,78 145,100 138,118 Z" fill="#059669"/>
+        <path d="M 65,86 L 100,56 L 135,86" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 76,86 L 100,66 L 124,86" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="100" cy="96" rx="18" ry="8" fill="#f59e0b"/>
+        <path d="M 80,104 Q 100,114 120,104 L 112,116 L 88,116 Z" fill="#d97706"/>
+        <rect x="91" y="116" width="18" height="5" rx="2" fill="#b45309"/>
+        <path d="M 72,128 Q 86,124 100,128 T 128,128" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 78,136 Q 90,132 100,136 T 122,136" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 85,144 Q 93,141 100,144 T 115,144" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Toolbar -->
+  <div class="manual-toolbar">
+    <div class="manual-toolbar-title">
+      <span>📘 คู่มือการทดสอบสมรรถภาพทางกาย (เกณฑ์กรมพลศึกษา) — งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ</span>
+    </div>
+    <div class="manual-toolbar-actions">
+      <a href="index.html" class="tbtn tbtn-back">← กลับหน้าหลักระบบ</a>
+      <select class="tbtn-select" onchange="if(this.value) location.href=this.value" aria-label="สลับคู่มือวิชาการทั้ง ๖ หมวด">
+        <option value="">📚 สลับดูคู่มือทั้ง ๖ หมวด...</option>
+        <option value="manual.html" selected>📘 ๑. คู่มือสมรรถภาพทางกาย (DPE)</option>
+        <option value="fitdays-manual.html">📙 ๒. คู่มือองค์ประกอบร่างกาย (Fitdays)</option>
+        <option value="nutrition-manual.html">📗 ๓. คู่มือโภชนาการนักกีฬา (กรมอนามัย)</option>
+        <option value="psychology-manual.html">💜 ๔. คู่มือจิตวิทยาการกีฬา &amp; RPE</option>
+        <option value="injury-manual.html">❤️ ๕. คู่มือการบาดเจ็บ &amp; ฟื้นฟู (RTP)</option>
+        <option value="gym-manual.html">🏋️ ๖. คู่มือห้องออกกำลังกาย &amp; PM</option>
+      </select>
+      <button type="button" class="tbtn tbtn-word" onclick="exportManualToWord()">📝 ส่งออก Word (.doc)</button>
+      <button type="button" class="tbtn tbtn-print" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF (A4)</button>
+    </div>
+  </div>
+
+  <!-- Quick Section Jump -->
+  <nav class="quick-toc-bar">
+    <a href="#cover">หน้าปก</a>
+    <a href="#preface">คำนำ</a>
+    <a href="#toc">สารบัญ</a>
+    <a href="#ch1">บทที่ ๑ บทนำ</a>
+    <a href="#ch2">บทที่ ๒ ขั้นตอน & ภาพประกอบ ๖ ฐาน</a>
+    <a href="#ch3">บทที่ ๓ เกณฑ์กรมพลศึกษา</a>
+    <a href="#ch4">บทที่ ๔ แปลผล & วางแผนฝึก</a>
+    <a href="#bib">บรรณานุกรม</a>
+    <a href="#appendix">ภาคผนวก (แบบบันทึกแนวนอน A4)</a>
+  </nav>
+
+  <main class="book-wrap" id="manualDocument">
+
+    <!-- ==================== หน้าปก (COVER PAGE) ==================== -->
+    <section class="page-sheet cover-page" id="cover">
+      <div class="cover-frame">
+        <div>
+          <div class="cover-logo" id="coverLogoSlot">
+            <svg width="100%" height="100%"><use href="#skp-logo"/></svg>
+          </div>
+          <div class="cover-badge">เอกสารวิชาการงานพัฒนาการกีฬา (ฝ่ายกีฬา)</div>
+          <div class="cover-title">คู่มือการทดสอบสมรรถภาพทางกาย<br/>และเกณฑ์มาตรฐานกรมพลศึกษา</div>
+          <div class="cover-subtitle">ขั้นตอนการปฏิบัติ ภาพประกอบวิธีวัดผล และเกณฑ์ประเมินอย่างละเอียด</div>
+          <div class="cover-divider"></div>
+          <div class="cover-desc">
+            สำหรับนักเรียนระดับชั้นมัธยมศึกษาปีที่ ๑ – ๖ (อายุ ๑๓ – ๑๘ ปี)<br/>
+            นักกีฬาโรงเรียน ๖ ชนิดกีฬา และบุคลากรในสถานศึกษา<br/>
+            (ครอบคลุมแบบทดสอบกรมพลศึกษา ๕ รายการ องค์ประกอบร่างกาย Fitdays และระดับความเหนื่อยล้า RPE)
+          </div>
+        </div>
+
+        <div style="width:100%">
+          <div class="cover-author-box">
+            <div class="by-label">จัดทำโดย</div>
+            <div class="author-name">นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</div>
+            <div class="author-role">ผู้ช่วยนักพัฒนาการกีฬา</div>
+          </div>
+
+          <div class="cover-footer">
+            งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ<br/>
+            โรงเรียนอบจ.สงขลาพิทยานุสรณ์ สังกัดองค์การบริหารส่วนจังหวัดสงขลา<br/>
+            ปีการศึกษา ๒๕๖๙
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== คำนำ (PREFACE) ==================== -->
+    <section class="page-sheet" id="preface">
+      <h1 class="doc-heading">คำนำ</h1>
+      <p class="indent">
+        สมรรถภาพทางกาย (Physical Fitness) เป็นรากฐานสำคัญของการดำรงชีวิตอย่างมีคุณภาพและเป็นปัจจัยชี้วัดความสำเร็จในการพัฒนาศักยภาพนักกีฬา โดยเฉพาะในระดับสถานศึกษาที่มีภารกิจในการส่งเสริมความเป็นเลิศด้านกีฬาควบคู่กับการดูแลสุขภาวะของนักเรียนและบุคลากรทุกคน การทดสอบสมรรถภาพทางกายอย่างเป็นระบบตามหลักวิทยาศาสตร์การกีฬาจะช่วยให้ผู้ฝึกสอน ครูผู้สอน และนักกีฬา ทราบถึงระดับความพร้อม จุดแข็ง และจุดที่ควรพัฒนาได้อย่างชัดเจนและแม่นยำ
+      </p>
+      <p class="indent">
+        <strong>คู่มือการทดสอบสมรรถภาพทางกายและเกณฑ์มาตรฐานกรมพลศึกษา</strong> ฉบับนี้ จัดทำขึ้นเพื่อใช้เป็นแนวทางมาตรฐานในการปฏิบัติงานของงานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ โรงเรียนอบจ.สงขลาพิทยานุสรณ์ ให้ครอบคลุมทั้งนักกีฬาตัวแทนโรงเรียน ๖ ชนิดกีฬา (ฟุตบอล ฟุตซอล วอลเลย์บอล ปันจักสีลัต กรีฑา และตะกร้อ) นักเรียนทั่วไปในระดับชั้นมัธยมศึกษาปีที่ ๑ ถึงมัธยมศึกษาปีที่ ๖ ตลอดจนบุคลากรในสถานศึกษา โดยมีเนื้อหาครอบคลุมตั้งแต่หลักการเตรียมความพร้อมและความปลอดภัยก่อนการทดสอบ ขั้นตอนและภาพประกอบการปฏิบัติงานทั้ง ๕ รายการหลักของกรมพลศึกษา การตรวจวัดองค์ประกอบร่างกายด้วยเครื่อง Fitdays การประเมินความเหนื่อยล้าหลังการฝึกซ้อม (RPE) ตารางเกณฑ์มาตรฐานอย่างละเอียดแยกตามเพศและช่วงอายุ การแปลผลเพื่อนำไปวางแผนฝึกซ้อม ตลอดจนแบบบันทึกผลภาคสนามรูปแบบแนวนอน
+      </p>
+      <p class="indent">
+        ผู้จัดทำหวังเป็นอย่างยิ่งว่า คู่มือฉบับนี้จะเป็นประโยชน์ต่อผู้บริหารสถานศึกษา คณะผู้ฝึกสอน ครูกลุ่มสาระการเรียนรู้สุขศึกษาและพลศึกษา นักกีฬา นักเรียน และผู้ที่สนใจ ในการนำไปประยุกต์ใช้เพื่อยกระดับมาตรฐานด้านวิทยาศาสตร์การกีฬาของโรงเรียนอบจ.สงขลาพิทยานุสรณ์ ให้เกิดประสิทธิผลสูงสุดต่อไป หากมีข้อเสนอแนะประการใด ผู้จัดทำยินดีน้อมรับเพื่อนำไปปรับปรุงพัฒนาให้สมบูรณ์ยิ่งขึ้น
+      </p>
+
+      <div class="sign-right">
+        <div style="margin-bottom:18pt"></div>
+        <div><strong>นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</strong></div>
+        <div>ผู้ช่วยนักพัฒนาการกีฬา</div>
+        <div>งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ</div>
+        <div>โรงเรียนอบจ.สงขลาพิทยานุสรณ์</div>
+        <div>ปีการศึกษา ๒๕๖๙</div>
+      </div>
+
+      <div class="page-num-footer">- ก -</div>
+    </section>
+
+    <!-- ==================== สารบัญ (TABLE OF CONTENTS) ==================== -->
+    <section class="page-sheet" id="toc">
+      <h1 class="doc-heading">สารบัญ</h1>
+
+      <div class="toc-row toc-main"><span>คำนำ</span><span class="toc-dots"></span><span>ก</span></div>
+      <div class="toc-row toc-main"><span>สารบัญ</span><span class="toc-dots"></span><span>ข</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๑ บทนำและหลักการทดสอบสมรรถภาพทางกาย</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๑ ความหมายและองค์ประกอบของสมรรถภาพทางกาย</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๒ วัตถุประสงค์และรอบระยะเวลาการทดสอบ</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๓ การคัดกรองความปลอดภัยและการเตรียมตัวก่อนทดสอบ</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๔ ลำดับฐานการทดสอบมาตรฐานตามหลักวิทยาศาสตร์การกีฬา</span><span class="toc-dots"></span><span>๑</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๒ ขั้นตอนและภาพประกอบการทดสอบสมรรถภาพทางกาย</span><span class="toc-dots"></span><span>๒</span></div>
+      <div class="toc-row toc-sub"><span>๒.๑ การวัดสัดส่วนและองค์ประกอบร่างกาย (Fitdays Body Composition)</span><span class="toc-dots"></span><span>๒</span></div>
+      <div class="toc-row toc-sub"><span>๒.๒ รายการที่ ๑ นั่งงอตัวไปข้างหน้า (Sit and Reach)</span><span class="toc-dots"></span><span>๒</span></div>
+      <div class="toc-row toc-sub"><span>๒.๓ รายการที่ ๒ ดันพื้น ๓๐ วินาที (30-Second Push-Up)</span><span class="toc-dots"></span><span>๓</span></div>
+      <div class="toc-row toc-sub"><span>๒.๔ รายการที่ ๓ ลุก-นั่ง ๖๐ วินาที (60-Second Sit-Up)</span><span class="toc-dots"></span><span>๓</span></div>
+      <div class="toc-row toc-sub"><span>๒.๕ รายการที่ ๔ วิ่งเก็บของ (Shuttle Run ๑๐ ม. × ๔ เที่ยว)</span><span class="toc-dots"></span><span>๔</span></div>
+      <div class="toc-row toc-sub"><span>๒.๖ รายการที่ ๕ วิ่งระยะไกล ๘๐๐ / ๑,๐๐๐ เมตร</span><span class="toc-dots"></span><span>๔</span></div>
+      <div class="toc-row toc-sub"><span>๒.๗ การประเมินระดับความเหนื่อยล้าหลังซ้อม (Borg CR-10 RPE)</span><span class="toc-dots"></span><span>๕</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๓ เกณฑ์มาตรฐานสมรรถภาพทางกายของกรมพลศึกษาอย่างละเอียด</span><span class="toc-dots"></span><span>๖</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๑ เกณฑ์ดัชนีมวลกาย (BMI) และร้อยละไขมันในร่างกาย</span><span class="toc-dots"></span><span>๖</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๒ เกณฑ์มาตรฐานการนั่งงอตัวไปข้างหน้า (อายุ ๑๓–๑๘ ปี)</span><span class="toc-dots"></span><span>๖</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๓ เกณฑ์มาตรฐานการดันพื้น ๓๐ วินาที (อายุ ๑๓–๑๘ ปี)</span><span class="toc-dots"></span><span>๗</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๔ เกณฑ์มาตรฐานการลุก-นั่ง ๖๐ วินาที (อายุ ๑๓–๑๘ ปี)</span><span class="toc-dots"></span><span>๗</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๕ เกณฑ์มาตรฐานการวิ่งเก็บของ (อายุ ๑๓–๑๘ ปี)</span><span class="toc-dots"></span><span>๘</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๖ เกณฑ์มาตรฐานการวิ่งระยะไกล ๘๐๐ / ๑,๐๐๐ เมตร (อายุ ๑๓–๑๘ ปี)</span><span class="toc-dots"></span><span>๙</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๗ เกณฑ์อ้างอิงสมรรถภาพทางกายสำหรับบุคลากรสถานศึกษา</span><span class="toc-dots"></span><span>๑๐</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๔ การแปลผล การวางแผนฝึกซ้อม และการใช้ระบบฐานข้อมูล</span><span class="toc-dots"></span><span>๑๑</span></div>
+      <div class="toc-row toc-sub"><span>๔.๑ แนวทางการแปลผลและพัฒนาสมรรถภาพรายด้าน</span><span class="toc-dots"></span><span>๑๑</span></div>
+      <div class="toc-row toc-sub"><span>๔.๒ ขั้นตอนการใช้งานระบบฐานข้อมูลงานพัฒนาการกีฬาออนไลน์</span><span class="toc-dots"></span><span>๑๑</span></div>
+
+      <div class="toc-row toc-main"><span>บรรณานุกรม</span><span class="toc-dots"></span><span>๑๒</span></div>
+      <div class="toc-row toc-main"><span>ภาคผนวก : แบบบันทึกผลการทดสอบสมรรถภาพทางกายภาคสนาม (แนวนอน A4)</span><span class="toc-dots"></span><span>๑๓</span></div>
+
+      <div class="page-num-footer">- ข -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๑ ==================== -->
+    <section class="page-sheet" id="ch1">
+      <h1 class="doc-heading">บทที่ ๑<br/>บทนำและหลักการทดสอบสมรรถภาพทางกาย</h1>
+
+      <h2 class="sec-heading">๑.๑ ความหมายและองค์ประกอบของสมรรถภาพทางกาย</h2>
+      <p class="indent">
+        <strong>สมรรถภาพทางกาย (Physical Fitness)</strong> หมายถึง ความสามารถของระบบต่าง ๆ ในร่างกายในการทำงาน ออกกำลังกาย หรือเล่นกีฬาได้อย่างมีประสิทธิภาพ ต่อเนื่องยาวนาน โดยไม่เกิดอาการเหนื่อยล้าเกินสมควร และยังคงมีพลังงานสำรองเพียงพอสำหรับทำกิจกรรมอื่น ๆ ในชีวิตประจำวัน แบ่งออกเป็น ๒ มิติสำคัญ ได้แก่
+      </p>
+      <ol>
+        <li><strong>สมรรถภาพทางกายเพื่อสุขภาพ (Health-Related Physical Fitness)</strong> ประกอบด้วย องค์ประกอบของร่างกาย (Body Composition), ความอดทนของระบบหัวใจและหลอดเลือด (Cardiorespiratory Endurance), ความแข็งแรงของกล้ามเนื้อ (Muscular Strength), ความอดทนของกล้ามเนื้อ (Muscular Endurance) และความอ่อนตัว (Flexibility)</li>
+        <li><strong>สมรรถภาพทางกายเพื่อทักษะกีฬา (Skill-Related Physical Fitness)</strong> ประกอบด้วย ความคล่องแคล่วว่องไว (Agility), พลังกล้ามเนื้อ (Power), ความเร็ว (Speed), การทรงตัว (Balance), การประสานสัมพันธ์ (Coordination) และเวลาปฏิกิริยา (Reaction Time)</li>
+      </ol>
+
+      <h2 class="sec-heading">๑.๒ วัตถุประสงค์และรอบระยะเวลาการทดสอบ</h2>
+      <ul>
+        <li>เพื่อประเมินระดับความพร้อมทางกายของนักกีฬาโรงเรียน ๖ ชนิดกีฬา นักเรียนทั่วไป (ม.๑–ม.๖) และบุคลากรในสถานศึกษาอย่างเป็นมาตรฐาน</li>
+        <li>เพื่อเปรียบเทียบพัฒนาการก่อนและหลังการฝึกซ้อม (<strong>ครั้งที่ ๑ ต้นภาคเรียน/ก่อนเก็บตัว</strong> และ <strong>ครั้งที่ ๒ ปลายภาคเรียน/ก่อนแข่งขันจริง</strong>)</li>
+        <li>เพื่อคัดกรองจุดอ่อนทางร่างกาย ลดความเสี่ยงการบาดเจ็บจากการฝึกซ้อม และจัดทำข้อมูลสารสนเทศประกอบรายงานผลการปฏิบัติงานประจำเดือน</li>
+      </ul>
+
+      <h2 class="sec-heading">๑.๓ การคัดกรองความปลอดภัยและการเตรียมตัวก่อนทดสอบ</h2>
+      <div class="info-box">
+        <strong>การเตรียมตัวของผู้เข้ารับการทดสอบ:</strong>
+        <ol style="margin-bottom:0">
+          <li>นอนหลับพักผ่อนอย่างน้อย ๗–๘ ชั่วโมง และงดการฝึกซ้อมหนักก่อนวันทดสอบ ๒๔ ชั่วโมง</li>
+          <li>รับประทานอาหารมื้อเบาก่อนทดสอบอย่างน้อย ๒ ชั่วโมง และดื่มน้ำสะอาดให้เพียงพอ</li>
+          <li>สวมชุดพละหรือชุดกีฬาและรองเท้ากีฬาที่กระชับ เหมาะสมกับสภาพสนาม</li>
+          <li><strong>อบอุ่นร่างกาย (Warm-up)</strong> ๑๐–๑๕ นาที (วิ่งเหยาะและยืดเหยียดแบบเคลื่อนไหว) และ<strong>คลายอุ่น (Cool-down)</strong> หลังจบการทดสอบทุกครั้ง</li>
+        </ol>
+      </div>
+
+      <div class="warn-box">
+        <strong>ข้อห้ามและสัญญาณเตือนให้ยุติการทดสอบทันที (Red Flags):</strong>
+        ห้ามทดสอบผู้ที่มีไข้สูง ท้องเสียรุนแรง หอบหืดกำเริบ มีโรคประจำตัวทางหัวใจที่แพทย์ห้ามออกกำลังกายหนัก หรืออยู่ระหว่างการบาดเจ็บ (สถานะพักฟื้น Rest) หากขณะทดสอบมีอาการหน้ามืด วิงเวียน เจ็บหน้าอก หายใจไม่ทัน หรือปวดข้อ/กล้ามเนื้อเฉียบพลัน ให้หยุดทดสอบและปฐมพยาบาลทันที
+      </div>
+
+      <h2 class="sec-heading">๑.๔ ลำดับฐานการทดสอบมาตรฐานตามหลักวิทยาศาสตร์การกีฬา</h2>
+      <p class="indent">
+        เพื่อให้ผลการทดสอบแม่นยำและไม่เกิดความล้าสะสมรบกวนฐานถัดไป ให้ดำเนินการทดสอบเรียงตามลำดับ ๖ ขั้นตอน ดังนี้:
+      </p>
+      <p style="text-align:center;font-weight:700;color:var(--primary);background:#f1f5f9;padding:8pt;border-radius:6pt">
+        ๑. ชั่งน้ำหนัก–ส่วนสูง–Fitdays → ๒. นั่งงอตัว → ๓. ดันพื้น ๓๐ วิ → ๔. ลุก-นั่ง ๖๐ วิ → ๕. วิ่งเก็บของ → ๖. วิ่งระยะไกล ๘๐๐/๑,๐๐๐ ม.
+      </p>
+      <p style="font-size:15pt;color:#334155">
+        <em>เหตุผลทางสรีรวิทยา:</em> การวัดองค์ประกอบร่างกายต้องทำขณะพักและยังไม่ออกเหงื่อ ส่วนความอ่อนตัวและความแข็งแรงเฉพาะส่วนควรทำก่อนที่ระบบหัวใจจะล้า และปิดท้ายด้วยการวิ่งระยะไกลซึ่งใช้พลังงานสูงสุด
+      </p>
+
+      <div class="page-num-footer">- ๑ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (หน้า ๑ : Fitdays + นั่งงอตัว) ==================== -->
+    <section class="page-sheet" id="ch2">
+      <h1 class="doc-heading">บทที่ ๒<br/>ขั้นตอนและภาพประกอบการทดสอบสมรรถภาพทางกาย</h1>
+
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๑ การวัดสัดส่วนและองค์ประกอบร่างกาย (Fitdays Body Composition)</span>
+          <span class="tag-pill">องค์ประกอบร่างกาย</span>
+        </div>
+        <figure class="step-figure">
+          <img src="assets/manual/step1_fitdays.jpg" alt="ภาพประกอบการวัดองค์ประกอบร่างกายด้วยเครื่อง Fitdays" />
+          <figcaption>ภาพที่ ๒.๑ ท่ายืนเท้าเปล่าบนเครื่อง Fitdays และจับด้ามวัดทำมุมแขน ๓๐–๔๕ องศา</figcaption>
+        </figure>
+        <p><strong>อุปกรณ์:</strong> เครื่องวัดองค์ประกอบร่างกาย Fitdays (BIA), เครื่องวัดส่วนสูง</p>
+        <ol>
+          <li>ปัสสาวะให้เรียบร้อยก่อนวัด และงดรับประทานอาหารหรือดื่มน้ำปริมาณมากก่อนวัดอย่างน้อย ๒ ชั่วโมง</li>
+          <li>ถอดรองเท้า ถุงเท้า และนำโลหะ/โทรศัพท์ออกจากกระเป๋า ยืนเท้าเปล่าให้ฝ่าเท้าแนบสนิทกับแผ่นอิเล็กโทรดทั้ง ๔ จุด</li>
+          <li>ยืนตัวตรง ตามองตรง จับด้ามวัดยกแขนทำมุม ๓๐–๔๕ องศา ไม่ให้แขนแนบลำตัว นิ่งไว้จนหน้าจอประมวลผลเสร็จ</li>
+          <li><strong>การบันทึกผล:</strong> น้ำหนัก (กก.), ส่วนสูง (ซม.), BMI, ไขมัน (%), มวลกล้ามเนื้อ (กก.), ไขมันช่องท้อง, น้ำในร่างกาย (%) และ BMR</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๒ รายการที่ ๑ : นั่งงอตัวไปข้างหน้า (Sit and Reach)</span>
+          <span class="tag-pill">ความอ่อนตัว</span>
+        </div>
+        <figure class="step-figure">
+          <img src="assets/manual/step2_sit_reach.jpg" alt="ภาพประกอบการทดสอบนั่งงอตัวไปข้างหน้า" />
+          <figcaption>ภาพที่ ๒.๒ ท่านั่งเหยียดขาตรง ฝ่าเท้าแนบกล่อง มือซ้อนกันดันแผ่นเลื่อนไปข้างหน้าอย่างนุ่มนวล</figcaption>
+        </figure>
+        <p><strong>วัตถุประสงค์:</strong> วัดความยืดหยุ่นของกล้ามเนื้อต้นขาด้านหลัง (Hamstrings) และหลังส่วนล่าง</p>
+        <ol>
+          <li>ถอดรองเท้า นั่งเหยียดขาตรงทั้งสองข้าง ฝ่าเท้าแนบสนิทกับแป้นกล่องวัดความอ่อนตัว เข่าเหยียดตึงแนบพื้น</li>
+          <li>วางฝ่ามือซ้อนกัน (ปลายนิ้วกลางเสมอกัน) เหยียดแขนตรง ก้มตัวพร้อมผ่อนลมหายใจออก ดันแผ่นเลื่อนไปข้างหน้าให้ไกลที่สุดแล้ว<strong>ค้างไว้อย่างน้อย ๒ วินาที</strong></li>
+          <li>ทดสอบ <strong>๒ ครั้ง</strong> บันทึกค่าที่ดีที่สุดเป็นเซนติเมตร (ทศนิยม ๑ ตำแหน่ง) — <strong>ข้อห้าม:</strong> ห้ามงอเข่า ห้ามโยกกระชากตัว</li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๒ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (หน้า ๒ : ดันพื้น + ลุก-นั่ง) ==================== -->
+    <section class="page-sheet">
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๓ รายการที่ ๒ : ดันพื้น ๓๐ วินาที (30-Second Push-Up)</span>
+          <span class="tag-pill">แข็งแรง–อดทนช่วงบน</span>
+        </div>
+        <figure class="step-figure">
+          <img src="assets/manual/step3_pushup.jpg" alt="ภาพประกอบการทดสอบดันพื้น 30 วินาที ชายและหญิง" />
+          <figcaption>ภาพที่ ๒.๓ ท่าดันพื้น ๓๐ วินาที — ซ้าย: เพศชาย (ท่ามาตรฐาน) | ขวา: เพศหญิง (วางเข่าดัดแปลงกรมพลศึกษา)</figcaption>
+        </figure>
+        <p><strong>วัตถุประสงค์:</strong> วัดความแข็งแรงและความอดทนของกล้ามเนื้อแขน หน้าอก และหัวไหล่</p>
+        <ol>
+          <li><strong>เพศชาย (ท่ามาตรฐาน):</strong> นอนคว่ำ ฝ่ามือกว้างกว่าช่วงไหล่เล็กน้อย ปลายเท้ายันพื้น ดันตัวขึ้นให้ลำตัวตั้งแต่ศีรษะถึงส้นเท้าเป็นเส้นตรง</li>
+          <li><strong>เพศหญิง (ท่าดัดแปลงกรมพลศึกษา):</strong> นอนคว่ำ วางฝ่ามือกว้างกว่าไหล่ <strong>ใช้เข่าทั้งสองข้างวางบนเบาะรองพื้น</strong> ไขว้ข้อเท้ายกขึ้น ลำตัวตั้งแต่ศีรษะถึงเข่าเป็นเส้นตรง</li>
+          <li>เมื่อได้ยินสัญญาณ <strong>"เริ่ม"</strong> งอข้อศอกลดลำตัวลงจนข้อศอกทำมุม ๙๐ องศา แล้วดันตัวกลับขึ้นจนแขนเหยียดตึง นับเป็น ๑ ครั้ง ปฏิบัติให้มากที่สุดภายใน <strong>๓๐ วินาที</strong></li>
+          <li><strong>ข้อควรระวัง:</strong> ห้ามแอ่นหลัง ห้ามยกสะโพกโด่ง และไม่นับครั้งที่งอข้อศอกไม่ถึงเกณฑ์หรือเหยียดแขนไม่สุด</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๔ รายการที่ ๓ : ลุก-นั่ง ๖๐ วินาที (60-Second Sit-Up)</span>
+          <span class="tag-pill">แข็งแรง–อดทนหน้าท้อง</span>
+        </div>
+        <figure class="step-figure">
+          <img src="assets/manual/step4_situp.jpg" alt="ภาพประกอบการทดสอบลุก-นั่ง 60 วินาที" />
+          <figcaption>ภาพที่ ๒.๔ ท่าลุก-นั่ง ๖๐ วินาที — งอเข่า ๙๐ องศา แขนไขว้แนบหน้าอก โดยมีผู้ช่วยจับยึดข้อเท้า</figcaption>
+        </figure>
+        <p><strong>วัตถุประสงค์:</strong> วัดความแข็งแรงและความอดทนของกล้ามเนื้อหน้าท้องและแกนกลางลำตัว (Core Muscles)</p>
+        <ol>
+          <li>นอนหงายบนเบาะ ชันเข่าทำมุม ๙๐ องศา ฝ่าเท้าวางราบห่างกันประมาณ ๓๐ ซม. มีผู้ช่วยจับยึดข้อเท้าทั้งสองข้างไว้มั่นคง</li>
+          <li>วางมือทั้งสองข้าง<strong>ไขว้ประสานแนบหน้าอก</strong> (ปลายนิ้วแตะไหล่ฝั่งตรงข้าม) แผ่นหลังและสะบักแนบเบาะ</li>
+          <li>เมื่อได้ยินสัญญาณ <strong>"เริ่ม"</strong> เกร็งหน้าท้องยกลำตัวขึ้นจนข้อศอกแตะต้นขา/หัวเข่า แล้วเอนตัวลงจนสะบักแตะเบาะ นับเป็น ๑ ครั้ง ปฏิบัติต่อเนื่องในเวลา <strong>๖๐ วินาที</strong></li>
+          <li><strong>ข้อควรระวัง:</strong> ห้ามยกสะโพกจากพื้น ห้ามปล่อยมือหลุดจากหน้าอกเพื่อเหวี่ยงตัว และห้ามใช้มือดึงท้ายทอย</li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๓ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (หน้า ๓ : วิ่งเก็บของ + วิ่งระยะไกล) ==================== -->
+    <section class="page-sheet">
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๕ รายการที่ ๔ : วิ่งเก็บของ (Shuttle Run ๑๐ เมตร × ๔ เที่ยว)</span>
+          <span class="tag-pill">ความคล่องแคล่วว่องไว</span>
+        </div>
+        <figure class="step-figure">
+          <img src="assets/manual/step5_shuttlerun.jpg" alt="ภาพประกอบการทดสอบวิ่งเก็บของ 10 เมตร" />
+          <figcaption>ภาพที่ ๒.๕ เส้นทางการวิ่งเก็บของระยะห่าง ๑๐ เมตร จำนวน ๔ เที่ยว (วางท่อนไม้หลังเส้น ห้ามโยน)</figcaption>
+        </figure>
+        <p><strong>วัตถุประสงค์:</strong> วัดความคล่องแคล่วว่องไว การเปลี่ยนทิศทาง และการเร่งความเร็วระยะสั้น</p>
+        <ol>
+          <li>ตีเส้นขนาน ๒ เส้นห่างกัน ๑๐ เมตร วางท่อนไม้ (๕×๕×๑๐ ซม.) จำนวน ๒ ท่อนไว้หลังเส้นตรงข้าม ผู้ทดสอบยืนเตรียมหลังเส้นเริ่ม</li>
+          <li>เมื่อได้ยินสัญญาณ <strong>"ไป"</strong> วิ่งเต็มความเร็วไปหยิบท่อนไม้ชิ้นที่ ๑ กลับมา<strong>วางไว้หลังเส้นเริ่ม</strong> (ห้ามโยน)</li>
+          <li>วิ่งกลับไปหยิบท่อนไม้ชิ้นที่ ๒ แล้ววิ่งเต็มความเร็วผ่านเส้นเริ่ม (หยุดเวลาเมื่อลำตัวผ่านเส้นเริ่ม) ทดสอบ ๒ ครั้ง บันทึกเวลาที่ดีที่สุด (ทศนิยม ๑ ตำแหน่ง)</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๖ รายการที่ ๕ : วิ่งระยะไกล ๘๐๐ / ๑,๐๐๐ เมตร</span>
+          <span class="tag-pill">ความอดทนหัวใจ–หลอดเลือด</span>
+        </div>
+        <figure class="step-figure">
+          <img src="assets/manual/step6_distance_run.jpg" alt="ภาพประกอบการทดสอบวิ่งระยะไกล 800 และ 1,000 เมตร" />
+          <figcaption>ภาพที่ ๒.๖ การวิ่งทดสอบความอดทนระยะไกลบนลู่วิ่งมาตรฐาน โดยมีผู้ควบคุมจับเวลาที่เส้นชัย</figcaption>
+        </figure>
+        <p><strong>ระยะทางมาตรฐาน:</strong> <strong>เพศหญิง วิ่งระยะทาง ๘๐๐ เมตร</strong> | <strong>เพศชาย วิ่งระยะทาง ๑,๐๐๐ เมตร</strong></p>
+        <ol>
+          <li>จัดกลุ่มผู้ทดสอบครั้งละ ๖–๑๐ คน ยืนเตรียมหลังเส้นปล่อยตัวบนลู่วิ่งมาตรฐาน (สนาม ๒๐๐ ม. หรือ ๔๐๐ ม.)</li>
+          <li>เมื่อได้ยินสัญญาณปล่อยตัว ให้วิ่งคุมจังหวะจนครบระยะทาง (สลับเดินได้หากเหนื่อยล้า ห้ามหยุดนั่งทันที) บันทึกเวลาเป็น <strong>นาที : วินาที</strong></li>
+          <li>หลังเข้าเส้นชัย ให้เดินคลายอุ่นช้า ๆ ๓–๕ นาทีและจิบน้ำเพื่อฟื้นฟูอัตราการเต้นของหัวใจ</li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๔ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (หน้า ๔ : ๒.๗ การประเมินความเหนื่อยล้า RPE) ==================== -->
+    <section class="page-sheet">
+      <h2 class="sec-heading" style="margin-top:0">๒.๗ การประเมินความเหนื่อยล้าหลังการฝึกซ้อม (Borg CR-10 RPE Scale)</h2>
+      <p class="indent">
+        หลังเสร็จสิ้นการทดสอบสมรรถภาพทางกายหรือการฝึกซ้อมประจำวัน ให้นักกีฬาประเมินระดับความรู้สึกเหนื่อยล้าของตนเองภายใน ๑๕–๓๐ นาที ตามมาตราส่วน Borg CR-10 (คะแนน ๑ ถึง ๑๐) และบันทึกผ่าน <strong>โหมดเด็กกรอกด่วน (Quick Check-in)</strong> ในระบบฐานข้อมูลงานพัฒนาการกีฬา เพื่อช่วยผู้ฝึกสอนควบคุมความหนักของการฝึก (Training Load) และป้องกันภาวะฝึกหนักเกินไป (Overtraining Syndrome)
+      </p>
+      <table class="norm-table">
+        <thead>
+          <tr><th>ระดับ RPE</th><th>ความหมาย</th><th>ลักษณะอาการ</th><th>แนวทางการดูแลนักกีฬา</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-vg">๑ – ๒</td><td>เบามาก</td><td>หายใจสบาย พูดคุยได้ปกติ</td><td class="left">ช่วงฟื้นฟู (Recovery) / คลายกล้ามเนื้อ</td></tr>
+          <tr><td class="col-g">๓ – ๔</td><td>เบา–ปานกลาง</td><td>เหงื่อซึม หายใจเร็วขึ้นเล็กน้อย</td><td class="left">เหมาะกับการฝึกทักษะและแอโรบิกพื้นฐาน</td></tr>
+          <tr><td class="col-f">๕ – ๖</td><td>ค่อนข้างหนัก</td><td>เหงื่อออกมาก พูดได้เป็นประโยคสั้น</td><td class="left">โซนฝึกพัฒนาสมรรถภาพหลัก (Optimal Load)</td></tr>
+          <tr><td class="col-l">๗ – ๘</td><td>หนัก</td><td>หอบเหนื่อยชัดเจน พูดได้ทีละคำ</td><td class="left">เฝ้าระวังความล้าสะสม เน้นนอนหลับและโปรตีน</td></tr>
+          <tr><td class="col-vl">๙ – ๑๐</td><td>หนักมาก–สุดขีด</td><td>ล้าเต็มที่ ต้องหยุดพักทันที</td><td class="left"><strong>แจ้งเตือน!</strong> ลดโหลดฝึกวันถัดไปและตรวจอาการ</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>หลักการเฝ้าระวังความล้าสะสมและการฟื้นฟู (Return to Play):</strong>
+        <ul style="margin-bottom:0">
+          <li>หากนักกีฬามีค่า RPE ≥ ๘ ติดต่อกันตั้งแต่ ๒ วันขึ้นไป หรือนอนหลับน้อยกว่า ๖ ชั่วโมงต่อคืน ควรปรับลดความหนักของการฝึกซ้อมและจัดโปรแกรมยืดเหยียดฟื้นฟู</li>
+          <li>หากพบอาการบาดเจ็บ ให้บันทึกในระบบทะเบียนบาดเจ็บและติดตามการคืนสู่สนาม ๔ ระยะ ได้แก่ พักฟื้น (Rest) → ฝึกฟื้นฟู (Rehab) → ซ้อมเบา (Light Training) → กลับสู่สนามเต็มรูปแบบ (Full Return)</li>
+        </ul>
+      </div>
+
+      <div class="page-num-footer">- ๕ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ (ขึ้นหน้าใหม่ : ตาราง ๓.๑ และ ๓.๒) ==================== -->
+    <section class="page-sheet" id="ch3">
+      <h1 class="doc-heading">บทที่ ๓<br/>เกณฑ์มาตรฐานสมรรถภาพทางกายของกรมพลศึกษาอย่างละเอียด</h1>
+
+      <p class="indent">
+        เกณฑ์มาตรฐานต่อไปนี้อ้างอิงจาก <strong>เกณฑ์มาตรฐานสมรรถภาพทางกายสำหรับเด็กและเยาวชนไทย อายุ ๗–๑๘ ปี (สำนักวิทยาศาสตร์การกีฬา กรมพลศึกษา กระทรวงการท่องเที่ยวและกีฬา)</strong> และเกณฑ์อ้างอิงสำหรับผู้ใหญ่/บุคลากรสถานศึกษา โดยแบ่งระดับผลการประเมินออกเป็น ๕ ระดับ ได้แก่ <strong>ดีมาก, ดี, ปานกลาง, ต่ำ และ ต่ำมาก</strong>
+      </p>
+
+      <div class="table-caption">ตารางที่ ๓.๑ เกณฑ์มาตรฐานดัชนีมวลกาย (BMI) และร้อยละไขมันในร่างกาย (อ้างอิงกรมอนามัย & วิทยาศาสตร์การกีฬา)</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th>กลุ่มเป้าหมาย</th>
+            <th>ผอม / ต่ำกว่าเกณฑ์</th>
+            <th>สมส่วน / เหมาะสม (นักกีฬา)</th>
+            <th>น้ำหนักเกิน (ท้วม)</th>
+            <th>อ้วน / ควรควบคุม</th>
+            <th>% ไขมันที่เหมาะสม (นักกีฬา)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>เยาวชนชาย (๑๓–๑๘ ปี)</strong></td>
+            <td>&lt; ๑๗.๕</td>
+            <td class="col-vg">๑๗.๕ – ๒๒.๙</td>
+            <td class="col-f">๒๓.๐ – ๒๔.๙</td>
+            <td class="col-vl">≥ ๒๕.๐</td>
+            <td><strong>๘ – ๑๕%</strong></td>
+          </tr>
+          <tr>
+            <td class="left"><strong>เยาวชนหญิง (๑๓–๑๘ ปี)</strong></td>
+            <td>&lt; ๑๗.๐</td>
+            <td class="col-vg">๑๗.๐ – ๒๒.๕</td>
+            <td class="col-f">๒๒.๖ – ๒๔.๙</td>
+            <td class="col-vl">≥ ๒๕.๐</td>
+            <td><strong>๑๔ – ๒๒%</strong></td>
+          </tr>
+          <tr>
+            <td class="left"><strong>บุคลากรสถานศึกษา (เอเชีย)</strong></td>
+            <td>&lt; ๑๘.๕</td>
+            <td class="col-vg">๑๘.๕ – ๒๒.๙</td>
+            <td class="col-f">๒๓.๐ – ๒๔.๙</td>
+            <td class="col-vl">≥ ๒๕.๐</td>
+            <td>ชาย ๑๒–๒๐% | หญิง ๒๐–๒๘%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="table-caption">ตารางที่ ๓.๒ เกณฑ์มาตรฐานการนั่งงอตัวไปข้างหน้า (Sit and Reach : เซนติเมตร) อายุ ๑๓–๑๘ ปี</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th rowspan="2">อายุ (ปี) / ชั้น</th>
+            <th colspan="5">เพศชาย (ซม.)</th>
+            <th colspan="5">เพศหญิง (ซม.)</th>
+          </tr>
+          <tr class="sub-th">
+            <th>ดีมาก</th><th>ดี</th><th>ปานกลาง</th><th>ต่ำ</th><th>ต่ำมาก</th>
+            <th>ดีมาก</th><th>ดี</th><th>ปานกลาง</th><th>ต่ำ</th><th>ต่ำมาก</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>๑๓ (ม.๑)</strong></td><td class="col-vg">≥ ๑๕</td><td class="col-g">๑๑–๑๔</td><td class="col-f">๖–๑๐</td><td class="col-l">๒–๕</td><td class="col-vl">≤ ๑</td><td class="col-vg">≥ ๑๗</td><td class="col-g">๑๓–๑๖</td><td class="col-f">๘–๑๒</td><td class="col-l">๔–๗</td><td class="col-vl">≤ ๓</td></tr>
+          <tr><td><strong>๑๔ (ม.๒)</strong></td><td class="col-vg">≥ ๑๖</td><td class="col-g">๑๒–๑๕</td><td class="col-f">๗–๑๑</td><td class="col-l">๓–๖</td><td class="col-vl">≤ ๒</td><td class="col-vg">≥ ๑๘</td><td class="col-g">๑๔–๑๗</td><td class="col-f">๙–๑๓</td><td class="col-l">๕–๘</td><td class="col-vl">≤ ๔</td></tr>
+          <tr><td><strong>๑๕ (ม.๓)</strong></td><td class="col-vg">≥ ๑๘</td><td class="col-g">๑๔–๑๗</td><td class="col-f">๘–๑๓</td><td class="col-l">๔–๗</td><td class="col-vl">≤ ๓</td><td class="col-vg">≥ ๑๙</td><td class="col-g">๑๕–๑๘</td><td class="col-f">๑๐–๑๔</td><td class="col-l">๖–๙</td><td class="col-vl">≤ ๕</td></tr>
+          <tr><td><strong>๑๖ (ม.๔)</strong></td><td class="col-vg">≥ ๑๙</td><td class="col-g">๑๕–๑๘</td><td class="col-f">๙–๑๔</td><td class="col-l">๕–๘</td><td class="col-vl">≤ ๔</td><td class="col-vg">≥ ๒๐</td><td class="col-g">๑๖–๑๙</td><td class="col-f">๑๑–๑๕</td><td class="col-l">๗–๑๐</td><td class="col-vl">≤ ๖</td></tr>
+          <tr><td><strong>๑๗ (ม.๕)</strong></td><td class="col-vg">≥ ๒๐</td><td class="col-g">๑๖–๑๙</td><td class="col-f">๑๐–๑๕</td><td class="col-l">๖–๙</td><td class="col-vl">≤ ๕</td><td class="col-vg">≥ ๒๑</td><td class="col-g">๑๗–๒๐</td><td class="col-f">๑๑–๑๖</td><td class="col-l">๗–๑๐</td><td class="col-vl">≤ ๖</td></tr>
+          <tr><td><strong>๑๘ (ม.๖)</strong></td><td class="col-vg">≥ ๒๐</td><td class="col-g">๑๖–๑๙</td><td class="col-f">๑๐–๑๕</td><td class="col-l">๖–๙</td><td class="col-vl">≤ ๕</td><td class="col-vg">≥ ๒๑</td><td class="col-g">๑๗–๒๐</td><td class="col-f">๑๒–๑๖</td><td class="col-l">๗–๑๑</td><td class="col-vl">≤ ๖</td></tr>
+        </tbody>
+      </table>
+
+      <div class="page-num-footer">- ๖ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ : ตาราง ๓.๓ และ ๓.๔ ==================== -->
+    <section class="page-sheet">
+      <div class="table-caption">ตารางที่ ๓.๓ เกณฑ์มาตรฐานการดันพื้น ๓๐ วินาที (30-Second Push-Up : ครั้ง) อายุ ๑๓–๑๘ ปี</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th rowspan="2">อายุ (ปี) / ชั้น</th>
+            <th colspan="5">เพศชาย — ท่ามาตรฐาน (ครั้ง)</th>
+            <th colspan="5">เพศหญิง — วางเข่าดัดแปลง (ครั้ง)</th>
+          </tr>
+          <tr class="sub-th">
+            <th>ดีมาก</th><th>ดี</th><th>ปานกลาง</th><th>ต่ำ</th><th>ต่ำมาก</th>
+            <th>ดีมาก</th><th>ดี</th><th>ปานกลาง</th><th>ต่ำ</th><th>ต่ำมาก</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>๑๓ (ม.๑)</strong></td><td class="col-vg">≥ ๒๖</td><td class="col-g">๒๑–๒๕</td><td class="col-f">๑๔–๒๐</td><td class="col-l">๙–๑๓</td><td class="col-vl">≤ ๘</td><td class="col-vg">≥ ๒๓</td><td class="col-g">๑๘–๒๒</td><td class="col-f">๑๒–๑๗</td><td class="col-l">๗–๑๑</td><td class="col-vl">≤ ๖</td></tr>
+          <tr><td><strong>๑๔ (ม.๒)</strong></td><td class="col-vg">≥ ๒๘</td><td class="col-g">๒๓–๒๗</td><td class="col-f">๑๖–๒๒</td><td class="col-l">๑๐–๑๕</td><td class="col-vl">≤ ๙</td><td class="col-vg">≥ ๒๔</td><td class="col-g">๑๙–๒๓</td><td class="col-f">๑๓–๑๘</td><td class="col-l">๘–๑๒</td><td class="col-vl">≤ ๗</td></tr>
+          <tr><td><strong>๑๕ (ม.๓)</strong></td><td class="col-vg">≥ ๓๐</td><td class="col-g">๒๕–๒๙</td><td class="col-f">๑๘–๒๔</td><td class="col-l">๑๒–๑๗</td><td class="col-vl">≤ ๑๑</td><td class="col-vg">≥ ๒๕</td><td class="col-g">๒๐–๒๔</td><td class="col-f">๑๔–๑๙</td><td class="col-l">๙–๑๓</td><td class="col-vl">≤ ๘</td></tr>
+          <tr><td><strong>๑๖ (ม.๔)</strong></td><td class="col-vg">≥ ๓๒</td><td class="col-g">๒๗–๓๑</td><td class="col-f">๒๐–๒๖</td><td class="col-l">๑๔–๑๙</td><td class="col-vl">≤ ๑๓</td><td class="col-vg">≥ ๒๖</td><td class="col-g">๒๑–๒๕</td><td class="col-f">๑๔–๒๐</td><td class="col-l">๙–๑๓</td><td class="col-vl">≤ ๘</td></tr>
+          <tr><td><strong>๑๗ (ม.๕)</strong></td><td class="col-vg">≥ ๓๔</td><td class="col-g">๒๘–๓๓</td><td class="col-f">๒๑–๒๗</td><td class="col-l">๑๕–๒๐</td><td class="col-vl">≤ ๑๔</td><td class="col-vg">≥ ๒๖</td><td class="col-g">๒๑–๒๕</td><td class="col-f">๑๕–๒๐</td><td class="col-l">๑๐–๑๔</td><td class="col-vl">≤ ๙</td></tr>
+          <tr><td><strong>๑๘ (ม.๖)</strong></td><td class="col-vg">≥ ๓๕</td><td class="col-g">๒๙–๓๔</td><td class="col-f">๒๒–๒๘</td><td class="col-l">๑๖–๒๑</td><td class="col-vl">≤ ๑๕</td><td class="col-vg">≥ ๒๗</td><td class="col-g">๒๒–๒๖</td><td class="col-f">๑๕–๒๑</td><td class="col-l">๑๐–๑๔</td><td class="col-vl">≤ ๙</td></tr>
+        </tbody>
+      </table>
+
+      <div class="table-caption">ตารางที่ ๓.๔ เกณฑ์มาตรฐานการลุก-นั่ง ๖๐ วินาที (60-Second Sit-Up : ครั้ง) อายุ ๑๓–๑๘ ปี</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th rowspan="2">อายุ (ปี) / ชั้น</th>
+            <th colspan="5">เพศชาย (ครั้ง)</th>
+            <th colspan="5">เพศหญิง (ครั้ง)</th>
+          </tr>
+          <tr class="sub-th">
+            <th>ดีมาก</th><th>ดี</th><th>ปานกลาง</th><th>ต่ำ</th><th>ต่ำมาก</th>
+            <th>ดีมาก</th><th>ดี</th><th>ปานกลาง</th><th>ต่ำ</th><th>ต่ำมาก</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>๑๓ (ม.๑)</strong></td><td class="col-vg">≥ ๓๙</td><td class="col-g">๓๓–๓๘</td><td class="col-f">๒๕–๓๒</td><td class="col-l">๑๘–๒๔</td><td class="col-vl">≤ ๑๗</td><td class="col-vg">≥ ๓๒</td><td class="col-g">๒๖–๓๑</td><td class="col-f">๑๙–๒๕</td><td class="col-l">๑๓–๑๘</td><td class="col-vl">≤ ๑๒</td></tr>
+          <tr><td><strong>๑๔ (ม.๒)</strong></td><td class="col-vg">≥ ๔๑</td><td class="col-g">๓๕–๔๐</td><td class="col-f">๒๗–๓๔</td><td class="col-l">๒๐–๒๖</td><td class="col-vl">≤ ๑๙</td><td class="col-vg">≥ ๓๔</td><td class="col-g">๒๘–๓๓</td><td class="col-f">๒๐–๒๗</td><td class="col-l">๑๔–๑๙</td><td class="col-vl">≤ ๑๓</td></tr>
+          <tr><td><strong>๑๕ (ม.๓)</strong></td><td class="col-vg">≥ ๔๓</td><td class="col-g">๓๗–๔๒</td><td class="col-f">๒๙–๓๖</td><td class="col-l">๒๒–๒๘</td><td class="col-vl">≤ ๒๑</td><td class="col-vg">≥ ๓๕</td><td class="col-g">๒๙–๓๔</td><td class="col-f">๒๑–๒๘</td><td class="col-l">๑๕–๒๐</td><td class="col-vl">≤ ๑๔</td></tr>
+          <tr><td><strong>๑๖ (ม.๔)</strong></td><td class="col-vg">≥ ๔๕</td><td class="col-g">๓๙–๔๔</td><td class="col-f">๓๐–๓๘</td><td class="col-l">๒๓–๒๙</td><td class="col-vl">≤ ๒๒</td><td class="col-vg">≥ ๓๖</td><td class="col-g">๓๐–๓๕</td><td class="col-f">๒๒–๒๙</td><td class="col-l">๑๖–๒๑</td><td class="col-vl">≤ ๑๕</td></tr>
+          <tr><td><strong>๑๗ (ม.๕)</strong></td><td class="col-vg">≥ ๔๖</td><td class="col-g">๔๐–๔๕</td><td class="col-f">๓๑–๓๙</td><td class="col-l">๒๔–๓๐</td><td class="col-vl">≤ ๒๓</td><td class="col-vg">≥ ๓๗</td><td class="col-g">๓๑–๓๖</td><td class="col-f">๒๓–๓๐</td><td class="col-l">๑๖–๒๒</td><td class="col-vl">≤ ๑๕</td></tr>
+          <tr><td><strong>๑๘ (ม.๖)</strong></td><td class="col-vg">≥ ๔๘</td><td class="col-g">๔๑–๔๗</td><td class="col-f">๓๒–๔๐</td><td class="col-l">๒๕–๓๑</td><td class="col-vl">≤ ๒๔</td><td class="col-vg">≥ ๓๘</td><td class="col-g">๓๑–๓๗</td><td class="col-f">๒๓–๓๐</td><td class="col-l">๑๗–๒๒</td><td class="col-vl">≤ ๑๖</td></tr>
+        </tbody>
+      </table>
+
+      <div class="page-num-footer">- ๗ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ : ตาราง ๓.๕ ==================== -->
+    <section class="page-sheet">
+      <div class="table-caption">ตารางที่ ๓.๕ เกณฑ์มาตรฐานการวิ่งเก็บของ (Shuttle Run ๑๐ ม. × ๔ เที่ยว : วินาที — ยิ่งน้อยยิ่งดี) อายุ ๑๓–๑๘ ปี</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th style="width:16%">เพศ / อายุ</th>
+            <th style="width:16%">ดีมาก</th><th style="width:17%">ดี</th><th style="width:17%">ปานกลาง</th><th style="width:17%">ต่ำ</th><th style="width:17%">ต่ำมาก</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="sub-th"><th colspan="6">เพศชาย (วินาที)</th></tr>
+          <tr><td><strong>๑๓ ปี (ม.๑)</strong></td><td class="col-vg">≤ ๑๐.๔</td><td class="col-g">๑๐.๕ – ๑๑.๐</td><td class="col-f">๑๑.๑ – ๑๑.๘</td><td class="col-l">๑๑.๙ – ๑๒.๕</td><td class="col-vl">≥ ๑๒.๖</td></tr>
+          <tr><td><strong>๑๔ ปี (ม.๒)</strong></td><td class="col-vg">≤ ๑๐.๒</td><td class="col-g">๑๐.๓ – ๑๐.๘</td><td class="col-f">๑๐.๙ – ๑๑.๖</td><td class="col-l">๑๑.๗ – ๑๒.๓</td><td class="col-vl">≥ ๑๒.๔</td></tr>
+          <tr><td><strong>๑๕ ปี (ม.๓)</strong></td><td class="col-vg">≤ ๑๐.๐</td><td class="col-g">๑๐.๑ – ๑๐.๖</td><td class="col-f">๑๐.๗ – ๑๑.๔</td><td class="col-l">๑๑.๕ – ๑๒.๑</td><td class="col-vl">≥ ๑๒.๒</td></tr>
+          <tr><td><strong>๑๖ ปี (ม.๔)</strong></td><td class="col-vg">≤ ๙.๘</td><td class="col-g">๙.๙ – ๑๐.๔</td><td class="col-f">๑๐.๕ – ๑๑.๒</td><td class="col-l">๑๑.๓ – ๑๑.๙</td><td class="col-vl">≥ ๑๒.๐</td></tr>
+          <tr><td><strong>๑๗ ปี (ม.๕)</strong></td><td class="col-vg">≤ ๙.๗</td><td class="col-g">๙.๘ – ๑๐.๓</td><td class="col-f">๑๐.๔ – ๑๑.๑</td><td class="col-l">๑๑.๒ – ๑๑.๘</td><td class="col-vl">≥ ๑๑.๙</td></tr>
+          <tr><td><strong>๑๘ ปี (ม.๖)</strong></td><td class="col-vg">≤ ๙.๖</td><td class="col-g">๙.๗ – ๑๐.๒</td><td class="col-f">๑๐.๓ – ๑๑.๐</td><td class="col-l">๑๑.๑ – ๑๑.๗</td><td class="col-vl">≥ ๑๑.๘</td></tr>
+          <tr class="sub-th"><th colspan="6">เพศหญิง (วินาที)</th></tr>
+          <tr><td><strong>๑๓ ปี (ม.๑)</strong></td><td class="col-vg">≤ ๑๑.๒</td><td class="col-g">๑๑.๓ – ๑๑.๙</td><td class="col-f">๑๒.๐ – ๑๒.๘</td><td class="col-l">๑๒.๙ – ๑๓.๖</td><td class="col-vl">≥ ๑๓.๗</td></tr>
+          <tr><td><strong>๑๔ ปี (ม.๒)</strong></td><td class="col-vg">≤ ๑๑.๐</td><td class="col-g">๑๑.๑ – ๑๑.๗</td><td class="col-f">๑๑.๘ – ๑๒.๖</td><td class="col-l">๑๒.๗ – ๑๓.๔</td><td class="col-vl">≥ ๑๓.๕</td></tr>
+          <tr><td><strong>๑๕ ปี (ม.๓)</strong></td><td class="col-vg">≤ ๑๐.๘</td><td class="col-g">๑๐.๙ – ๑๑.๕</td><td class="col-f">๑๑.๖ – ๑๒.๔</td><td class="col-l">๑๒.๕ – ๑๓.๒</td><td class="col-vl">≥ ๑๓.๓</td></tr>
+          <tr><td><strong>๑๖ ปี (ม.๔)</strong></td><td class="col-vg">≤ ๑๐.๗</td><td class="col-g">๑๐.๘ – ๑๑.๔</td><td class="col-f">๑๑.๕ – ๑๒.๓</td><td class="col-l">๑๒.๔ – ๑๓.๑</td><td class="col-vl">≥ ๑๓.๒</td></tr>
+          <tr><td><strong>๑๗ ปี (ม.๕)</strong></td><td class="col-vg">≤ ๑๐.๖</td><td class="col-g">๑๐.๗ – ๑๑.๓</td><td class="col-f">๑๑.๔ – ๑๒.๒</td><td class="col-l">๑๒.๓ – ๑๓.๐</td><td class="col-vl">≥ ๑๓.๑</td></tr>
+          <tr><td><strong>๑๘ ปี (ม.๖)</strong></td><td class="col-vg">≤ ๑๐.๕</td><td class="col-g">๑๐.๖ – ๑๑.๒</td><td class="col-f">๑๑.๓ – ๑๒.๑</td><td class="col-l">๑๒.๒ – ๑๒.๙</td><td class="col-vl">≥ ๑๓.๐</td></tr>
+        </tbody>
+      </table>
+
+      <div class="page-num-footer">- ๘ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ : ตาราง ๓.๖ ==================== -->
+    <section class="page-sheet">
+      <div class="table-caption">ตารางที่ ๓.๖ เกณฑ์มาตรฐานการวิ่งระยะไกล ๘๐๐ เมตร (หญิง) / ๑,๐๐๐ เมตร (ชาย) (นาที:วินาที)</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th style="width:16%">เพศ / อายุ</th>
+            <th style="width:16%">ดีมาก</th><th style="width:17%">ดี</th><th style="width:17%">ปานกลาง</th><th style="width:17%">ต่ำ</th><th style="width:17%">ต่ำมาก</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="sub-th"><th colspan="6">เพศชาย — วิ่งระยะทาง ๑,๐๐๐ เมตร (นาที:วินาที)</th></tr>
+          <tr><td><strong>๑๓ ปี (ม.๑)</strong></td><td class="col-vg">≤ ๐๓:๕๕</td><td class="col-g">๐๓:๕๖ – ๐๔:๒๕</td><td class="col-f">๐๔:๒๖ – ๐๕:๐๕</td><td class="col-l">๐๕:๐๖ – ๐๕:๔๕</td><td class="col-vl">≥ ๐๕:๔๖</td></tr>
+          <tr><td><strong>๑๔ ปี (ม.๒)</strong></td><td class="col-vg">≤ ๐๓:๔๕</td><td class="col-g">๐๓:๔๖ – ๐๔:๑๕</td><td class="col-f">๐๔:๑๖ – ๐๔:๕๕</td><td class="col-l">๐๔:๕๖ – ๐๕:๓๕</td><td class="col-vl">≥ ๐๕:๓๖</td></tr>
+          <tr><td><strong>๑๕ ปี (ม.๓)</strong></td><td class="col-vg">≤ ๐๓:๓๕</td><td class="col-g">๐๓:๓๖ – ๐๔:๐๕</td><td class="col-f">๐๔:๐๖ – ๐๔:๔๕</td><td class="col-l">๐๔:๔๖ – ๐๕:๒๕</td><td class="col-vl">≥ ๐๕:๒๖</td></tr>
+          <tr><td><strong>๑๖ ปี (ม.๔)</strong></td><td class="col-vg">≤ ๐๓:๒๕</td><td class="col-g">๐๓:๒๖ – ๐๓:๕๕</td><td class="col-f">๐๓:๕๖ – ๐๔:๓๕</td><td class="col-l">๐๔:๓๖ – ๐๕:๑๕</td><td class="col-vl">≥ ๐๕:๑๖</td></tr>
+          <tr><td><strong>๑๗ ปี (ม.๕)</strong></td><td class="col-vg">≤ ๐๓:๒๐</td><td class="col-g">๐๓:๒๑ – ๐๓:๕๐</td><td class="col-f">๐๓:๕๑ – ๐๔:๓๐</td><td class="col-l">๐๔:๓๑ – ๐๕:๑๐</td><td class="col-vl">≥ ๐๕:๑๑</td></tr>
+          <tr><td><strong>๑๘ ปี (ม.๖)</strong></td><td class="col-vg">≤ ๐๓:๑๕</td><td class="col-g">๐๓:๑๖ – ๐๓:๔๕</td><td class="col-f">๐๓:๔๖ – ๐๔:๒๕</td><td class="col-l">๐๔:๒๖ – ๐๕:๐๕</td><td class="col-vl">≥ ๐๕:๐๖</td></tr>
+          <tr class="sub-th"><th colspan="6">เพศหญิง — วิ่งระยะทาง ๘๐๐ เมตร (นาที:วินาที)</th></tr>
+          <tr><td><strong>๑๓ ปี (ม.๑)</strong></td><td class="col-vg">≤ ๐๓:๔๕</td><td class="col-g">๐๓:๔๖ – ๐๔:๑๕</td><td class="col-f">๐๔:๑๖ – ๐๔:๕๕</td><td class="col-l">๐๔:๕๖ – ๐๕:๓๕</td><td class="col-vl">≥ ๐๕:๓๖</td></tr>
+          <tr><td><strong>๑๔ ปี (ม.๒)</strong></td><td class="col-vg">≤ ๐๓:๔๐</td><td class="col-g">๐๓:๔๑ – ๐๔:๑๐</td><td class="col-f">๐๔:๑๑ – ๐๔:๕๐</td><td class="col-l">๐๔:๕๑ – ๐๕:๓๐</td><td class="col-vl">≥ ๐๕:๓๑</td></tr>
+          <tr><td><strong>๑๕ ปี (ม.๓)</strong></td><td class="col-vg">≤ ๐๓:๓๕</td><td class="col-g">๐๓:๓๖ – ๐๔:๐๕</td><td class="col-f">๐๔:๐๖ – ๐๔:๔๕</td><td class="col-l">๐๔:๔๖ – ๐๕:๒๕</td><td class="col-vl">≥ ๐๕:๒๖</td></tr>
+          <tr><td><strong>๑๖ ปี (ม.๔)</strong></td><td class="col-vg">≤ ๐๓:๓๐</td><td class="col-g">๐๓:๓๑ – ๐๔:๐๐</td><td class="col-f">๐๔:๐๑ – ๐๔:๔๐</td><td class="col-l">๐๔:๔๑ – ๐๕:๒๐</td><td class="col-vl">≥ ๐๕:๒๑</td></tr>
+          <tr><td><strong>๑๗ ปี (ม.๕)</strong></td><td class="col-vg">≤ ๐๓:๓๐</td><td class="col-g">๐๓:๓๑ – ๐๔:๐๐</td><td class="col-f">๐๔:๐๑ – ๐๔:๔๐</td><td class="col-l">๐๔:๔๑ – ๐๕:๒๐</td><td class="col-vl">≥ ๐๕:๒๑</td></tr>
+          <tr><td><strong>๑๘ ปี (ม.๖)</strong></td><td class="col-vg">≤ ๐๓:๒๕</td><td class="col-g">๐๓:๒๖ – ๐๓:๕๕</td><td class="col-f">๐๓:๕๖ – ๐๔:๓๕</td><td class="col-l">๐๔:๓๖ – ๐๕:๑๕</td><td class="col-vl">≥ ๐๕:๑๖</td></tr>
+        </tbody>
+      </table>
+
+      <div class="page-num-footer">- ๙ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ : ตาราง ๓.๗ (เกณฑ์บุคลากร) ==================== -->
+    <section class="page-sheet">
+      <div class="table-caption">ตารางที่ ๓.๗ เกณฑ์อ้างอิงสมรรถภาพทางกายสำหรับบุคลากรในสถานศึกษา (อายุ ๒๐ – ๕๙ ปี)</div>
+      <p class="indent">
+        สำหรับผู้บริหาร ครู ผู้ฝึกสอน และบุคลากรในสถานศึกษา งานพัฒนาการกีฬา (ฝ่ายกีฬา) ดำเนินการทดสอบและแยกสรุปรายงานผลออกจากการทดสอบนักเรียน โดยใช้เกณฑ์อ้างอิงสมรรถภาพทางกายสำหรับผู้ใหญ่และวัยทำงานตามช่วงอายุ ดังตารางที่ ๓.๗
+      </p>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th>ช่วงอายุ (ปี)</th>
+            <th>เพศ</th>
+            <th>นั่งงอตัว (ซม.)<br/><small>(เกณฑ์ดีขึ้นไป)</small></th>
+            <th>ดันพื้น ๓๐ วิ (ครั้ง)<br/><small>(เกณฑ์ดีขึ้นไป)</small></th>
+            <th>ลุก-นั่ง ๖๐ วิ (ครั้ง)<br/><small>(เกณฑ์ดีขึ้นไป)</small></th>
+            <th>วิ่งเก็บของ (วิ)<br/><small>(เกณฑ์ดีขึ้นไป)</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="2"><strong>๒๐ – ๒๙ ปี</strong></td><td>ชาย</td><td>≥ ๑๕</td><td>≥ ๒๖</td><td>≥ ๓๖</td><td>≤ ๑๐.๕</td></tr>
+          <tr><td>หญิง</td><td>≥ ๑๗</td><td>≥ ๒๐</td><td>≥ ๒๘</td><td>≤ ๑๑.๕</td></tr>
+          <tr><td rowspan="2"><strong>๓๐ – ๓๙ ปี</strong></td><td>ชาย</td><td>≥ ๑๓</td><td>≥ ๒๒</td><td>≥ ๓๑</td><td>≤ ๑๑.๒</td></tr>
+          <tr><td>หญิง</td><td>≥ ๑๕</td><td>≥ ๑๗</td><td>≥ ๒๔</td><td>≤ ๑๒.๒</td></tr>
+          <tr><td rowspan="2"><strong>๔๐ – ๔๙ ปี</strong></td><td>ชาย</td><td>≥ ๑๑</td><td>≥ ๑๘</td><td>≥ ๒๖</td><td>≤ ๑๒.๐</td></tr>
+          <tr><td>หญิง</td><td>≥ ๑๓</td><td>≥ ๑๔</td><td>≥ ๒๐</td><td>≤ ๑๓.๐</td></tr>
+          <tr><td rowspan="2"><strong>๕๐ – ๕๙ ปี</strong></td><td>ชาย</td><td>≥ ๙</td><td>≥ ๑๔</td><td>≥ ๒๐</td><td>≤ ๑๓.๐</td></tr>
+          <tr><td>หญิง</td><td>≥ ๑๑</td><td>≥ ๑๑</td><td>≥ ๑๕</td><td>≤ ๑๔.๐</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>หมายเหตุสำหรับบุคลากรที่มีอายุ ๔๕ ปีขึ้นไป:</strong> แนะนำให้ประเมินความดันโลหิตก่อนทดสอบ และเลือกใช้การเดินเร็ว/วิ่งเหยาะระยะทาง ๘๐๐–๑,๒๐๐ เมตร หรือแบบทดสอบการเดิน ๖ นาที (6-Minute Walk Test) แทนการวิ่งแข่งขันความเร็วสูงเพื่อความปลอดภัย
+      </div>
+
+      <div class="page-num-footer">- ๑๐ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๔ (ขึ้นหน้าใหม่ชัดเจน) ==================== -->
+    <section class="page-sheet" id="ch4">
+      <h1 class="doc-heading">บทที่ ๔<br/>การแปลผล การวางแผนฝึกซ้อม และการใช้ระบบฐานข้อมูล</h1>
+
+      <h2 class="sec-heading">๔.๑ แนวทางการแปลผลและพัฒนาสมรรถภาพรายด้าน</h2>
+      <table class="norm-table">
+        <thead>
+          <tr><th style="width:18%">ระดับประเมิน</th><th style="width:32%">ความหมาย</th><th style="width:50%">แนวทางการวางแผนฝึกซ้อมสำหรับนักกีฬา/นักเรียน</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-vg">ดีมาก (๕ คะแนน)</td><td class="left">สมรรถภาพสูงกว่าเกณฑ์มาตรฐานมาก</td><td class="left">รักษาระดับสมรรถภาพ (Maintenance) และมุ่งฝึกทักษะเฉพาะชนิดกีฬา/แทคติกแข่งขัน</td></tr>
+          <tr><td class="col-g">ดี (๔ คะแนน)</td><td class="left">สมรรถภาพอยู่ในระดับพร้อมแข่งขัน</td><td class="left">เพิ่มความเข้มข้นแบบค่อยเป็นค่อยไป (Progressive Overload) เพื่อก้าวสู่ระดับดีมาก</td></tr>
+          <tr><td class="col-f">ปานกลาง (๓ คะแนน)</td><td class="left">สมรรถภาพอยู่ในเกณฑ์พื้นฐานทั่วไป</td><td class="left">เสริมโปรแกรมฝึกเฉพาะจุดอ่อนสัปดาห์ละ ๓ วัน และติดตามผลซ้ำทุก ๔–๖ สัปดาห์</td></tr>
+          <tr><td class="col-l">ต่ำ (๒ คะแนน)</td><td class="left">สมรรถภาพต่ำกว่าเกณฑ์ที่ควรจะเป็น</td><td class="left">จัดโปรแกรมฟื้นฟูและสร้างพื้นฐานใหม่ (Base Conditioning) ควบคู่การดูแลโภชนาการ</td></tr>
+          <tr><td class="col-vl">ต่ำมาก (๑ คะแนน)</td><td class="left">ต้องได้รับการพัฒนาอย่างเร่งด่วน</td><td class="left">ตรวจประเมินสุขภาพเบื้องต้นและจัดตารางฝึกเฉพาะบุคคลภายใต้การดูแลใกล้ชิด</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="sec-heading">๔.๒ ขั้นตอนการใช้งานระบบฐานข้อมูลงานพัฒนาการกีฬาออนไลน์</h2>
+      <ol>
+        <li><strong>นำเข้าทะเบียนบุคคล:</strong> นำเข้าข้อมูลนักเรียนทั้งโรงเรียนหรือบุคลากรผ่านไฟล์ Excel (`.xlsx`) หรือเพิ่มรายคนในเมนู <em>ทะเบียนนักเรียน & นักกีฬา</em> และ <em>ทะเบียนบุคลากรสถานศึกษา</em></li>
+        <li><strong>บันทึกผลการทดสอบ:</strong> กรอกผลในเมนู <em>สมรรถภาพทางกาย (DPE)</em>, <em>Fitdays</em>, <em>จิตวิทยา/RPE</em> และ <em>โภชนาการตามหลักกรมอนามัย</em> ระบบจะคำนวณเกณฑ์และแจ้งเตือนความเสี่ยงอัตโนมัติ</li>
+        <li><strong>ออกรายงานและบันทึกข้อความประจำเดือน:</strong> เลือกช่วงวัน-เวลาและเปลี่ยนหัวรายการแข่งขันใน <em>ศูนย์ออกรายงานผล</em> (แยกสรุปนักเรียนและบุคลากรชัดเจน) และส่งเข้า <em>ศูนย์งานสารบรรณ</em> เพื่อออกบันทึกข้อความพร้อมภาคผนวกภาพกิจกรรม A4 เสนอผู้อำนวยการโรงเรียน</li>
+      </ol>
+
+      <div class="page-num-footer">- ๑๑ -</div>
+    </section>
+
+    <!-- ==================== บรรณานุกรม (ขึ้นหน้าใหม่ชัดเจน) ==================== -->
+    <section class="page-sheet" id="bib">
+      <h1 class="doc-heading">บรรณานุกรม</h1>
+
+      <div class="bib-item">
+        กรมพลศึกษา กระทรวงการท่องเที่ยวและกีฬา. (๒๕๖๒). <em>คู่มือแบบทดสอบและเกณฑ์มาตรฐานสมรรถภาพทางกายของเด็ก เยาวชน และประชาชนไทย</em>. กรุงเทพฯ: สำนักวิทยาศาสตร์การกีฬา กรมพลศึกษา.
+      </div>
+      <div class="bib-item">
+        กรมอนามัย กระทรวงสาธารณสุข. (๒๕๖๓). <em>ปริมาณสารอาหารอ้างอิงที่ควรได้รับประจำวันสำหรับคนไทย พ.ศ. ๒๕๖๓ (Dietary Reference Intake for Thais 2020)</em>. กรุงเทพฯ: สำนักโภชนาการ กรมอนามัย.
+      </div>
+      <div class="bib-item">
+        กรมอนามัย กระทรวงสาธารณสุข. (๒๕๖๕). <em>คู่มือการบริโภคอาหารตามหลักจานอาหารสุขภาพ ๒:๑:๑ และแนวทางลดหวาน มัน เค็ม ๖:๖:๑ สำหรับวัยเรียนและวัยรุ่น</em>. นนทบุรี: สำนักโภชนาการ กรมอนามัย.
+      </div>
+      <div class="bib-item">
+        ชูศักดิ์ เวชแพศย์ และกันยา ปาละวิวัธน์. (๒๕๕๘). <em>สรีรวิทยาของการออกกำลังกาย</em> (พิมพ์ครั้งที่ ๖). กรุงเทพฯ: สำนักพิมพ์แห่งจุฬาลงกรณ์มหาวิทยาลัย.
+      </div>
+      <div class="bib-item">
+        ระเบียบสำนักนายกรัฐมนตรี ว่าด้วยงานสารบรรณ พ.ศ. ๒๕๒๖ และที่แก้ไขเพิ่มเติม (ฉบับที่ ๔) พ.ศ. ๒๕๖๔. (๒๕๖๔, ๒๕ พฤษภาคม). <em>ราชกิจจานุเบกษา</em>. เล่ม ๑๓๘ ตอนพิเศษ ๑๑๓ ง. หน้า ๑–๑๑.
+      </div>
+      <div class="bib-item">
+        สนธยา สีละมาด. (๒๕๖๐). <em>หลักการฝึกกีฬาสำหรับผู้ฝึกสอนกีฬา</em> (พิมพ์ครั้งที่ ๔). กรุงเทพฯ: สำนักพิมพ์แห่งจุฬาลงกรณ์มหาวิทยาลัย.
+      </div>
+      <div class="bib-item">
+        American College of Sports Medicine (ACSM). (2021). <em>ACSM's Guidelines for Exercise Testing and Prescription</em> (11th ed.). Philadelphia: Wolters Kluwer.
+      </div>
+      <div class="bib-item">
+        Borg, G. (1998). <em>Borg's Perceived Exertion and Pain Scales</em>. Champaign, IL: Human Kinetics.
+      </div>
+      <div class="bib-item">
+        Haff, G. G., & Triplett, N. T. (Eds.). (2016). <em>Essentials of Strength Training and Conditioning</em> (4th ed.). National Strength and Conditioning Association (NSCA). Champaign, IL: Human Kinetics.
+      </div>
+
+      <div class="page-num-footer">- ๑๒ -</div>
+    </section>
+
+    <!-- ==================== ภาคผนวก : แบบบันทึกผลภาคสนาม (A4 แนวนอน / LANDSCAPE) ==================== -->
+    <section class="page-sheet landscape-sheet" id="appendix">
+      <div style="text-align:center" class="no-print"><span class="landscape-badge">📐 หน้ากระดาษ A4 แนวนอน (Landscape ๒๙๗ × ๒๑๐ มม.) — ช่องชื่อ-นามสกุลกว้างเป็นพิเศษ</span></div>
+      <h1 class="doc-heading" style="margin-bottom:8pt">ภาคผนวก : แบบบันทึกผลการทดสอบสมรรถภาพทางกายภาคสนาม (ตามเกณฑ์กรมพลศึกษา)</h1>
+
+      <p style="font-size:15pt;margin-bottom:7pt">
+        <strong>งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ โรงเรียนอบจ.สงขลาพิทยานุสรณ์</strong> &nbsp;&nbsp;
+        ชนิดกีฬา/กลุ่ม: ................................................... &nbsp;&nbsp;
+        ครั้งที่ทดสอบ: ☐ ๑ &nbsp; ☐ ๒ &nbsp;&nbsp;
+        วันที่: ....... / ................... / ๒๕๖๙ &nbsp;&nbsp;
+        เวลา: ................. น.
+      </p>
+
+      <table class="norm-table field-sheet">
+        <thead>
+          <tr>
+            <th style="width:4%">ที่</th>
+            <th style="width:30%">ชื่อ – นามสกุล</th>
+            <th style="width:7%">ชั้น / อายุ</th>
+            <th style="width:5%">เพศ</th>
+            <th style="width:6%">น้ำหนัก<br/>(กก.)</th>
+            <th style="width:6%">ส่วนสูง<br/>(ซม.)</th>
+            <th style="width:7%">นั่งงอตัว<br/>(ซม.)</th>
+            <th style="width:7%">ดันพื้น<br/>๓๐ วิ</th>
+            <th style="width:7%">ลุก-นั่ง<br/>๖๐ วิ</th>
+            <th style="width:7%">วิ่งเก็บของ<br/>(วิ)</th>
+            <th style="width:7%">วิ่ง ๘๐๐/<br/>๑,๐๐๐ ม.</th>
+            <th style="width:7%">ผล DPE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>๑</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๒</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๓</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๔</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๕</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๖</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๗</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๘</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๙</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๑๐</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๑๑</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๑๒</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:12pt;text-align:center;font-size:15pt">
+        <div>
+          <div style="height:22pt"></div>
+          <div>ลงชื่อ ............................................................ ผู้ดำเนินการทดสอบ</div>
+          <div>(นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์)</div>
+          <div>ผู้ช่วยนักพัฒนาการกีฬา</div>
+        </div>
+        <div>
+          <div style="height:22pt"></div>
+          <div>ลงชื่อ ............................................................ ผู้ฝึกสอน / ผู้รับรอง</div>
+          <div>(...........................................................)</div>
+          <div>ตำแหน่ง ............................................................</div>
+        </div>
+      </div>
+
+      <div class="page-num-footer">- ๑๓ -</div>
+    </section>
+
+  </main>
+
+  <script>
+    // ดึงโลโก้โรงเรียนที่ผู้ใช้อัปโหลดไว้ (ถ้ามี) มาแสดงบนหน้าปกอัตโนมัติ
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const customLogo = localStorage.getItem('skp_custom_logo');
+        if (customLogo) {
+          const slot = document.getElementById('coverLogoSlot');
+          if (slot) slot.innerHTML = `<img src="${customLogo}" style="width:100%;height:100%;object-fit:contain;border-radius:50%" alt="ตราโรงเรียน" />`;
+        }
+      } catch (e) {}
+    });
+
+    // แปลงรูป <img> เป็น Data URI เพื่อให้ฝังในไฟล์ Word (.doc) ได้ครบทุกภาพ
+    function imgToDataUri(imgEl) {
+      return new Promise(resolve => {
+        try {
+          if (!imgEl || !imgEl.complete || imgEl.naturalWidth === 0) return resolve(imgEl?.src || '');
+          const c = document.createElement('canvas');
+          const maxW = 680;
+          const scale = imgEl.naturalWidth > maxW ? maxW / imgEl.naturalWidth : 1;
+          c.width = Math.round(imgEl.naturalWidth * scale);
+          c.height = Math.round(imgEl.naturalHeight * scale);
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(imgEl, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', 0.85));
+        } catch (e) {
+          resolve(imgEl?.src || '');
+        }
+      });
+    }
+
+    // ส่งออกคู่มือทั้งเล่มเป็นไฟล์ Word (.doc) พร้อมแยกหน้าแนวตั้ง (บทที่ 1-4) และแนวนอน (ภาคผนวก)
+    async function exportManualToWord() {
+      const clone = document.getElementById('manualDocument').cloneNode(true);
+      const origImgs = document.querySelectorAll('#manualDocument img');
+      const cloneImgs = clone.querySelectorAll('img');
+      for (let i = 0; i < origImgs.length; i++) {
+        const uri = await imgToDataUri(origImgs[i]);
+        if (cloneImgs[i] && uri) {
+          cloneImgs[i].src = uri;
+          cloneImgs[i].setAttribute('width', '360');
+        }
+      }
+      clone.querySelectorAll('.no-print, .page-num-footer').forEach(el => el.remove());
+
+      const landscapeEl = clone.querySelector('.landscape-sheet');
+      const landscapeHtml = landscapeEl ? landscapeEl.outerHTML : '';
+      if (landscapeEl) landscapeEl.remove();
+      const portraitHtml = clone.innerHTML;
+
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>คู่มือการทดสอบสมรรถภาพทางกาย_นางสาวนัฏฐากานต์</title>
+          <style>
+            @page WordSection1 {
+              size: 21.0cm 29.7cm;
+              margin: 1.5cm 2.0cm 2.0cm 3.0cm;
+              mso-header-margin: 1.0cm;
+              mso-footer-margin: 1.0cm;
+            }
+            @page WordSection2 {
+              size: 29.7cm 21.0cm;
+              mso-page-orientation: landscape;
+              margin: 1.5cm 2.0cm 2.0cm 3.0cm;
+              mso-header-margin: 1.0cm;
+              mso-footer-margin: 1.0cm;
+            }
+            div.WordSection1 { page: WordSection1; }
+            div.WordSection2 { page: WordSection2; }
+            body { font-family: "TH Sarabun New", "TH SarabunPSK", "Sarabun", sans-serif; font-size: 16pt; line-height: 1.38; color: #000; }
+            .page-sheet { page-break-before: always; page-break-after: always; }
+            .page-sheet:first-child { page-break-before: auto; }
+            .cover-page { text-align: center; }
+            .cover-title { font-size: 25pt; font-weight: bold; color: #0f2557; }
+            .cover-subtitle { font-size: 18pt; font-weight: bold; color: #1e40af; }
+            .cover-author-box { border: 1pt solid #94a3b8; padding: 10pt; margin: 14pt 0; }
+            h1.doc-heading { text-align: center; font-size: 22pt; font-weight: bold; color: #0f2557; border-bottom: 1.5pt solid #1e3a8a; }
+            h2.sec-heading { font-size: 17.5pt; font-weight: bold; color: #1e3a8a; }
+            p.indent { text-indent: 2.5cm; text-align: justify; }
+            .step-figure { text-align: center; margin: 6pt 0; border: 0.75pt solid #cbd5e1; padding: 6pt; }
+            table.norm-table { width: 100%; border-collapse: collapse; font-size: 13.5pt; margin-bottom: 10pt; }
+            table.norm-table th, table.norm-table td { border: 0.75pt solid #334155; padding: 3pt 4pt; text-align: center; }
+            table.norm-table th { background: #1e3a8a; color: #fff; font-weight: bold; }
+            .col-vg { background: #dcfce7; font-weight: bold; }
+            .col-g  { background: #dbeafe; }
+            .col-f  { background: #fef9c3; }
+            .col-l  { background: #ffedd5; }
+            .col-vl { background: #fee2e2; }
+            .bib-item { margin-left: 1.5cm; text-indent: -1.5cm; margin-bottom: 6pt; }
+            .sign-right { margin-left: 8cm; text-align: center; margin-top: 20pt; }
+          </style>
+        </head>
+        <body>
+          <div class="WordSection1">${portraitHtml}</div>
+          <br clear="all" style="page-break-before:always;mso-break-type:section-break" />
+          <div class="WordSection2">${landscapeHtml}</div>
+        </body>
+        </html>
+      `;
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'คู่มือการทดสอบสมรรถภาพทางกาย_นางสาวนัฏฐากานต์_ทิพย์สุราษฎร์.doc';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบงานพัฒนาการกีฬา & งานสารบรรณ | โรงเรียนอบจ.สงขลาพิทยานุสรณ์</title>
+  <meta name="description" content="ระบบฐานข้อมูลติดตามศักยภาพนักกีฬา วิทยาศาสตร์การกีฬา และระบบร่าง-ตรวจสอบหนังสือราชการตามระเบียบงานสารบรรณ โรงเรียนอบจ.สงขลาพิทยานุสรณ์" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Hidden SVG Symbols: ตราโรงเรียนอบจ.สงขลาพิทยานุสรณ์ และ ตราครุฑราชการ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="skp-logo" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#1e3a8a" stroke-width="5"/>
+        <circle cx="100" cy="100" r="64" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
+        <path id="topArc" d="M 24,100 A 76,76 0 1,1 176,100" fill="none"/>
+        <path id="botArc" d="M 22,102 A 78,78 0 0,0 178,102" fill="none"/>
+        <text font-size="13.5" font-weight="700" fill="#1e3a8a" font-family="Prompt, Sarabun, sans-serif">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">โรงเรียนอบจ.สงขลาพิทยานุสรณ์</textPath>
+        </text>
+        <text font-size="12.5" font-weight="600" fill="#1e3a8a" font-family="Prompt, Sarabun, sans-serif">
+          <textPath href="#botArc" startOffset="50%" text-anchor="middle">องค์การบริหารส่วนจังหวัดสงขลา</textPath>
+        </text>
+        <circle cx="20" cy="100" r="4" fill="#1e3a8a"/>
+        <circle cx="180" cy="100" r="4" fill="#1e3a8a"/>
+        <path d="M 55,122 C 42,100 44,75 56,58 C 52,78 55,100 62,118 Z" fill="#059669"/>
+        <path d="M 145,122 C 158,100 156,75 144,58 C 148,78 145,100 138,118 Z" fill="#059669"/>
+        <path d="M 65,86 L 100,56 L 135,86" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 76,86 L 100,66 L 124,86" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="100" cy="96" rx="18" ry="8" fill="#f59e0b"/>
+        <path d="M 80,104 Q 100,114 120,104 L 112,116 L 88,116 Z" fill="#d97706"/>
+        <rect x="91" y="116" width="18" height="5" rx="2" fill="#b45309"/>
+        <path d="M 72,128 Q 86,124 100,128 T 128,128" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 78,136 Q 90,132 100,136 T 122,136" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 85,144 Q 93,141 100,144 T 115,144" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- ตราครุฑราชการ (ตามระเบียบงานสารบรรณ) -->
+      <symbol id="thai-garuda" viewBox="0 0 120 120">
+        <g fill="#000000">
+          <path d="M60 4 L64 16 L68 24 L52 24 L56 16 Z"/>
+          <circle cx="60" cy="29" r="7"/>
+          <path d="M60 28 L69 31 L60 34 Z"/>
+          <path d="M51 34 C34 26 14 30 6 42 C18 40 28 43 36 48 C22 47 12 52 8 60 C20 57 32 58 42 62 C30 63 22 68 19 74 C31 70 42 69 50 70 Z"/>
+          <path d="M69 34 C86 26 106 30 114 42 C102 40 92 43 84 48 C98 47 108 52 112 60 C100 57 88 58 78 62 C90 63 98 68 101 74 C89 70 78 69 70 70 Z"/>
+          <path d="M51 36 L69 36 L67 74 L53 74 Z"/>
+          <path d="M48 44 Q40 54 47 64" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M72 44 Q80 54 73 64" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M53 74 L42 96 L50 92 L54 108 L60 94 L66 108 L70 92 L78 96 L67 74 Z"/>
+          <path d="M47 76 L36 90 L42 93 L51 81 Z"/>
+          <path d="M73 76 L84 90 L78 93 L69 81 Z"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Shared Datalists for Autocomplete -->
+  <datalist id="athleteNameList"></datalist>
+  <datalist id="competitionList"></datalist>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="school-logo-box" id="sidebarLogoContainer">
+        <svg><use href="#skp-logo"/></svg>
+      </div>
+      <div class="sidebar-title">
+        <h2>งานพัฒนาการกีฬา</h2>
+        <p>โรงเรียนอบจ.สงขลาพิทยานุสรณ์</p>
+      </div>
+    </div>
+
+    <div class="nav-list">
+      <div class="nav-group-label">แดชบอร์ด & ทะเบียนบุคคล</div>
+      <button class="nav-item active" data-tab="overview" onclick="switchTab('overview', this)">📊 ภาพรวมแดชบอร์ด (Overview)</button>
+      <button class="nav-item" data-tab="athletes" onclick="switchTab('athletes', this)">🏅 ทะเบียนนักเรียน & นักกีฬา <span class="nav-badge" id="navAthBadge">0</span></button>
+      <button class="nav-item" data-tab="staff" onclick="switchTab('staff', this)">👔 ทะเบียนบุคลากรสถานศึกษา <span class="nav-badge" id="navStaffBadge">0</span></button>
+
+      <div class="nav-group-label">วิทยาศาสตร์การกีฬา & สุขภาพ</div>
+      <button class="nav-item" data-tab="fitness" onclick="switchTab('fitness', this)">🏃 สมรรถภาพทางกาย (เกณฑ์ DPE)</button>
+      <button class="nav-item" data-tab="fitdays" onclick="switchTab('fitdays', this)">⚖️ องค์ประกอบร่างกาย (Fitdays)</button>
+      <button class="nav-item" data-tab="psychology" onclick="switchTab('psychology', this)">🧠 จิตวิทยาการกีฬา & RPE</button>
+      <button class="nav-item" data-tab="injuries" onclick="switchTab('injuries', this)">🩹 ทะเบียนบาดเจ็บ & ฟื้นฟู (RTP) <span class="nav-badge nav-badge-alert" id="navInjBadge" style="display:none">0</span></button>
+      <button class="nav-item" data-tab="gym" onclick="switchTab('gym', this)">🏋️ ห้องออกกำลังกาย & PM</button>
+      <button class="nav-item" data-tab="nutrition" onclick="switchTab('nutrition', this)">🥗 โภชนาการ & เมนูอาหารรายวัน</button>
+
+      <div class="nav-group-label">รายงานผล & งานสารบรรณ</div>
+      <button class="nav-item" data-tab="reports" onclick="switchTab('reports', this)">📊 รายงานผลหมวดหมู่ & ประจำเดือน (TH Sarabun)</button>
+      <button class="nav-item" data-tab="activities" onclick="switchTab('activities', this)">📸 คลังรูปกิจกรรม (ภาคผนวก) <span class="nav-badge" id="navPhotoBadge">0</span></button>
+      <button class="nav-item" data-tab="memo" onclick="switchTab('memo', this)">📜 งานสารบรรณ & หนังสือราชการ</button>
+      <button class="nav-item" data-tab="admin" onclick="switchTab('admin', this)">⚙️ ตั้งค่าหลังบ้าน & ฐานข้อมูล</button>
+
+      <div class="nav-group-label">คู่มือวิชาการ (ครบ ๖ หมวด)</div>
+      <a class="nav-item" href="manual.html" target="_blank" style="text-decoration:none">📘 ๑. คู่มือสมรรถภาพทางกาย (DPE)</a>
+      <a class="nav-item" href="fitdays-manual.html" target="_blank" style="text-decoration:none">📙 ๒. คู่มือองค์ประกอบร่างกาย (Fitdays)</a>
+      <a class="nav-item" href="nutrition-manual.html" target="_blank" style="text-decoration:none">📗 ๓. คู่มือโภชนาการ (กรมอนามัย)</a>
+      <a class="nav-item" href="psychology-manual.html" target="_blank" style="text-decoration:none">💜 ๔. คู่มือจิตวิทยาการกีฬา & RPE</a>
+      <a class="nav-item" href="injury-manual.html" target="_blank" style="text-decoration:none">❤️ ๕. คู่มือการบาดเจ็บ & ฟื้นฟู (RTP)</a>
+      <a class="nav-item" href="gym-manual.html" target="_blank" style="text-decoration:none">🏋️ ๖. คู่มือห้องออกกำลังกาย & PM</a>
+    </div>
+
+    <div class="sidebar-footer">
+      <strong id="sidebarUserName">ผู้เยี่ยมชม (โหมดดูอย่างเดียว)</strong>
+      <span id="sidebarUserRole">รหัสตั้งต้นแก้ไขข้อมูล: 1234</span>
+      <button type="button" class="sidebar-login-btn" id="sidebarLoginBtn" onclick="openEditorLoginModal()">🔐 เข้าสู่ระบบแก้ไขข้อมูล</button>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" onclick="toggleSidebar()" title="เปิดเมนู" aria-label="เปิดเมนู">☰</button>
+        <div class="topbar-brand">
+          <div class="school-logo-box" style="width:40px;height:40px" id="topbarLogoContainer">
+            <svg><use href="#skp-logo"/></svg>
+          </div>
+          <div>
+            <h1>ระบบติดตามศักยภาพนักกีฬา & งานสารบรรณ</h1>
+            <small>งานพัฒนาการกีฬา โรงเรียนอบจ.สงขลาพิทยานุสรณ์</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-warning" onclick="openQuickModal()">📱 โหมดเด็กกรอกด่วน (RPE)</button>
+        <div id="editorAuthBar" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-login-hero" id="btnOpenEditorLogin" onclick="openEditorLoginModal()">🔐 เข้าสู่ระบบแก้ไขข้อมูล (รหัส 1234)</button>
+          <button type="button" class="btn btn-accent" id="btnEditorProfile" onclick="openEditorLoginModal(true)" style="display:none" title="คลิกเพื่อเปลี่ยนชื่อผู้เข้าใช้"></button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnEditorLogout" onclick="logoutEditorMode()" style="display:none" title="กลับสู่โหมดดูอย่างเดียว">🔒 ล็อก</button>
+        </div>
+        <select id="roleSelect" onchange="changeRole()" style="display:none" aria-label="เลือกโหมดผู้ใช้งาน">
+          <option value="viewer" selected>👁️ โหมด: ดูอย่างเดียว (View-Only)</option>
+          <option value="admin">🔐 โหมด: ผู้เข้าใช้แก้ไขข้อมูล</option>
+        </select>
+        <button class="btn btn-outline" onclick="exportCurrentCSV()">📥 Export CSV</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ พิมพ์ / PDF</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- แถบเข้าสู่ระบบแก้ไขข้อมูลเด่นชัด (ซ่อนอัตโนมัติเมื่อเข้าสู่ระบบแล้ว) -->
+      <div class="editor-login-banner no-print" id="editorLoginBanner">
+        <div class="editor-login-banner-text">
+          <strong>👁️ ขณะนี้คุณกำลังใช้งานใน "โหมดดูอย่างเดียว" — ต้องการเพิ่มหรือแก้ไขข้อมูลใช่หรือไม่?</strong>
+          <small>ผู้เข้าใช้สามารถตั้งชื่อตนเองได้อิสระ และยืนยันด้วยรหัสผ่านตั้งต้น <strong>1234</strong> เพื่อเปิดสิทธิ์เพิ่ม/แก้ไข/ลบข้อมูลทุกหมวด</small>
+        </div>
+        <button type="button" class="btn btn-login-hero" onclick="openEditorLoginModal()">🔐 กดที่นี่เพื่อเข้าสู่ระบบแก้ไขข้อมูล</button>
+      </div>
+
+      <!-- Global Filter Bar -->
+      <div class="filter-bar no-print">
+        <label>ตัวกรอง:</label>
+        <input type="text" id="filterSearch" class="search-input" placeholder="🔍 ค้นหาชื่อ / รหัส / รายการ..." oninput="renderAll()" />
+        <select id="filterSchool" onchange="renderAll()" title="กรองโรงเรียน">
+          <option value="ALL">ทุกโรงเรียน (2 โรงเรียน)</option>
+          <option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์">โรงเรียนอบจ.สงขลาพิทยานุสรณ์</option>
+          <option value="โรงเรียนเกาะแต้วพิทยาสรรค์">โรงเรียนเกาะแต้วพิทยาสรรค์</option>
+        </select>
+        <select id="filterGroup" onchange="renderAll()" title="กรองกลุ่มบุคคล">
+          <option value="ALL">ทุกกลุ่มบุคคล (นักเรียน+บุคลากร)</option>
+          <option value="นักกีฬา">เฉพาะนักกีฬาโรงเรียน</option>
+          <option value="นักเรียนความสามารถพิเศษ">ความสามารถพิเศษ (เกษตร/ดนตรี)</option>
+          <option value="นักเรียนทั่วไป">เฉพาะนักเรียนทั่วไป</option>
+          <option value="บุคลากร">เฉพาะบุคลากรในสถานศึกษา</option>
+        </select>
+        <select id="filterSport" onchange="renderAll()">
+          <option value="ALL">ทุกกีฬา / ความสามารถ (กีฬา+เกษตร+ดนตรี)</option>
+          <option value="ฟุตบอล">ฟุตบอล</option>
+          <option value="ฟุตซอล">ฟุตซอล</option>
+          <option value="วอลเลย์บอล">วอลเลย์บอล</option>
+          <option value="ปันจักสีลัต">ปันจักสีลัต</option>
+          <option value="กรีฑา">กรีฑา</option>
+          <option value="ตะกร้อ">ตะกร้อ</option>
+          <option value="เกษตร">เกษตร (ความสามารถพิเศษ)</option>
+          <option value="ดนตรี">ดนตรี (ความสามารถพิเศษ)</option>
+        </select>
+        <select id="filterGrade" onchange="renderAll()">
+          <option value="ALL">ทุกระดับชั้น (ม.1–ม.6)</option>
+          <option value="ม.1">มัธยมศึกษาปีที่ 1</option>
+          <option value="ม.2">มัธยมศึกษาปีที่ 2</option>
+          <option value="ม.3">มัธยมศึกษาปีที่ 3</option>
+          <option value="ม.4">มัธยมศึกษาปีที่ 4</option>
+          <option value="ม.5">มัธยมศึกษาปีที่ 5</option>
+          <option value="ม.6">มัธยมศึกษาปีที่ 6</option>
+        </select>
+        <input type="date" id="filterDate" onchange="renderAll()" title="กรองตามวันที่" />
+        <button class="btn btn-outline btn-sm" onclick="resetFilters()">ล้างตัวกรอง</button>
+        <span id="syncStatus" class="sync-pill">● พร้อมใช้งาน</span>
+      </div>
+
+      <!-- ================= 1. OVERVIEW ================= -->
+      <section id="sec-overview" class="module-section active">
+        <div class="alert-banner no-print" id="overviewAlertBanner" style="display:none">
+          <div><strong>⚠️ แจ้งเตือนเฝ้าระวังนักกีฬา:</strong> <span id="overviewAlertText"></span></div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-outline btn-sm" onclick="switchTab('psychology')">ดูค่า RPE</button>
+            <button class="btn btn-danger btn-sm" onclick="switchTab('injuries')">ดูทะเบียน RTP</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-blue">
+            <div class="label">นักเรียน / นักกีฬาในทะเบียน</div>
+            <div class="value" id="kpiAthleteCount">0</div>
+            <div class="sub" id="kpiStudentBreakdown">นักกีฬา 0 | นักเรียนทั่วไป 0</div>
+          </div>
+          <div class="kpi-card kpi-gold">
+            <div class="label">บุคลากรในสถานศึกษา</div>
+            <div class="value" id="kpiStaffCount" style="color:var(--gold)">0</div>
+            <div class="sub">บันทึกผลและแยกสรุปรายงานได้</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">รายการทดสอบสมรรถภาพ (DPE)</div>
+            <div class="value" id="kpiFitnessCount">0</div>
+            <div class="sub">เกณฑ์ดี–ดีมาก <span id="kpiFitnessGoodPct">0%</span></div>
+          </div>
+          <div class="kpi-card kpi-gold">
+            <div class="label">ค่าเฉลี่ยความเหนื่อยล้า (RPE)</div>
+            <div class="value" id="kpiAvgRpe" style="color:var(--gold)">0.0</div>
+            <div class="sub">ระดับ 1–10 (อัปเดตเรียลไทม์)</div>
+          </div>
+          <div class="kpi-card kpi-red">
+            <div class="label">อยู่ระหว่างฟื้นฟู (RTP)</div>
+            <div class="value" id="kpiInjuryCount" style="color:var(--danger)">0</div>
+            <div class="sub">ติดตามอาการรายวัน</div>
+          </div>
+          <div class="kpi-card kpi-green">
+            <div class="label">ตรวจเช็กห้องออกกำลังกาย (PM)</div>
+            <div class="value" id="kpiPmCount" style="color:var(--accent)">0</div>
+            <div class="sub">ตรวจสอบความปลอดภัยเชิงป้องกัน</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>เปรียบเทียบจำนวนบันทึกแยกตาม 6 ชนิดกีฬา</h3>
+            </div>
+            <canvas id="sportChart" style="width:100%;height:230px;display:block"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>สัดส่วนระดับสมรรถภาพตามเกณฑ์กรมพลศึกษา (DPE)</h3>
+            </div>
+            <canvas id="dpeChart" style="width:100%;height:230px;display:block"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>ความเคลื่อนไหวล่าสุดทุกกิจกรรม (ระบุวันและเวลา)</h3>
+            <button class="btn btn-accent btn-sm no-print" onclick="switchTab('memo')">📜 ออกบันทึกข้อความประจำเดือน</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>วันที่</th><th>เวลา</th><th>หมวดงาน</th><th>ชื่อ-สกุล / รายการ</th><th>ชนิดกีฬา</th><th>ระดับชั้น</th><th>ผลการประเมิน</th>
+                </tr>
+              </thead>
+              <tbody id="overviewRecentBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2. ATHLETES & ALL STUDENTS REGISTRY ================= -->
+      <section id="sec-athletes" class="module-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>🏅 ทะเบียนนักเรียน & นักกีฬา (๒ โรงเรียน : ร.ร.อบจ.สงขลาฯ ด้านกีฬา • ร.ร.เกาะแต้วฯ ด้านเกษตรและดนตรี)</h3>
+              <small>เลือกโรงเรียนได้ ๒ แห่ง — <strong>ร.ร.อบจ.สงขลาพิทยานุสรณ์</strong> (๖ ชนิดกีฬา) และ <strong>ร.ร.เกาะแต้วพิทยาสรรค์</strong> (ความสามารถพิเศษ ๑. เกษตร และ ๒. ดนตรี)</small>
+            </div>
+          </div>
+
+          <!-- Excel Bulk Import Box -->
+          <div class="excel-import-box admin-only">
+            <div>
+              <h4>📊 นำเข้าข้อมูลนักเรียนทั้งโรงเรียนจากไฟล์ Excel / CSV ทีเดียว (รองรับทั้ง 2 โรงเรียน)</h4>
+              <p>รองรับไฟล์ <strong>.xlsx, .xls, .csv</strong> (จับคู่คอลัมน์ รหัสนักเรียน, โรงเรียน, ชื่อ-สกุล, ระดับชั้น, ห้อง, ประเภท, ชนิดกีฬา/ความสามารถ [เกษตร/ดนตรี] อัตโนมัติ)</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <select id="studentImportDefaultSchool" title="โรงเรียนเริ่มต้น (กรณีไฟล์ไม่มีคอลัมน์โรงเรียน)" style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:12.2px;background:#fff">
+                <option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์">🏫 เริ่มต้น: ร.ร.อบจ.สงขลาฯ</option>
+                <option value="โรงเรียนเกาะแต้วพิทยาสรรค์">🌱 เริ่มต้น: ร.ร.เกาะแต้วฯ</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" onclick="ExcelHelper.downloadTemplate('students')">📥 ดาวน์โหลดไฟล์ต้นแบบ Excel</button>
+              <button type="button" class="btn btn-accent btn-sm" onclick="document.getElementById('studentExcelInput').click()">📎 แนบไฟล์ Excel นักเรียนทั้งโรงเรียน</button>
+              <input type="file" id="studentExcelInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleExcelImportFile(event, 'ATHLETES')" />
+            </div>
+          </div>
+
+          <!-- Individual Add Form (รองรับ 2 โรงเรียน + เกษตร/ดนตรี) -->
+          <form class="form-grid admin-only" onsubmit="submitAthlete(event)">
+            <div class="form-group">
+              <label>โรงเรียน (เลือกได้ 2 โรงเรียน)</label>
+              <select id="athSchool" onchange="onAthleteSchoolChange()">
+                <option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์" selected>โรงเรียนอบจ.สงขลาพิทยานุสรณ์ (ด้านกีฬา)</option>
+                <option value="โรงเรียนเกาะแต้วพิทยาสรรค์">โรงเรียนเกาะแต้วพิทยาสรรค์ (ด้านเกษตร / ดนตรี)</option>
+              </select>
+            </div>
+            <div class="form-group"><label>รหัสนักเรียน</label><input id="athCode" placeholder="เช่น 69001" /></div>
+            <div class="form-group span-2"><label>ชื่อ-สกุลนักเรียน/นักกีฬา (นาย/นางสาว/ด.ช./ด.ญ.)</label><input required id="athName" placeholder="เช่น นายธนกฤต สุขสวัสดิ์" /></div>
+            <div class="form-group"><label>ประเภท</label>
+              <select id="athGroupType">
+                <option value="นักกีฬา" selected>นักกีฬาโรงเรียน</option>
+                <option value="นักเรียนความสามารถพิเศษ">ความสามารถพิเศษ (เกษตร/ดนตรี)</option>
+                <option value="นักเรียนทั่วไป">นักเรียนทั่วไป</option>
+              </select>
+            </div>
+            <div class="form-group"><label>ระดับชั้น</label>
+              <select id="athGrade"><option>ม.1</option><option>ม.2</option><option>ม.3</option><option selected>ม.4</option><option>ม.5</option><option>ม.6</option></select>
+            </div>
+            <div class="form-group"><label>ห้อง</label><input id="athRoom" placeholder="เช่น 1" value="1" /></div>
+            <div class="form-group"><label id="athSportLabel">ชนิดกีฬา (ร.ร.อบจ.สงขลาฯ)</label>
+              <select id="athSport">
+                <option value="ฟุตบอล">ฟุตบอล</option>
+                <option value="ฟุตซอล">ฟุตซอล</option>
+                <option value="วอลเลย์บอล">วอลเลย์บอล</option>
+                <option value="ปันจักสีลัต">ปันจักสีลัต</option>
+                <option value="กรีฑา">กรีฑา</option>
+                <option value="ตะกร้อ">ตะกร้อ</option>
+                <option value="-">- (นักเรียนทั่วไป)</option>
+              </select>
+            </div>
+            <div class="form-group"><label>ตำแหน่ง / สาขาความสามารถ</label><input id="athPosition" placeholder="เช่น กองกลาง, เกษตรอินทรีย์, ดนตรีสากล" /></div>
+            <div class="form-group" style="justify-content:flex-end"><button type="submit" class="btn btn-primary">+ เพิ่มนักเรียน / นักกีฬา</button></div>
+          </form>
+
+          <!-- Sub-filter Pills -->
+          <div class="pill-tabs no-print">
+            <button type="button" class="pill-tab active" data-subfilter="ALL" onclick="setStudentSubFilter('ALL', this)">ทั้งหมด (<span id="cntStuAll">0</span>)</button>
+            <button type="button" class="pill-tab" data-subfilter="SCHOOL_SKP" onclick="setStudentSubFilter('SCHOOL_SKP', this)">ร.ร.อบจ.สงขลาฯ (<span id="cntStuSkp">0</span>)</button>
+            <button type="button" class="pill-tab" data-subfilter="SCHOOL_KT" onclick="setStudentSubFilter('SCHOOL_KT', this)">ร.ร.เกาะแต้วฯ (<span id="cntStuKt">0</span>)</button>
+            <button type="button" class="pill-tab" data-subfilter="นักกีฬา" onclick="setStudentSubFilter('นักกีฬา', this)">นักกีฬา (<span id="cntStuAth">0</span>)</button>
+            <button type="button" class="pill-tab" data-subfilter="นักเรียนความสามารถพิเศษ" onclick="setStudentSubFilter('นักเรียนความสามารถพิเศษ', this)">เกษตร / ดนตรี (<span id="cntStuTalent">0</span>)</button>
+            <button type="button" class="pill-tab" data-subfilter="นักเรียนทั่วไป" onclick="setStudentSubFilter('นักเรียนทั่วไป', this)">นักเรียนทั่วไป (<span id="cntStuGen">0</span>)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>รหัส</th><th>โรงเรียน</th><th>ชื่อ-สกุล</th><th>ประเภท</th><th>ชั้น / ห้อง</th><th>กีฬา / ความสามารถ</th><th>ตำแหน่ง / สาขา</th><th>อัปเดตล่าสุด</th><th class="admin-only">จัดการ (Admin)</th>
+                </tr>
+              </thead>
+              <tbody id="athletesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2.5 STAFF REGISTRY (ทะเบียนบุคลากรในสถานศึกษา — รองรับทั้ง ๒ โรงเรียน) ================= -->
+      <section id="sec-staff" class="module-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>👔 ทะเบียนบุคลากรในสถานศึกษา (รองรับทั้ง ๒ โรงเรียน: ร.ร.อบจ.สงขลาพิทยานุสรณ์ &amp; ร.ร.เกาะแต้วพิทยาสรรค์)</h3>
+              <small>นำเข้าบุคลากรทั้งโรงเรียนจากไฟล์ Excel / CSV ทีเดียวได้ หรือเพิ่มรายคน สามารถบันทึกสมรรถภาพ Fitdays จิตวิทยา/RPE และแยกสรุปรายงานได้ครบถ้วน</small>
+            </div>
+            <button class="btn btn-info btn-sm no-print" onclick="openStaffSummaryReport()">📋 ออกรายงานผลเฉพาะบุคลากร</button>
+          </div>
+
+          <div class="excel-import-box no-print">
+            <div>
+              <h4>📊 นำเข้าข้อมูลบุคลากรทั้งโรงเรียนจากไฟล์ Excel / CSV ทีเดียว (รองรับทั้ง ๒ โรงเรียน)</h4>
+              <p>รองรับไฟล์ <strong>.xlsx, .xls, .csv</strong> — หากไฟล์มีคอลัมน์ <strong>โรงเรียน</strong> ระบบจะแยก ๒ โรงเรียนให้อัตโนมัติ หรือเลือกโรงเรียนเริ่มต้นด้านขวาสำหรับนำเข้าแยกทีละโรงเรียน</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <select id="staffImportDefaultSchool" title="โรงเรียนเริ่มต้น (กรณีไฟล์ Excel/CSV ไม่มีคอลัมน์โรงเรียน)" style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:12.2px;background:#fff">
+                <option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์">🏫 เริ่มต้น: ร.ร.อบจ.สงขลาพิทยานุสรณ์</option>
+                <option value="โรงเรียนเกาะแต้วพิทยาสรรค์">🌱 เริ่มต้น: ร.ร.เกาะแต้วพิทยาสรรค์</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" onclick="ExcelHelper.downloadTemplate('staff')">📥 ไฟล์ต้นแบบบุคลากร ๒ โรงเรียน (Excel)</button>
+              <button type="button" class="btn btn-accent btn-sm" onclick="document.getElementById('staffExcelInput').click()">📎 แนบไฟล์ Excel / CSV บุคลากรทั้งโรงเรียน</button>
+              <input type="file" id="staffExcelInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleExcelImportFile(event, 'STAFF')" />
+            </div>
+          </div>
+
+          <form class="form-grid admin-only" onsubmit="submitStaff(event)">
+            <div class="form-group">
+              <label>โรงเรียน (เลือกได้ ๒ โรงเรียน)</label>
+              <select id="stfSchool">
+                <option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์" selected>โรงเรียนอบจ.สงขลาพิทยานุสรณ์</option>
+                <option value="โรงเรียนเกาะแต้วพิทยาสรรค์">โรงเรียนเกาะแต้วพิทยาสรรค์</option>
+              </select>
+            </div>
+            <div class="form-group"><label>รหัสบุคลากร</label><input id="stfCode" placeholder="เช่น T001 / KT-T01" /></div>
+            <div class="form-group span-2"><label>ชื่อ-สกุลบุคลากร (คำนำหน้าเต็ม)</label><input required id="stfName" placeholder="เช่น นายวิชัย พลศึกษา" /></div>
+            <div class="form-group"><label>กลุ่มสาระ / ฝ่ายงาน</label><input required id="stfDept" placeholder="เช่น กลุ่มสาระสุขศึกษาและพลศึกษา" /></div>
+            <div class="form-group"><label>ตำแหน่ง</label><input required id="stfPos" placeholder="เช่น ครูผู้ฝึกสอน / ผู้ช่วยนักพัฒนาการกีฬา" /></div>
+            <div class="form-group"><label>กีฬา / ความสามารถที่ดูแล</label>
+              <select id="stfSport"><option>ออกกำลังกายทั่วไป</option><option>ฟุตบอล</option><option>ฟุตซอล</option><option>วอลเลย์บอล</option><option>ปันจักสีลัต</option><option>กรีฑา</option><option>ตะกร้อ</option><option>เกษตร</option><option>ดนตรี</option><option>วิ่งเพื่อสุขภาพ</option></select>
+            </div>
+            <div class="form-group"><label>เบอร์ติดต่อ</label><input id="stfPhone" placeholder="08x-xxx-xxxx" /></div>
+            <div class="form-group" style="justify-content:flex-end"><button type="submit" class="btn btn-primary">+ เพิ่มบุคลากร</button></div>
+          </form>
+
+          <!-- Sub-filter Pills แยกบุคลากร ๒ โรงเรียน -->
+          <div class="pill-tabs no-print">
+            <button type="button" class="pill-tab active" data-stafffilter="ALL" onclick="setStaffSubFilter('ALL', this)">ทั้งหมด (<span id="cntStfAll">0</span>)</button>
+            <button type="button" class="pill-tab" data-stafffilter="SCHOOL_SKP" onclick="setStaffSubFilter('SCHOOL_SKP', this)">🏫 ร.ร.อบจ.สงขลาพิทยานุสรณ์ (<span id="cntStfSkp">0</span>)</button>
+            <button type="button" class="pill-tab" data-stafffilter="SCHOOL_KT" onclick="setStaffSubFilter('SCHOOL_KT', this)">🌱 ร.ร.เกาะแต้วพิทยาสรรค์ (<span id="cntStfKt">0</span>)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>รหัส</th><th>โรงเรียน</th><th>ชื่อ-สกุล</th><th>กลุ่มสาระ / ฝ่ายงาน</th><th>ตำแหน่ง</th><th>กีฬา / กิจกรรม</th><th>เบอร์ติดต่อ</th><th>อัปเดตล่าสุด</th><th class="admin-only">จัดการ (Admin)</th>
+                </tr>
+              </thead>
+              <tbody id="staffTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3. FITNESS (DPE — ย้อนหลัง 3 ปีการศึกษา ภาคเรียนละ 2 ครั้ง) ================= -->
+      <section id="sec-fitness" class="module-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>🏃 ทดสอบสมรรถภาพทางกายตามเกณฑ์กรมพลศึกษา (DPE) — บันทึก & ดูย้อนหลัง 3 ปีการศึกษา (ภาคเรียนละ 2 ครั้ง)</h3>
+              <small>เลือกปีการศึกษา (2567–2569) ภาคเรียนที่ 1–2 และครั้งที่ 1–2 พร้อมตารางเปรียบเทียบพัฒนาการย้อนหลัง 3 ปีอัตโนมัติ</small>
+            </div>
+            <a href="manual.html" target="_blank" class="btn btn-info btn-sm no-print" style="text-decoration:none">📘 เปิดคู่มือ & ตารางเกณฑ์กรมพลศึกษาละเอียด</a>
+          </div>
+          <form class="form-grid admin-only" onsubmit="submitFitness(event)">
+            <div class="form-group"><label>ชื่อ-สกุล (นักเรียน/บุคลากร)</label><input required id="fitName" list="athleteNameList" onchange="autoFillAthleteMeta('fitName','fitGrade','fitSport','fitGroupType','fitSchool')" placeholder="เลือกหรือพิมพ์ชื่อ-สกุล" /></div>
+            <div class="form-group"><label>โรงเรียน</label>
+              <select id="fitSchool" onchange="syncSkillOptionsBySchool('fitSchool','fitSport','fitGroupType',true)"><option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์">โรงเรียนอบจ.สงขลาพิทยานุสรณ์</option><option value="โรงเรียนเกาะแต้วพิทยาสรรค์">โรงเรียนเกาะแต้วพิทยาสรรค์ (เกษตร/ดนตรี)</option></select>
+            </div>
+            <div class="form-group"><label>กลุ่มบุคคล</label>
+              <select id="fitGroupType"><option value="นักกีฬา">นักกีฬา</option><option value="นักเรียนความสามารถพิเศษ">ความสามารถพิเศษ (เกษตร/ดนตรี)</option><option value="นักเรียนทั่วไป">นักเรียนทั่วไป</option><option value="บุคลากร">บุคลากร</option></select>
+            </div>
+            <div class="form-group"><label>ระดับชั้น / ฝ่ายงาน</label>
+              <select id="fitGrade"><option>ม.1</option><option>ม.2</option><option>ม.3</option><option selected>ม.4</option><option>ม.5</option><option>ม.6</option><option>บุคลากร</option></select>
+            </div>
+            <div class="form-group"><label>ชนิดกีฬา / ความสามารถ</label>
+              <select id="fitSport"><option>ฟุตบอล</option><option>ฟุตซอล</option><option>วอลเลย์บอล</option><option>ปันจักสีลัต</option><option>กรีฑา</option><option>ตะกร้อ</option><option>เกษตร</option><option>ดนตรี</option><option>ออกกำลังกายทั่วไป</option></select>
+            </div>
+            <div class="form-group"><label>ปีการศึกษา</label>
+              <select id="fitAcademicYear"><option value="2569" selected>ปีการศึกษา 2569</option><option value="2568">ปีการศึกษา 2568</option><option value="2567">ปีการศึกษา 2567</option></select>
+            </div>
+            <div class="form-group"><label>ภาคเรียน</label>
+              <select id="fitSemester"><option value="ภาคเรียนที่ 1" selected>ภาคเรียนที่ 1</option><option value="ภาคเรียนที่ 2">ภาคเรียนที่ 2</option></select>
+            </div>
+            <div class="form-group"><label>ครั้งที่ทดสอบ (ภาคเรียนละ 2 ครั้ง)</label>
+              <select id="fitRound"><option value="ครั้งที่ 1">ครั้งที่ 1 (ต้นภาคเรียน)</option><option value="ครั้งที่ 2">ครั้งที่ 2 (ปลายภาคเรียน)</option></select>
+            </div>
+            <div class="form-group"><label>วันที่ทดสอบ</label><input type="date" required id="fitDate" /></div>
+            <div class="form-group"><label>เวลาที่ทดสอบ</label><input type="time" required id="fitTime" /></div>
+            <div class="form-group"><label>นั่งงอตัว (ซม.)</label><input type="number" step="0.1" required id="fitSitReach" value="18" /></div>
+            <div class="form-group"><label>ดันพื้น 30 วิ (ครั้ง)</label><input type="number" required id="fitPushUp" value="30" /></div>
+            <div class="form-group"><label>ลุก-นั่ง 60 วิ (ครั้ง)</label><input type="number" required id="fitSitUp" value="42" /></div>
+            <div class="form-group"><label>วิ่งเก็บของ (วินาที)</label><input type="number" step="0.1" required id="fitShuttle" value="10.0" /></div>
+            <div class="form-group"><label>วิ่ง 800/1000 ม. (นาที:วิ)</label><input required id="fitRun" value="03:25" /></div>
+            <div class="form-group" style="justify-content:flex-end"><button type="submit" class="btn btn-primary">+ บันทึกผลทดสอบ</button></div>
+          </form>
+
+          <!-- แถบเลือกดูผลย้อนหลัง 3 ปีการศึกษา & ภาคเรียน -->
+          <div class="sub-toolbar no-print">
+            <div class="sub-toolbar-group">
+              <label>📅 ดูข้อมูลย้อนหลัง 3 ปีการศึกษา:</label>
+              <select id="fitFilterYear" onchange="renderAll()">
+                <option value="ALL">ทุกปีการศึกษา (2567–2569)</option>
+                <option value="2569">ปีการศึกษา 2569</option>
+                <option value="2568">ปีการศึกษา 2568</option>
+                <option value="2567">ปีการศึกษา 2567</option>
+              </select>
+              <select id="fitFilterSemester" onchange="renderAll()">
+                <option value="ALL">ทุกภาคเรียน (1 และ 2)</option>
+                <option value="ภาคเรียนที่ 1">ภาคเรียนที่ 1</option>
+                <option value="ภาคเรียนที่ 2">ภาคเรียนที่ 2</option>
+              </select>
+              <select id="fitFilterRound" onchange="renderAll()">
+                <option value="ALL">ทุกครั้ง (ครั้งที่ 1 และ 2)</option>
+                <option value="ครั้งที่ 1">ครั้งที่ 1</option>
+                <option value="ครั้งที่ 2">ครั้งที่ 2</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleFitness3YearMatrix()">📈 สลับดูตารางเปรียบเทียบย้อนหลัง 3 ปี (6 ภาคเรียน × 2 ครั้ง)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ปี / ภาคเรียน / ครั้งที่</th><th>วันที่</th><th>ชื่อ-สกุล / โรงเรียน</th><th>ชั้น</th><th>กีฬา/ด้าน</th>
+                  <th>งอตัว (ซม.)</th><th>ดันพื้น</th><th>ลุก-นั่ง</th><th>เก็บของ (วิ)</th><th>วิ่งระยะไกล</th><th>เกณฑ์ DPE</th><th class="admin-only">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="fitnessTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- ตารางสรุปพัฒนาการย้อนหลัง 3 ปีการศึกษา (ภาคเรียนละ 2 ครั้ง = 12 ช่อง) -->
+          <div class="history-matrix-wrap" id="fitnessHistoryMatrixWrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+              <strong style="color:var(--primary);font-size:14px">📈 ตารางเปรียบเทียบผลสมรรถภาพทางกายย้อนหลัง 3 ปีการศึกษา (ภาคเรียนละ 2 ครั้ง : รวม 12 รอบทดสอบ)</strong>
+              <small style="color:var(--muted)">ท.1/1 = ภาคเรียนที่ 1 ครั้งที่ 1 | ท.1/2 = ภาคเรียนที่ 1 ครั้งที่ 2 | ท.2/1 = ภาคเรียนที่ 2 ครั้งที่ 1 | ท.2/2 = ภาคเรียนที่ 2 ครั้งที่ 2</small>
+            </div>
+            <div class="table-wrap">
+              <table class="history-matrix-table" id="fitness3YearMatrixTable"></table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. FITDAYS ================= -->
+      <section id="sec-fitdays" class="module-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>วิเคราะห์องค์ประกอบร่างกาย (Fitdays Body Composition)</h3>
+            <a href="fitdays-manual.html" target="_blank" class="btn btn-info btn-sm no-print" style="text-decoration:none">📙 เปิดคู่มือองค์ประกอบร่างกาย & เกณฑ์ Fitdays</a>
+          </div>
+          <form class="form-grid admin-only" onsubmit="submitFitdays(event)">
+            <div class="form-group"><label>ชื่อ-สกุล (นักเรียน/บุคลากร)</label><input required id="fdName" list="athleteNameList" onchange="autoFillAthleteMeta('fdName','fdGrade','fdSport','fdGroupType','fdSchool')" placeholder="เลือกหรือพิมพ์ชื่อ-สกุล" /></div>
+            <div class="form-group"><label>โรงเรียน</label>
+              <select id="fdSchool" onchange="syncSkillOptionsBySchool('fdSchool','fdSport','fdGroupType',true)"><option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์">โรงเรียนอบจ.สงขลาพิทยานุสรณ์</option><option value="โรงเรียนเกาะแต้วพิทยาสรรค์">โรงเรียนเกาะแต้วพิทยาสรรค์ (เกษตร/ดนตรี)</option></select>
+            </div>
+            <div class="form-group"><label>กลุ่มบุคคล</label>
+              <select id="fdGroupType"><option value="นักกีฬา">นักกีฬา</option><option value="นักเรียนความสามารถพิเศษ">ความสามารถพิเศษ (เกษตร/ดนตรี)</option><option value="นักเรียนทั่วไป">นักเรียนทั่วไป</option><option value="บุคลากร">บุคลากร</option></select>
+            </div>
+            <div class="form-group"><label>ระดับชั้น / ฝ่ายงาน</label>
+              <select id="fdGrade"><option>ม.1</option><option>ม.2</option><option>ม.3</option><option selected>ม.4</option><option>ม.5</option><option>ม.6</option><option>บุคลากร</option></select>
+            </div>
+            <div class="form-group"><label>ชนิดกีฬา / ความสามารถ</label>
+              <select id="fdSport"><option>ฟุตบอล</option><option>ฟุตซอล</option><option>วอลเลย์บอล</option><option>ปันจักสีลัต</option><option>กรีฑา</option><option>ตะกร้อ</option><option>เกษตร</option><option>ดนตรี</option><option>ออกกำลังกายทั่วไป</option></select>
+            </div>
+            <div class="form-group"><label>วันที่วัดผล</label><input type="date" required id="fdDate" /></div>
+            <div class="form-group"><label>เวลาที่วัดผล</label><input type="time" required id="fdTime" /></div>
+            <div class="form-group"><label>น้ำหนัก (กก.)</label><input type="number" step="0.1" required id="fdWeight" value="60.0" oninput="autoCalcBmi()" /></div>
+            <div class="form-group"><label>ส่วนสูง (ซม. เพื่อคำนวณ BMI)</label><input type="number" step="0.5" id="fdHeight" placeholder="เช่น 170" oninput="autoCalcBmi()" /></div>
+            <div class="form-group"><label>BMI</label><input type="number" step="0.1" required id="fdBmi" value="20.5" /></div>
+            <div class="form-group"><label>ไขมันในร่างกาย (%)</label><input type="number" step="0.1" required id="fdFat" value="13.5" /></div>
+            <div class="form-group"><label>มวลกล้ามเนื้อ (กก.)</label><input type="number" step="0.1" required id="fdMuscle" value="48.5" /></div>
+            <div class="form-group"><label>ไขมันช่องท้อง</label><input type="number" required id="fdVisceral" value="3" /></div>
+            <div class="form-group"><label>น้ำในร่างกาย (%)</label><input type="number" step="0.1" required id="fdWater" value="61.0" /></div>
+            <div class="form-group"><label>BMR (kcal)</label><input type="number" required id="fdBmr" value="1580" /></div>
+            <div class="form-group"><label>อายุร่างกาย (ปี)</label><input type="number" id="fdBodyAge" value="16" /></div>
+            <div class="form-group" style="justify-content:flex-end"><button type="submit" class="btn btn-primary">+ บันทึก Fitdays</button></div>
+          </form>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>วันที่</th><th>เวลา</th><th>ชื่อ-สกุล</th><th>ชั้น</th><th>กีฬา/ด้าน</th>
+                  <th>น้ำหนัก (กก.)</th><th>BMI</th><th>ไขมัน (%)</th><th>กล้ามเนื้อ (กก.)</th><th>ไขมันช่องท้อง</th><th>น้ำ (%)</th><th>BMR</th><th class="admin-only">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="fitdaysTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 5. PSYCHOLOGY & RPE (พร้อมรายการแข่งขัน ก่อนแข่ง/ระหว่างแข่ง/หลังแข่ง) ================= -->
+      <section id="sec-psychology" class="module-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>🧠 จิตวิทยาการกีฬา (ก่อนแข่ง • ระหว่างแข่ง • หลังแข่ง) & ความเหนื่อยล้า (RPE 1–10)</h3>
+              <small>รองรับการระบุรายการแข่งขัน ทดสอบครบ 3 ระยะ (ก่อนแข่ง / ระหว่างแข่ง / หลังแข่ง) และออกรายงานผลสรุปแยกตามรายการแข่งขันได้ทันที</small>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+              <button type="button" class="btn btn-accent btn-sm" onclick="openCompetitionModal('psychology')">🏆 + เพิ่มรายการแข่งขัน</button>
+              <a href="psychology-manual.html" target="_blank" class="btn btn-info btn-sm" style="text-decoration:none">💜 เปิดคู่มือจิตวิทยา & RPE</a>
+              <button class="btn btn-warning btn-sm" onclick="openQuickModal()">📱 เปิดโหมดเด็กกรอกด่วน</button>
+            </div>
+          </div>
+          <form class="form-grid admin-only" onsubmit="submitPsychology(event)">
+            <div class="form-group span-2">
+              <label style="display:flex;justify-content:space-between;align-items:center">
+                <span>🏆 รายการแข่งขัน / กิจกรรม (พิมพ์ชื่อรายการใหม่หรือเลือกจากรายการเดิม)</span>
+                <button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:11px" onclick="openCompetitionModal('psychology')">+ เพิ่ม/จัดการรายการแข่งขัน</button>
+              </label>
+              <input id="psyCompetition" list="competitionList" placeholder="เช่น กีฬานักเรียน อปท. แห่งประเทศไทย ๒๕๖๙ / การฝึกซ้อมประจำวัน" value="กีฬานักเรียน อปท. แห่งประเทศไทย ๒๕๖๙" />
+            </div>
+            <div class="form-group"><label>ช่วงเวลาประเมิน (ก่อน/ระหว่าง/หลังแข่ง)</label>
+              <select id="psyPhase">
+                <option value="ก่อนแข่ง (Pre-Competition)" selected>ก่อนแข่ง (Pre-Competition)</option>
+                <option value="ระหว่างแข่ง (During Competition)">ระหว่างแข่ง (During Competition)</option>
+                <option value="หลังแข่ง (Post-Competition)">หลังแข่ง (Post-Competition)</option>
+                <option value="ก่อนซ้อม (Pre-Training)">ก่อนซ้อม (Pre-Training)</option>
+                <option value="หลังซ้อม (Post-Training)">หลังซ้อม (Post-Training)</option>
+              </select>
+            </div>
+            <div class="form-group"><label>ชื่อ-สกุล (นักเรียน/บุคลากร)</label><input required id="psyName" list="athleteNameList" onchange="autoFillAthleteMeta('psyName','psyGrade','psySport','psyGroupType','psySchool')" placeholder="เลือกหรือพิมพ์ชื่อ-สกุล" /></div>
+            <div class="form-group"><label>โรงเรียน</label>
+              <select id="psySchool" onchange="syncSkillOptionsBySchool('psySchool','psySport','psyGroupType',true)"><option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์">โรงเรียนอบจ.สงขลาพิทยานุสรณ์</option><option value="โรงเรียนเกาะแต้วพิทยาสรรค์">โรงเรียนเกาะแต้วพิทยาสรรค์ (เกษตร/ดนตรี)</option></select>
+            </div>
+            <div class="form-group"><label>กลุ่มบุคคล</label>
+              <select id="psyGroupType"><option value="นักกีฬา">นักกีฬา</option><option value="นักเรียนความสามารถพิเศษ">ความสามารถพิเศษ (เกษตร/ดนตรี)</option><option value="นักเรียนทั่วไป">นักเรียนทั่วไป</option><option value="บุคลากร">บุคลากร</option></select>
+            </div>
+            <div class="form-group"><label>ระดับชั้น / ฝ่ายงาน</label>
+              <select id="psyGrade"><option>ม.1</option><option>ม.2</option><option>ม.3</option><option selected>ม.4</option><option>ม.5</option><option>ม.6</option><option>บุคลากร</option></select>
+            </div>
+            <div class="form-group"><label>ชนิดกีฬา / ความสามารถ</label>
+              <select id="psySport"><option>ฟุตบอล</option><option>ฟุตซอล</option><option>วอลเลย์บอล</option><option>ปันจักสีลัต</option><option>กรีฑา</option><option>ตะกร้อ</option><option>เกษตร</option><option>ดนตรี</option><option>ออกกำลังกายทั่วไป</option></select>
+            </div>
+            <div class="form-group"><label>วันที่บันทึก</label><input type="date" required id="psyDate" /></div>
+            <div class="form-group"><label>เวลาที่บันทึก</label><input type="time" required id="psyTime" /></div>
+            <div class="form-group"><label>ระดับความเหนื่อย RPE (1-10)</label><input type="number" min="1" max="10" required id="psyRpe" value="7" /></div>
+            <div class="form-group"><label>สภาพจิตใจ / อารมณ์</label>
+              <select id="psyMood"><option>สดชื่น/พร้อมแข่งขัน</option><option>มุ่งมั่นสูง</option><option>ตื่นเต้น/กดดันเล็กน้อย</option><option>เหนื่อยล้าปานกลาง</option><option>เครียด/กังวล</option><option>ล้าสะสม</option></select>
+            </div>
+            <div class="form-group"><label>ชั่วโมงการนอน</label><input type="number" step="0.5" id="psySleep" value="7.5" /></div>
+            <div class="form-group"><label>หมายเหตุ</label><input id="psyNote" placeholder="บันทึกเพิ่มเติม" /></div>
+            <div class="form-group" style="justify-content:flex-end"><button type="submit" class="btn btn-primary">+ บันทึกผลจิตวิทยา</button></div>
+          </form>
+
+          <!-- แถบกรองตามรายการแข่งขัน -->
+          <div class="sub-toolbar no-print">
+            <div class="sub-toolbar-group">
+              <label>🏆 กรองตามรายการแข่งขัน:</label>
+              <select id="psyFilterCompetition" onchange="renderAll()">
+                <option value="ALL">ทุกรายการแข่งขัน / การฝึกซ้อม</option>
+              </select>
+              <select id="psyFilterPhase" onchange="renderAll()">
+                <option value="ALL">ทุกช่วงเวลาประเมิน</option>
+                <option value="ก่อนแข่ง">ก่อนแข่ง (Pre-Competition)</option>
+                <option value="ระหว่างแข่ง">ระหว่างแข่ง (During Competition)</option>
+                <option value="หลังแข่ง">หลังแข่ง (Post-Competition)</option>
+                <option value="ก่อนซ้อม">ก่อนซ้อม (Pre-Training)</option>
+                <option value="หลังซ้อม">หลังซ้อม (Post-Training)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>วันที่ / เวลา</th><th>รายการแข่งขัน</th><th>ชื่อ-สกุล</th><th>ชั้น</th><th>กีฬา/ด้าน</th><th>ช่วงเวลา</th><th>RPE (1-10)</th><th>สภาพจิตใจ</th><th>นอน (ชม.)</th><th>หมายเหตุ</th><th class="admin-only">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="psychologyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- รายงานผลการทดสอบจิตวิทยาแยกตามรายการแข่งขัน (ก่อนแข่ง / ระหว่างแข่ง / หลังแข่ง) -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>🏆 รายงานผลการทดสอบจิตวิทยาแยกตามรายการแข่งขัน (ก่อนแข่ง • ระหว่างแข่ง • หลังแข่ง — ฟอนต์ TH Sarabun)</h3>
+              <small>เลือกรายการแข่งขันเพื่อเปรียบเทียบระดับความพร้อมและ RPE ของนักกีฬาแต่ละคนทั้ง 3 ระยะ พร้อมส่งออก Word / พิมพ์ A4</small>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center" class="no-print">
+              <select id="psyCompReportSelect" onchange="renderPsychologyCompetitionReport()" style="min-width:220px"></select>
+              <select id="psyCompReportSport" onchange="renderPsychologyCompetitionReport()" title="แยกดูรายชนิดกีฬา หรือ เกษตร/ดนตรี">
+                <option value="ALL">ทุกกีฬา / เกษตร / ดนตรี</option>
+                <option value="ฟุตบอล">⚽ ฟุตบอล</option>
+                <option value="ฟุตซอล">🥅 ฟุตซอล</option>
+                <option value="วอลเลย์บอล">🏐 วอลเลย์บอล</option>
+                <option value="ปันจักสีลัต">🥋 ปันจักสีลัต</option>
+                <option value="กรีฑา">🏃 กรีฑา</option>
+                <option value="ตะกร้อ">🟢 ตะกร้อ</option>
+                <option value="เกษตร">🌱 เกษตร (ร.ร.เกาะแต้วฯ)</option>
+                <option value="ดนตรี">🎵 ดนตรี (ร.ร.เกาะแต้วฯ)</option>
+              </select>
+              <button type="button" class="btn btn-accent btn-sm" onclick="openCompetitionModal('psychology')">+ เพิ่มรายการแข่งขัน</button>
+              <button type="button" class="btn btn-info btn-sm" onclick="exportCompetitionPsyWord()">📝 ส่งออก Word (TH Sarabun)</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="printCompetitionPsyReport()">🖨️ พิมพ์รายงานรายการนี้</button>
+            </div>
+          </div>
+          <div class="comp-report-paper" id="psyCompReportPaper"></div>
+        </div>
+      </section>
+
+      <!-- ================= 6. INJURIES & RTP ================= -->
+      <section id="sec-injuries" class="module-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>ทะเบียนการบาดเจ็บและการฟื้นฟูคืนสู่สนาม (Return to Play)</h3>
+            <a href="injury-manual.html" target="_blank" class="btn btn-info btn-sm no-print" style="text-decoration:none">❤️ เปิดคู่มือบาดเจ็บ & ฟื้นฟู (RTP)</a>
+          </div>
+          <form class="form-grid admin-only" onsubmit="submitInjury(event)">
+            <div class="form-group"><label>ชื่อ-สกุล (นักเรียน/บุคลากร)</label><input required id="injName" list="athleteNameList" onchange="autoFillAthleteMeta('injName','injGrade','injSport','injGroupType','injSchool')" placeholder="เลือกหรือพิมพ์ชื่อ-สกุล" /></div>
+            <div class="form-group"><label>โรงเรียน</label>
+              <select id="injSchool" onchange="syncSkillOptionsBySchool('injSchool','injSport','injGroupType',true)"><option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์">โรงเรียนอบจ.สงขลาพิทยานุสรณ์</option><option value="โรงเรียนเกาะแต้วพิทยาสรรค์">โรงเรียนเกาะแต้วพิทยาสรรค์ (เกษตร/ดนตรี)</option></select>
+            </div>
+            <div class="form-group"><label>กลุ่มบุคคล</label>
+              <select id="injGroupType"><option value="นักกีฬา">นักกีฬา</option><option value="นักเรียนความสามารถพิเศษ">ความสามารถพิเศษ (เกษตร/ดนตรี)</option><option value="นักเรียนทั่วไป">นักเรียนทั่วไป</option><option value="บุคลากร">บุคลากร</option></select>
+            </div>
+            <div class="form-group"><label>ระดับชั้น / ฝ่ายงาน</label>
+              <select id="injGrade"><option>ม.1</option><option>ม.2</option><option>ม.3</option><option selected>ม.4</option><option>ม.5</option><option>ม.6</option><option>บุคลากร</option></select>
+            </div>
+            <div class="form-group"><label>ชนิดกีฬา / ความสามารถ</label>
+              <select id="injSport"><option>ฟุตบอล</option><option>ฟุตซอล</option><option>วอลเลย์บอล</option><option>ปันจักสีลัต</option><option>กรีฑา</option><option>ตะกร้อ</option><option>เกษตร</option><option>ดนตรี</option><option>ออกกำลังกายทั่วไป</option></select>
+            </div>
+            <div class="form-group"><label>วันที่บาดเจ็บ/ตรวจ</label><input type="date" required id="injDate" /></div>
+            <div class="form-group"><label>เวลา</label><input type="time" required id="injTime" /></div>
+            <div class="form-group"><label>บริเวณที่บาดเจ็บ</label><input required id="injArea" placeholder="เช่น กล้ามเนื้อต้นขาด้านหลัง" /></div>
+            <div class="form-group"><label>ระดับความรุนแรง</label>
+              <select id="injSeverity"><option>เล็กน้อย (ระดับ 1)</option><option>ปานกลาง (ระดับ 2)</option><option>รุนแรง (ระดับ 3)</option></select>
+            </div>
+            <div class="form-group"><label>สถานะ RTP</label>
+              <select id="injStatus"><option>พักฟื้น (Rest)</option><option>ฝึกฟื้นฟู (Rehab)</option><option>ซ้อมเบาได้ (Light Training)</option><option>หายปกติ (Full Return)</option></select>
+            </div>
+            <div class="form-group"><label>การปฐมพยาบาล/แนวทางฟื้นฟู</label><input required id="injTreatment" placeholder="เช่น ประคบเย็น ยืดเหยียด" /></div>
+            <div class="form-group" style="justify-content:flex-end"><button type="submit" class="btn btn-primary">+ บันทึกการบาดเจ็บ</button></div>
+          </form>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>วันที่</th><th>เวลา</th><th>ชื่อ-สกุล</th><th>ชั้น</th><th>กีฬา</th><th>บริเวณที่บาดเจ็บ</th><th>ความรุนแรง</th><th>สถานะ RTP</th><th>แนวทางฟื้นฟู</th><th class="admin-only">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="injuryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 7. GYM & PM (ส่งชื่อนักเรียนเข้าใช้รายวัน + ดูแลความสะอาด + ตรวจเช็กเครื่อง + รายงานผล TH Sarabun) ================= -->
+      <section id="sec-gym" class="module-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>🏋️ ห้องออกกำลังกาย (ฟิตเนส) — ส่งชื่อนักเรียนเข้าใช้รายวัน • ดูแลความสะอาด • ตรวจเช็กเครื่อง (PM)</h3>
+              <small>ติ๊กเลือกหรือค้นหาชื่อนักเรียน/บุคลากรเข้าใช้ห้องฟิตเนสรายวัน บันทึกการดูแลความสะอาดและการตรวจเช็กเครื่อง พร้อมออกรายงานผล TH Sarabun ทันที</small>
+            </div>
+            <a href="gym-manual.html" target="_blank" class="btn btn-info btn-sm no-print" style="text-decoration:none">🏋️ เปิดคู่มือห้องออกกำลังกาย & PM</a>
+          </div>
+
+          <form class="form-grid admin-only" onsubmit="submitGymPm(event)">
+            <!-- กล่องเลือกชื่อนักเรียนส่งชื่อเข้าใช้รายวัน -->
+            <div class="gym-picker-box">
+              <div class="gym-picker-head">
+                <strong style="color:var(--primary);font-size:13.5px">👥 ๑. เลือกชื่อนักเรียน / บุคลากร ส่งชื่อเข้าใช้ห้องฟิตเนสรายวัน</strong>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                  <select id="pmUserSchoolFilter" onchange="renderGymStudentPicker()" style="padding:4px 8px;font-size:12px">
+                    <option value="ALL">แสดงชื่อทั้ง 2 โรงเรียน</option>
+                    <option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์">ร.ร.อบจ.สงขลาพิทยานุสรณ์</option>
+                    <option value="โรงเรียนเกาะแต้วพิทยาสรรค์">ร.ร.เกาะแต้วพิทยาสรรค์ (เกษตร/ดนตรี)</option>
+                  </select>
+                  <input id="pmStudentQuickInput" list="athleteNameList" placeholder="พิมพ์ชื่อเพิ่มด่วน..." style="width:170px;padding:4px 8px;font-size:12px" />
+                  <button type="button" class="btn btn-accent btn-sm" onclick="addGymUserFromInput()">+ เพิ่มชื่อ</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="selectAllGymSchoolUsers()">เลือกทั้งหมด</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="clearGymSelectedUsers()">ล้างชื่อ</button>
+                </div>
+              </div>
+              <div class="gym-catalog-grid" id="pmStudentCatalog"></div>
+              <div class="gym-selected-wrap" id="pmSelectedUsersWrap">
+                <span>ยังไม่ได้เลือกรายชื่อนักเรียนเข้าใช้ (กดที่ชื่อด้านบนเพื่อส่งชื่อเข้าใช้รายวัน)</span>
+              </div>
+            </div>
+
+            <div class="form-group"><label>วันที่เข้าใช้ / ตรวจเช็ก</label><input type="date" required id="pmDate" /></div>
+            <div class="form-group"><label>ช่วงเวลา</label><input required id="pmTimeRange" value="16:00 - 18:00" /></div>
+            <div class="form-group"><label>โรงเรียนผู้เข้าใช้</label>
+              <select id="pmSchool">
+                <option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์">โรงเรียนอบจ.สงขลาพิทยานุสรณ์</option>
+                <option value="โรงเรียนเกาะแต้วพิทยาสรรค์">โรงเรียนเกาะแต้วพิทยาสรรค์</option>
+                <option value="ทั้ง 2 โรงเรียน (ร่วมกัน)">ทั้ง 2 โรงเรียน (ร่วมกัน)</option>
+              </select>
+            </div>
+            <div class="form-group"><label>ชนิดกีฬา / ความสามารถ</label><input required id="pmSport" value="ฟุตบอล / ฟุตซอล" /></div>
+            <div class="form-group"><label>ระดับชั้น / กลุ่ม</label><input required id="pmGrade" value="ม.1 - ม.6" /></div>
+            <div class="form-group"><label>จำนวนผู้เข้าใช้ (คน)</label><input type="number" min="0" required id="pmCount" value="1" /></div>
+
+            <!-- การดูแลความสะอาด -->
+            <div class="form-group"><label>🧹 สถานะการดูแลความสะอาด</label>
+              <select id="pmCleaningStatus">
+                <option value="ทำความสะอาดเรียบร้อย">ทำความสะอาดเรียบร้อย (เช็ดเบาะ-ถูพื้น-ฆ่าเชื้อ)</option>
+                <option value="ทำความสะอาดบางส่วน">ทำความสะอาดบางส่วน</option>
+                <option value="รอทำความสะอาด">รอทำความสะอาด</option>
+              </select>
+            </div>
+            <div class="form-group span-2"><label>รายละเอียดการดูแลความสะอาดห้องฟิตเนส</label><input required id="pmCleaningDetail" value="เช็ดเบาะและด้ามจับด้วยน้ำยาฆ่าเชื้อ กวาดถูพื้นยาง จัดเรียงดัมเบลเข้าชั้นเรียบร้อย" /></div>
+
+            <!-- การตรวจเช็กเครื่อง PM -->
+            <div class="form-group span-2"><label>🔧 รายการเครื่องออกกำลังกายที่ตรวจเช็ก (PM)</label><input required id="pmEquip" value="ลู่วิ่งไฟฟ้า 4 เครื่อง, ชุดดัมเบล/บาร์เบล, เครื่องบริหารกล้ามเนื้อสายสลิง, จักรยานปั่น" /></div>
+            <div class="form-group"><label>สถานะการตรวจเช็กเครื่อง</label>
+              <select id="pmStatus"><option>ปกติพร้อมใช้งาน</option><option>ต้องบำรุงรักษา/ซ่อมแซม</option><option>งดใช้งานชั่วคราว</option></select>
+            </div>
+            <div class="form-group span-2"><label>รายละเอียดผลตรวจเช็กเครื่อง / ข้อเสนอซ่อม</label><input id="pmNote" value="ตรวจสอบความตึงสายพาน ลวดสลิง น็อตยึด และระบบไฟฟ้าปกติพร้อมใช้งานทุกเครื่อง" /></div>
+            <div class="form-group" style="justify-content:flex-end"><button type="submit" class="btn btn-primary">+ บันทึกเข้าใช้ • ความสะอาด • เช็กเครื่อง</button></div>
+          </form>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>วันที่ / เวลา</th><th>โรงเรียน / กลุ่ม</th><th>รายชื่อผู้เข้าใช้รายวัน (คน)</th><th>การดูแลความสะอาด</th><th>การตรวจเช็กเครื่อง (PM)</th><th>สถานะเครื่อง</th><th class="admin-only">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="gymTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- รายงานผลการใช้ห้องฟิตเนส การดูแลความสะอาด และการตรวจเช็กเครื่อง (TH Sarabun) -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>📋 รายงานผลการใช้ห้องฟิตเนส การดูแลความสะอาด และการตรวจเช็กเครื่อง (ฟอนต์ TH Sarabun)</h3>
+              <small>รวมรายชื่อผู้เข้าใช้รายวัน รายงานการดูแลความสะอาด และผลตรวจเช็กอุปกรณ์ (PM) ครบในฉบับเดียว พิมพ์ A4 หรือส่งออก Word ได้ทันที</small>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center" class="no-print">
+              <select id="gymRepSchool" onchange="renderGymReportCard()" title="แยกดูรายงานตามโรงเรียน">
+                <option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์">🏫 ร.ร.อบจ.สงขลาพิทยานุสรณ์</option>
+                <option value="โรงเรียนเกาะแต้วพิทยาสรรค์">🌱 ร.ร.เกาะแต้วพิทยาสรรค์</option>
+                <option value="ALL">ทุกโรงเรียน (รวมทั้งหมด)</option>
+              </select>
+              <select id="gymRepSport" onchange="renderGymReportCard()" title="แยกนักเรียนตามชนิดกีฬา หรือ เกษตร/ดนตรี">
+                <option value="ALL">ทุกกีฬา / เกษตร / ดนตรี</option>
+                <option value="ฟุตบอล">⚽ ฟุตบอล</option>
+                <option value="ฟุตซอล">🥅 ฟุตซอล</option>
+                <option value="วอลเลย์บอล">🏐 วอลเลย์บอล</option>
+                <option value="ปันจักสีลัต">🥋 ปันจักสีลัต</option>
+                <option value="กรีฑา">🏃 กรีฑา</option>
+                <option value="ตะกร้อ">🟢 ตะกร้อ</option>
+                <option value="เกษตร">🌱 เกษตร (ร.ร.เกาะแต้วฯ)</option>
+                <option value="ดนตรี">🎵 ดนตรี (ร.ร.เกาะแต้วฯ)</option>
+              </select>
+              <input type="date" id="gymRepFrom" onchange="renderGymReportCard()" title="ตั้งแต่วันที่" />
+              <input type="date" id="gymRepTo" onchange="renderGymReportCard()" title="ถึงวันที่" />
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetGymReportFilter()">ทั้งหมด</button>
+              <button type="button" class="btn btn-info btn-sm" onclick="exportGymReportWord()">📝 Word (TH Sarabun)</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="printGymReport()">🖨️ พิมพ์รายงาน A4</button>
+            </div>
+          </div>
+          <div class="comp-report-paper" id="gymReportPaper"></div>
+        </div>
+      </section>
+
+      <!-- ================= 8. NUTRITION (วิเคราะห์ภาพอาหารตามหลักกรมอนามัย) ================= -->
+      <section id="sec-nutrition" class="module-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>🥗 โภชนาการนักกีฬา & วิเคราะห์สารอาหารจากภาพถ่าย (ตามหลักกรมอนามัย)</h3>
+              <small>อ้างอิงหลักจานอาหารสุขภาพ 2:1:1 ธงโภชนาการไทย และเกณฑ์ 6:6:1 (หวาน-มัน-เค็ม) สำนักโภชนาการ กรมอนามัย กระทรวงสาธารณสุข</small>
+            </div>
+            <a href="nutrition-manual.html" target="_blank" class="btn btn-accent btn-sm no-print" style="text-decoration:none">📗 เปิดคู่มือโภชนาการ & ภาพสอนใช้งาน</a>
+          </div>
+
+          <!-- Nutrition Photo & DOH Analyzer Studio -->
+          <div class="nut-studio-grid admin-only">
+            <div class="nut-photo-box">
+              <label style="font-size:12.5px;font-weight:600;color:var(--primary)">๑. ถ่ายภาพ หรือ อัปโหลดรูปมื้ออาหาร</label>
+              <div class="nut-preview-frame" id="nutPhotoPreview" onclick="document.getElementById('nutPhotoInput').click()">
+                <div style="font-size:28px;margin-bottom:4px">📷</div>
+                <div><strong>คลิกเพื่อถ่ายภาพ / เลือกรูปอาหาร</strong></div>
+                <div style="font-size:11px;margin-top:2px">ระบบจะวิเคราะห์โซนสีผัก-แป้ง-โปรตีนและประเมินตามหลักกรมอนามัยทันที</div>
+              </div>
+              <input type="file" id="nutPhotoInput" accept="image/*" capture="environment" style="display:none" onchange="handleNutritionPhotoUpload(event)" />
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="document.getElementById('nutPhotoInput').click()">📷 ถ่ายภาพ/เลือกรูป</button>
+                <button type="button" class="btn btn-info btn-sm" style="flex:1" onclick="runGeminiNutritionAI()" title="ใช้ Gemini Vision API หากตั้งค่า API Key ในหน้าตั้งค่า">🤖 วิเคราะห์ AI Vision</button>
+              </div>
+              <div id="nutColorAnalysisInfo" style="font-size:11.5px;color:var(--muted);display:none"></div>
+            </div>
+
+            <div>
+              <label style="font-size:12.5px;font-weight:600;color:var(--primary)">๒. ยืนยัน/ปรับรายการอาหารในภาพ (ฐานข้อมูลสำนักโภชนาการ กรมอนามัย)</label>
+              <div class="doh-food-picker" id="dohFoodChips"></div>
+              <div class="doh-selected-list" id="dohSelectedList"></div>
+
+              <div class="doh-result-box" id="dohEvalBox">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+                  <strong style="color:var(--primary)">ผลการประเมินตามหลักกรมอนามัย (2:1:1 & 6:6:1)</strong>
+                  <span id="dohEvalBadge" class="badge badge-slate">รอถ่ายภาพหรือเลือกรายการอาหาร</span>
+                </div>
+                <div class="doh-plate-bar" id="dohPlateBar" title="สัดส่วน พลังงานจาก โปรตีน / คาร์โบไฮเดรต / ไขมัน">
+                  <div class="macro-p" id="dohBarP" style="width:25%"></div>
+                  <div class="macro-c" id="dohBarC" style="width:55%"></div>
+                  <div class="macro-f" id="dohBarF" style="width:20%"></div>
+                </div>
+                <div id="dohEvalRatio" style="font-size:12px;font-weight:600;color:var(--text-secondary)">สัดส่วนจานสุขภาพ: -</div>
+                <div id="dohEvalAdvice" style="font-size:12px;color:var(--muted);margin-top:4px">ถ่ายภาพอาหารหรือกดเลือกรายการอาหารด้านบน ระบบจะคำนวณพลังงาน โปรตีน คาร์โบไฮเดรต ไขมัน ใยอาหาร โซเดียม และประเมินตามหลักกรมอนามัยให้อัตโนมัติ</div>
+              </div>
+            </div>
+          </div>
+
+          <form class="form-grid admin-only" onsubmit="submitNutrition(event)">
+            <div class="form-group"><label>วันที่</label><input type="date" required id="nutDate" /></div>
+            <div class="form-group"><label>เวลา</label><input type="time" required id="nutTime" value="12:00" /></div>
+            <div class="form-group"><label>มื้ออาหาร</label>
+              <select id="nutMeal" onchange="recomputeDohEvaluation()"><option>มื้อเช้า</option><option selected>มื้อกลางวัน</option><option>มื้อว่างหลังซ้อม</option><option>มื้อเย็น</option></select>
+            </div>
+            <div class="form-group span-2"><label>รายการเมนูอาหาร (อัตโนมัติจากภาพ/แก้ไขได้)</label><input required id="nutMenu" placeholder="เช่น ข้าวกล้อง + อกไก่ย่างสมุนไพร + ผัดผักรวม" /></div>
+            <div class="form-group"><label>พลังงาน (kcal)</label><input type="number" required id="nutCal" value="650" /></div>
+            <div class="form-group"><label>โปรตีน (กรัม)</label><input type="number" required id="nutProt" value="40" /></div>
+            <div class="form-group"><label>คาร์โบไฮเดรต (กรัม)</label><input type="number" required id="nutCarb" value="75" /></div>
+            <div class="form-group"><label>ไขมัน (กรัม)</label><input type="number" required id="nutFat" value="15" /></div>
+            <div class="form-group"><label>เกณฑ์ประเมินกรมอนามัย</label><input id="nutDohRating" value="ดีเยี่ยม (ผ่านเกณฑ์ 2:1:1 กรมอนามัย)" /></div>
+            <div class="form-group"><label>สัดส่วน 2:1:1</label><input id="nutDohRatio" value="ผัก 2 : ข้าว-แป้ง 1 : เนื้อสัตว์ 1" /></div>
+            <div class="form-group"><label>กลุ่มเป้าหมาย</label><input id="nutGroup" value="นักกีฬาทุกชนิดกีฬา (ม.1-ม.6)" /></div>
+            <div class="form-group span-2"><label>ข้อแนะนำโภชนาการตามหลักกรมอนามัย</label><input id="nutNote" value="ผ่านเกณฑ์จานอาหารสุขภาพ 2:1:1 และลดหวาน-มัน-เค็ม 6:6:1" /></div>
+            <div class="form-group" style="justify-content:flex-end"><button type="submit" class="btn btn-accent">+ บันทึกภาพและผลวิเคราะห์โภชนาการ</button></div>
+          </form>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ภาพอาหาร</th><th>วันที่ / เวลา</th><th>มื้ออาหาร</th><th>รายการเมนูอาหาร</th><th>พลังงาน (kcal)</th><th>P / C / F</th><th>ผลประเมินกรมอนามัย</th><th>ข้อแนะนำ</th><th class="admin-only">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="nutritionTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 8.2 CUSTOM REPORT BUILDER (รายงานผลประจำเดือน เดือนละ 1 ครั้ง & แยกหมวดหมู่ — ฟอนต์ TH Sarabun) ================= -->
+      <section id="sec-reports" class="module-section">
+        <div class="card no-print" style="margin-bottom:14px">
+          <div class="card-header" style="margin-bottom:12px;padding-bottom:10px">
+            <div>
+              <h3>📊 ศูนย์ออกรายงานสรุปผล แยก ๒ โรงเรียนคนละรายงาน (ฟอนต์ TH Sarabun)</h3>
+              <small>เลือกรายงานแยกฉบับชัดเจน: <strong>ฉบับที่ ๑ ร.ร.อบจ.สงขลาพิทยานุสรณ์ (ด้านกีฬา)</strong> และ <strong>ฉบับที่ ๒ ร.ร.เกาะแต้วพิทยาสรรค์ (ด้านเกษตร &amp; ดนตรี)</strong></small>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              <button class="btn btn-accent btn-sm" onclick="sendCustomReportToSaraban()">📜 ส่งฉบับนี้เข้าบันทึกข้อความ</button>
+              <button class="btn btn-info btn-sm" onclick="exportCustomReportWord()">📝 Word ฉบับนี้</button>
+              <button class="btn btn-warning btn-sm" onclick="exportBothSchoolsWord()">📚 ส่งออก Word ครบ ๒ โรงเรียน (๒ ไฟล์)</button>
+              <button class="btn btn-outline btn-sm" onclick="exportCustomReportExcel()">📊 Excel (.xlsx)</button>
+              <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ พิมพ์ / PDF (A4)</button>
+            </div>
+          </div>
+
+          <!-- แท็บสลับรายงานแยก ๒ โรงเรียนคนละฉบับ -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px" id="reportSchoolSwitchBar">
+            <button type="button" class="pill-tab active" data-repschool="โรงเรียนอบจ.สงขลาพิทยานุสรณ์" onclick="selectReportSchool('โรงเรียนอบจ.สงขลาพิทยานุสรณ์')" style="padding:10px 14px;border-radius:10px;text-align:left;font-size:13.5px">
+              <strong>🏫 รายงานฉบับที่ ๑ : โรงเรียนอบจ.สงขลาพิทยานุสรณ์</strong><br/>
+              <span style="font-size:11.5px;opacity:0.88">ด้านกีฬา ๖ ชนิดกีฬา • สมรรถภาพ • ฟิตเนส • บุคลากร</span>
+            </button>
+            <button type="button" class="pill-tab" data-repschool="โรงเรียนเกาะแต้วพิทยาสรรค์" onclick="selectReportSchool('โรงเรียนเกาะแต้วพิทยาสรรค์')" style="padding:10px 14px;border-radius:10px;text-align:left;font-size:13.5px">
+              <strong>🌱 รายงานฉบับที่ ๒ : โรงเรียนเกาะแต้วพิทยาสรรค์</strong><br/>
+              <span style="font-size:11.5px;opacity:0.88">ด้านความสามารถพิเศษ ๑. เกษตร และ ๒. ดนตรี</span>
+            </button>
+          </div>
+          <!-- แถบแยกนักเรียนตามชนิดกีฬา (๖ กีฬา) หรือ เกษตร / ดนตรี แบบคลิกเดียว -->
+          <div id="reportSportQuickBar" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5e1;align-items:center"></div>
+        </div>
+
+        <div class="report-layout">
+          <div class="report-controls no-print">
+            <h4>๑. รูปแบบการรายงานผล (TH Sarabun)</h4>
+            <div class="pill-tabs" style="margin-bottom:10px">
+              <button type="button" class="pill-tab active" data-repmode="MONTHLY" onclick="setReportMode('MONTHLY', this)">📅 ประจำเดือน (เดือนละ 1 ครั้ง)</button>
+              <button type="button" class="pill-tab" data-repmode="CATEGORY" onclick="setReportMode('CATEGORY', this)">📂 รายงานตามหมวดหมู่</button>
+              <button type="button" class="pill-tab" data-repmode="CUSTOM" onclick="setReportMode('CUSTOM', this)">🗓️ ช่วงวัน-เวลา/แข่งขัน</button>
+            </div>
+
+            <!-- กล่องรายงานประจำเดือน (เดือนละ 1 ครั้ง) -->
+            <div id="repMonthlyBox" class="monthly-status-box">
+              <div class="form-group" style="margin-bottom:6px">
+                <label>เลือกเดือนที่รายงานผล (ระบบตั้งรอบวันที่ 1 – สิ้นเดือนอัตโนมัติ)</label>
+                <input type="month" id="repMonthlyPicker" onchange="applyMonthlyReportPeriod()" />
+              </div>
+              <div id="monthlySubmissionBadge" style="margin-bottom:6px;font-weight:600;color:var(--primary)"></div>
+              <button type="button" class="btn btn-accent btn-sm" style="width:100%" onclick="recordMonthlySubmission()">✅ บันทึกยืนยันการส่งรายงานประจำเดือนนี้ (เดือนละ 1 ครั้ง)</button>
+            </div>
+
+            <!-- กล่องเลือกหมวดหมู่เดี่ยว -->
+            <div id="repCategoryBox" style="display:none;margin-bottom:10px">
+              <div class="form-group">
+                <label>เลือกหมวดหมู่ที่ต้องการรายงานผล</label>
+                <select id="repSingleCategory" onchange="applySingleCategorySelection()">
+                  <option value="ALL">สรุปรวมทุกหมวดหมู่</option>
+                  <option value="STUDENTS">๑. ทะเบียนนักเรียนทั้ง 2 โรงเรียน (กีฬา / เกษตร / ดนตรี)</option>
+                  <option value="FITNESS">๒. สมรรถภาพทางกาย (DPE — ย้อนหลัง 3 ปี)</option>
+                  <option value="FITDAYS">๓. องค์ประกอบร่างกาย (Fitdays)</option>
+                  <option value="PSYCHOLOGY">๔. จิตวิทยาการกีฬา & รายการแข่งขัน (ก่อน/ระหว่าง/หลังแข่ง)</option>
+                  <option value="INJURIES">๕. ทะเบียนบาดเจ็บและฟื้นฟู (RTP)</option>
+                  <option value="GYM">๖. ห้องออกกำลังกายและการบำรุงรักษา (PM)</option>
+                  <option value="NUTRITION">๗. โภชนาการนักกีฬา (กรมอนามัย)</option>
+                </select>
+              </div>
+            </div>
+
+            <h4>๒. หัวรายงาน โรงเรียน และรายการแข่งขัน</h4>
+            <div class="form-group" style="margin-bottom:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:8px">
+              <label style="color:var(--primary);font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:4px">
+                <span>🏆 เลือกรายการแข่งขัน (เพิ่มรายการใหม่ได้)</span>
+                <button type="button" class="btn btn-accent btn-sm" style="padding:2px 8px;font-size:11px" onclick="openCompetitionModal('reports')">+ เพิ่มรายการแข่งขัน</button>
+              </label>
+              <select id="repCompetitionSelect" onchange="onReportCompetitionChange()" style="margin-top:4px">
+                <option value="">-- ไม่ระบุรายการแข่งขัน (รายงานทั่วไป/ประจำเดือน) --</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:8px">
+              <label>หัวข้อรายงานหลัก</label>
+              <input id="repMainTitle" value="รายงานสรุปผลการดำเนินงานประจำเดือน งานพัฒนาการกีฬา" oninput="renderCustomReport()" />
+            </div>
+            <div class="form-group" style="margin-bottom:6px">
+              <label>ชื่อรายการแข่งขัน / โครงการ / รอบการรายงาน</label>
+              <input id="repEventTitle" value="งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ ประจำปีการศึกษา ๒๕๖๙" oninput="renderCustomReport()" />
+            </div>
+            <div class="preset-chips">
+              <button type="button" class="preset-chip" onclick="applyReportPreset('รายงานประจำเดือน')">📅 ประจำเดือน</button>
+              <button type="button" class="preset-chip" onclick="applyReportPreset('กีฬานักเรียน อปท.')">🏆 กีฬา อปท.</button>
+              <button type="button" class="preset-chip" onclick="applyReportPreset('ทดสอบสมรรถภาพประจำภาคเรียน')">🏃 ทดสอบประจำภาคเรียน</button>
+              <button type="button" class="preset-chip" onclick="applyReportPreset('โรงเรียนเกาะแต้วพิทยาสรรค์')">🌱 ร.ร.เกาะแต้วฯ (เกษตร/ดนตรี)</button>
+              <button type="button" class="preset-chip" onclick="applyReportPreset('สุขภาพบุคลากรสถานศึกษา')">👔 สุขภาพบุคลากร</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+              <div class="form-group">
+                <label>ชื่อ–สกุลผู้รายงาน</label>
+                <input id="repAuthor" value="นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์" oninput="renderCustomReport()" />
+              </div>
+              <div class="form-group">
+                <label>ตำแหน่งผู้รายงาน</label>
+                <input id="repAuthorRole" value="ผู้ช่วยนักพัฒนาการกีฬา" oninput="renderCustomReport()" />
+              </div>
+            </div>
+
+            <h4>๓. ขอบเขตโรงเรียน กลุ่มบุคคล และชนิดกีฬา/ความสามารถ</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+              <div class="form-group">
+                <label>โรงเรียน (แยกคนละรายงาน)</label>
+                <select id="repSchool" onchange="selectReportSchool(this.value)">
+                  <option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์" selected>โรงเรียนอบจ.สงขลาพิทยานุสรณ์</option>
+                  <option value="โรงเรียนเกาะแต้วพิทยาสรรค์">โรงเรียนเกาะแต้วพิทยาสรรค์</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>กีฬา / ความสามารถ</label>
+                <select id="repSport" onchange="selectReportSport(this.value)">
+                  <option value="ALL">ทุกชนิดกีฬา (๖ ชนิดกีฬา)</option>
+                  <option value="ฟุตบอล">ฟุตบอล</option><option value="ฟุตซอล">ฟุตซอล</option>
+                  <option value="วอลเลย์บอล">วอลเลย์บอล</option><option value="ปันจักสีลัต">ปันจักสีลัต</option>
+                  <option value="กรีฑา">กรีฑา</option><option value="ตะกร้อ">ตะกร้อ</option>
+                  <option value="ออกกำลังกายทั่วไป">ออกกำลังกายทั่วไป</option>
+                </select>
+              </div>
+            </div>
+            <label style="display:flex;align-items:center;gap:7px;font-size:12.2px;font-weight:600;color:var(--primary);background:#f0fdf4;border:1px solid #bbf7d0;padding:7px 9px;border-radius:8px;margin-bottom:8px;cursor:pointer">
+              <input type="checkbox" id="repSplitBySport" checked onchange="renderCustomReport()" />
+              <span>📊 แยกตารางนักเรียนและผลการทดสอบทีละกีฬา / เกษตร–ดนตรี ในรายงาน</span>
+            </label>
+            <div class="form-group" style="margin-bottom:10px">
+              <label>แยกกลุ่มสรุปรายงาน</label>
+              <select id="repGroupMode" onchange="renderCustomReport()">
+                <option value="SEPARATE_ALL" selected>แยกสรุปเป็น 2 ส่วนชัดเจน (นักเรียน/นักกีฬา แยกจาก บุคลากร)</option>
+                <option value="นักกีฬา">เฉพาะนักกีฬาโรงเรียน</option>
+                <option value="นักเรียนความสามารถพิเศษ">เฉพาะความสามารถพิเศษ (เกษตร/ดนตรี)</option>
+                <option value="นักเรียนทั้งหมด">เฉพาะนักเรียนทั้งหมด (นักกีฬา + ความสามารถพิเศษ + ทั่วไป)</option>
+                <option value="บุคลากร">เฉพาะบุคลากรในสถานศึกษา</option>
+              </select>
+            </div>
+
+            <h4>๔. เลือกช่วงวันที่ และ ช่วงเวลาของข้อมูล</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+              <div class="form-group"><label>ตั้งแต่วันที่</label><input type="date" id="repDateFrom" onchange="renderCustomReport()" /></div>
+              <div class="form-group"><label>เวลาเริ่มต้น</label><input type="time" id="repTimeFrom" value="00:00" onchange="renderCustomReport()" /></div>
+              <div class="form-group"><label>ถึงวันที่</label><input type="date" id="repDateTo" onchange="renderCustomReport()" /></div>
+              <div class="form-group"><label>เวลาสิ้นสุด</label><input type="time" id="repTimeTo" value="23:59" onchange="renderCustomReport()" /></div>
+            </div>
+            <div style="margin-bottom:10px">
+              <button type="button" class="btn btn-outline btn-sm" style="width:100%" onclick="resetReportDateRange()">ล้างช่วงวันที่ (แสดงข้อมูลทั้งหมด)</button>
+            </div>
+
+            <h4>๕. หมวดข้อมูลที่แสดงในรายงาน</h4>
+            <div class="report-check-grid">
+              <label><input type="checkbox" id="repIncStudents" onchange="renderCustomReport()" /> ทะเบียนนักเรียน</label>
+              <label><input type="checkbox" id="repIncFitness" checked onchange="renderCustomReport()" /> สมรรถภาพ DPE</label>
+              <label><input type="checkbox" id="repIncFitdays" checked onchange="renderCustomReport()" /> Fitdays</label>
+              <label><input type="checkbox" id="repIncPsy" checked onchange="renderCustomReport()" /> จิตวิทยา/แข่งขัน</label>
+              <label><input type="checkbox" id="repIncInj" checked onchange="renderCustomReport()" /> บาดเจ็บ RTP</label>
+              <label><input type="checkbox" id="repIncGym" checked onchange="renderCustomReport()" /> ห้องฟิตเนส/PM</label>
+              <label><input type="checkbox" id="repIncNut" checked onchange="renderCustomReport()" /> โภชนาการ</label>
+            </div>
+          </div>
+
+          <!-- Right A4 Live Report Preview (TH Sarabun) -->
+          <div class="paper-stage">
+            <div class="report-paper" id="customReportPaper"></div>
+          </div>
+        </div>
+
+        <!-- ประวัติการรายงานผลประจำเดือน (เดือนละ 1 ครั้ง) -->
+        <div class="card no-print" style="margin-top:16px">
+          <div class="card-header">
+            <h3>🗓️ ทะเบียนประวัติการรายงานผลประจำเดือน (เดือนละ 1 ครั้ง)</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>รอบเดือน / ปี พ.ศ.</th><th>โรงเรียน</th><th>หัวข้อรายงาน</th><th>ช่วงวันที่ข้อมูล</th><th>ผู้รายงาน</th><th>วันที่บันทึกส่ง</th><th class="admin-only">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyReportsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 8.5 ACTIVITY PHOTOS (คลังรูปกิจกรรมประกอบรายงาน & ภาคผนวก) ================= -->
+      <section id="sec-activities" class="module-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>📸 คลังรูปภาพกิจกรรมงานพัฒนาการกีฬา (สำหรับประกอบภาคผนวกบันทึกข้อความประจำเดือน)</h3>
+              <small>อัปโหลดหรือถ่ายภาพกิจกรรมที่ปฏิบัติงานจริง เพื่อนำไปจัดทำเป็นหน้า "ภาคผนวก" แนบท้ายบันทึกข้อความรายงานผลประจำเดือนโดยอัตโนมัติ</small>
+            </div>
+            <button class="btn btn-accent btn-sm no-print" onclick="switchTab('memo')">📜 ไปที่หน้าบันทึกข้อความ & ภาคผนวก</button>
+          </div>
+
+          <form class="form-grid admin-only" onsubmit="submitActivityPhoto(event)">
+            <div class="form-group span-2"><label>ชื่อกิจกรรมที่ปฏิบัติงาน</label><input required id="actTitle" placeholder="เช่น การทดสอบสมรรถภาพทางกายนักกีฬาฟุตบอลและวอลเลย์บอล" /></div>
+            <div class="form-group"><label>วันที่ดำเนินกิจกรรม</label><input type="date" required id="actDate" /></div>
+            <div class="form-group"><label>หมวดงาน / ชนิดกีฬา</label>
+              <select id="actCategory">
+                <option>ทดสอบสมรรถภาพ (DPE)</option>
+                <option>วัดองค์ประกอบร่างกาย (Fitdays)</option>
+                <option>จิตวิทยาการกีฬา & RPE</option>
+                <option>ฟื้นฟูการบาดเจ็บ (RTP)</option>
+                <option>ห้องออกกำลังกาย & PM</option>
+                <option>โภชนาการนักกีฬา</option>
+                <option>การฝึกซ้อม / แข่งขันกีฬา</option>
+              </select>
+            </div>
+            <div class="form-group span-2"><label>คำบรรยายใต้ภาพ (จะแสดงใต้ภาพในภาคผนวก)</label><input required id="actCaption" placeholder="เช่น ดำเนินการทดสอบความอ่อนตัว แรงดันพื้น และวิ่งเก็บของ ณ สนามกีฬาโรงเรียน" /></div>
+            <div class="form-group span-2">
+              <label>เลือกรูปภาพกิจกรรม (รองรับ JPG/PNG ระบบย่อขนาดอัตโนมัติให้เหมาะกับ A4)</label>
+              <input type="file" id="actPhotoFile" accept="image/*" required onchange="previewActivityUpload(event)" />
+            </div>
+            <div class="form-group" style="justify-content:flex-end">
+              <button type="submit" class="btn btn-primary">+ เพิ่มรูปกิจกรรมเข้าคลัง</button>
+            </div>
+            <div id="actUploadPreviewWrap" style="grid-column:1/-1;display:none;align-items:center;gap:12px;padding-top:4px">
+              <img id="actUploadPreviewImg" src="" alt="ตัวอย่างภาพกิจกรรม" style="height:82px;border-radius:8px;border:1px solid var(--border)" />
+              <span style="font-size:12px;color:var(--accent)">✓ พร้อมบันทึกเข้าคลังรูปกิจกรรมและแนบในภาคผนวก</span>
+            </div>
+          </form>
+
+          <div class="photo-gallery-grid" id="activityGalleryGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= 9. SARABAN STUDIO (งานสารบรรณหนังสือราชการไทย) ================= -->
+      <section id="sec-memo" class="module-section">
+        <div class="card no-print" style="margin-bottom:14px">
+          <div class="card-header" style="margin-bottom:8px;padding-bottom:8px">
+            <div>
+              <h3>📜 ศูนย์งานสารบรรณและร่างหนังสือราชการไทย (Saraban Studio)</h3>
+              <small id="sarabanMarginInfo">A4 บันทึกข้อความ: ครุฑสูง 1.5 ซม. | บน 1.5 ซม. | ล่าง 2 ซม. | ซ้าย 3 ซม. | ขวา 2 ซม. | ย่อหน้า 2.5 ซม.</small>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              <button class="btn btn-outline btn-sm" onclick="openSarabanGuideModal()">📖 คู่มือระเบียบสารบรรณ</button>
+              <button class="btn btn-info btn-sm" onclick="exportSarabanWord()">📝 ส่งออก Word (.doc)</button>
+              <button class="btn btn-accent btn-sm" onclick="saveOfficialDocToArchive()">💾 บันทึกเข้าทะเบียนส่ง</button>
+              <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ พิมพ์ / PDF (A4)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="saraban-layout">
+          <!-- Left Control & Saraban Skills Checker Panel -->
+          <div class="saraban-panel no-print">
+            <h4>๑. ประเภทหนังสือราชการ</h4>
+            <div class="doc-type-tabs">
+              <button type="button" class="doc-type-btn active" data-doctype="memo" onclick="selectSarabanDocType('memo')">📄 บันทึกข้อความ</button>
+              <button type="button" class="doc-type-btn" data-doctype="external" onclick="selectSarabanDocType('external')">🏛️ หนังสือภายนอก</button>
+              <button type="button" class="doc-type-btn" data-doctype="order" onclick="selectSarabanDocType('order')">⚖️ คำสั่งโรงเรียน</button>
+              <button type="button" class="doc-type-btn" data-doctype="announcement" onclick="selectSarabanDocType('announcement')">📢 ประกาศโรงเรียน</button>
+            </div>
+
+            <div class="form-group" style="margin-bottom:10px">
+              <label>๒. แม่แบบหนังสือราชการงานกีฬา (พร้อมดึงสถิติจริง)</label>
+              <select id="sarabanTemplateSelect" onchange="loadSarabanTemplate(this.value)">
+                <option value="memo_monthly">บันทึกข้อความ: รายงานผลปฏิบัติงานประจำเดือน</option>
+                <option value="memo_competition">บันทึกข้อความ: ขออนุญาตนำนักกีฬาแข่งขัน</option>
+                <option value="memo_pm_repair">บันทึกข้อความ: ขออนุมัติซ่อมบำรุงห้องออกกำลังกาย</option>
+                <option value="external_support">หนังสือภายนอก: ขอความอนุเคราะห์สนาม/การแข่งขัน</option>
+                <option value="order_team">คำสั่งโรงเรียน: แต่งตั้งคณะผู้ฝึกสอนและนักกีฬา</option>
+                <option value="announce_fitness">ประกาศโรงเรียน: กำหนดการทดสอบสมรรถภาพ/ห้องออกกำลังกาย</option>
+              </select>
+            </div>
+
+            <div id="approvalChainToggleWrap" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12.5px">
+              <input type="checkbox" id="toggleApprovalChain" checked onchange="toggleApprovalChainVisibility()" />
+              <label for="toggleApprovalChain" style="cursor:pointer">แสดงกรอบเสนอความเห็นตามสายบังคับบัญชา (หัวหน้างาน / รอง ผอ. / คำสั่ง ผอ.)</label>
+            </div>
+
+            <!-- ๒.๕ ระยะเวลาในการรายงานผล & โรงเรียน -->
+            <h4>๒.๕ กำหนดระยะเวลาในการรายงานผล</h4>
+            <div class="saraban-quick-form" style="margin-bottom:10px">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                <div class="form-group">
+                  <label>รูปแบบช่วงเวลา</label>
+                  <select id="sarabanPeriodMode" onchange="onSarabanPeriodModeChange()">
+                    <option value="MONTH" selected>รายเดือน (เลือกเดือน)</option>
+                    <option value="RANGE">กำหนดวันเริ่มต้น–สิ้นสุด</option>
+                    <option value="ALL">ข้อมูลทั้งหมด</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>ขอบเขตโรงเรียน</label>
+                  <select id="sarabanSchoolFilter" onchange="syncLatestStatsToMemo()">
+                    <option value="ALL">ทุกโรงเรียน (2 แห่ง)</option>
+                    <option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์">ร.ร.อบจ.สงขลาฯ</option>
+                    <option value="โรงเรียนเกาะแต้วพิทยาสรรค์">ร.ร.เกาะแต้วฯ</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group" id="sarabanMonthWrap">
+                <label>เดือนที่ต้องการรายงานผล</label>
+                <input type="month" id="sarabanReportMonth" onchange="syncLatestStatsToMemo()" />
+              </div>
+              <div id="sarabanRangeWrap" style="display:none;grid-template-columns:1fr 1fr;gap:6px">
+                <div class="form-group"><label>ตั้งแต่วันที่</label><input type="date" id="sarabanDateFrom" onchange="syncLatestStatsToMemo()" /></div>
+                <div class="form-group"><label>ถึงวันที่</label><input type="date" id="sarabanDateTo" onchange="syncLatestStatsToMemo()" /></div>
+              </div>
+            </div>
+
+            <!-- ฟอร์มกรอกข้อมูลหัวหนังสือราชการแบบรวดเร็ว (ซิงค์กับกระดาษ A4 เรียลไทม์) -->
+            <h4>๓. ข้อมูลหนังสือ &amp; ชื่อ–ตำแหน่งผู้อำนวยการสถานศึกษา</h4>
+            <div class="saraban-quick-form">
+              <div class="form-group">
+                <label>ชื่อผู้อำนวยการสถานศึกษา (เปลี่ยนได้ — ซิงค์ทั้งระบบ)</label>
+                <input id="qfDirectorName" oninput="applyDirectorSettingsToPaper()" placeholder="เช่น นายทรงยศ ราญฎร" />
+              </div>
+              <div class="form-group">
+                <label>ตำแหน่งผู้อำนวยการสถานศึกษา (เปลี่ยนได้)</label>
+                <input id="qfDirectorTitle" oninput="applyDirectorSettingsToPaper()" placeholder="เช่น ผู้อำนวยการโรงเรียนอบจ.สงขลาพิทยานุสรณ์" />
+              </div>
+              <div class="preset-chips" style="margin:0 0 4px">
+                <button type="button" class="preset-chip" onclick="setDirectorPreset('ผู้อำนวยการโรงเรียนอบจ.สงขลาพิทยานุสรณ์')">🏫 ผอ. ร.ร.อบจ.สงขลาฯ</button>
+                <button type="button" class="preset-chip" onclick="setDirectorPreset('รักษาการผู้อำนวยการโรงเรียนเกาะแต้วพิทยาสรรค์')">🌱 รักษาการ ผอ. ร.ร.เกาะแต้วฯ</button>
+              </div>
+              <div class="form-group">
+                <label>ส่วนราชการ / ชื่อหน่วยงาน</label>
+                <input id="qfAgency" oninput="applyQuickFormToPaper()" placeholder="งานพัฒนาการกีฬา กลุ่มบริหารงานวิชาการ โรงเรียนอบจ.สงขลาพิทยานุสรณ์" />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                <div class="form-group">
+                  <label>ที่ (เลขที่หนังสือ)</label>
+                  <input id="qfDocNo" oninput="applyQuickFormToPaper()" placeholder="สข ๕๑๐๑๒/..." />
+                </div>
+                <div class="form-group">
+                  <label>วัน เดือน ปี (เลขไทย)</label>
+                  <input id="qfDocDate" oninput="applyQuickFormToPaper()" placeholder="๙ ธันวาคม ๒๕๖๙" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>เรื่อง</label>
+                <input id="qfSubject" oninput="applyQuickFormToPaper()" placeholder="ชื่อเรื่องหนังสือราชการ" />
+              </div>
+              <div class="form-group" id="qfRecipientWrap">
+                <label>เรียน</label>
+                <input id="qfRecipient" oninput="applyQuickFormToPaper()" placeholder="ผู้อำนวยการโรงเรียนอบจ.สงขลาพิทยานุสรณ์" />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                <div class="form-group">
+                  <label>ชื่อผู้เสนอ/ผู้ลงนาม</label>
+                  <input id="qfSignerName" oninput="applyQuickFormToPaper()" placeholder="นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์" />
+                </div>
+                <div class="form-group">
+                  <label>ตำแหน่งผู้เสนอ/ผู้ลงนาม</label>
+                  <input id="qfSignerTitle" oninput="applyQuickFormToPaper()" placeholder="ผู้ช่วยนักพัฒนาการกีฬา" />
+                </div>
+              </div>
+            </div>
+
+            <h4>๔. เครื่องมือช่วยงานสารบรรณ (Saraban Skills)</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+              <button type="button" class="btn btn-outline btn-sm" onclick="convertPaperToThaiDigitsUI()">🇹🇭 แปลงเป็นเลขไทย</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="insertOfficialTodayDate()">📅 แทรกวันที่วันนี้</button>
+              <button type="button" class="btn btn-accent btn-sm" style="grid-column:span 2" onclick="syncLatestStatsToMemo()">🔄 ซิงค์สถิติล่าสุดลงบันทึก (เลขไทยอัตโนมัติ)</button>
+            </div>
+
+            <!-- ๕. ภาคผนวกภาพกิจกรรม -->
+            <h4>๕. ภาคผนวกภาพกิจกรรมแนบท้ายรายงาน</h4>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;font-size:12.2px">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+                <input type="checkbox" id="toggleAppendix" checked onchange="renderSarabanAppendix()" />
+                <span>แสดงหน้า "ภาคผนวก" (A4)</span>
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('activities')">+ เพิ่มรูป</button>
+            </div>
+            <div class="saraban-photo-picker" id="sarabanPhotoPicker"></div>
+
+            <!-- Real-time Saraban Linter / Quality Score -->
+            <div class="saraban-score-box">
+              <div class="score-header">
+                <strong style="font-size:13px;color:var(--primary)">ตรวจสอบความถูกต้องตามระเบียบฯ</strong>
+                <strong id="sarabanScoreVal" style="font-size:14px;color:var(--accent)">100%</strong>
+              </div>
+              <div class="score-bar"><div class="score-fill" id="sarabanScoreFill" style="width:100%"></div></div>
+              <ul class="lint-list" id="sarabanLintList"></ul>
+            </div>
+
+            <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0">
+              💡 คลิกแก้ไขข้อความบนกระดาษ A4 ด้านขวาได้โดยตรง ระบบจะตรวจทานตามระเบียบสำนักนายกรัฐมนตรี ว่าด้วยงานสารบรรณ พ.ศ. ๒๕๒๖–๒๕๖๔ แบบเรียลไทม์
+            </p>
+          </div>
+
+          <!-- Right A4 Live Editable Official Paper + Appendix -->
+          <div class="paper-stage">
+            <div class="paper-stack">
+              <div class="official-paper type-memo" id="officialPaper" oninput="onPaperEdited()"></div>
+              <div id="appendixContainer"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Documents Archive Table -->
+        <div class="card no-print" style="margin-top:18px">
+          <div class="card-header">
+            <h3>🗂️ ทะเบียนหนังสือราชการที่จัดทำและบันทึกไว้</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>เลขที่หนังสือ</th><th>ประเภท</th><th>วันที่หนังสือ</th><th>เรื่อง</th><th>ความถูกต้องสารบรรณ</th><th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="officialDocsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 10. ADMIN SETTINGS ================= -->
+      <section id="sec-admin" class="module-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>ตั้งค่าหลังบ้าน ความปลอดภัย และฐานข้อมูล Google Sheets</h3>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;">
+            <div style="border:1px solid var(--border);border-radius:12px;padding:16px;">
+              <h4 style="margin-top:0;color:var(--primary)">ตราสัญลักษณ์โรงเรียนอบจ.สงขลาพิทยานุสรณ์</h4>
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+                <div class="school-logo-box" style="width:72px;height:72px" id="adminLogoPreview">
+                  <svg><use href="#skp-logo"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:13px;font-weight:600">อัปโหลดไฟล์ภาพโลโก้ใหม่ (JPG/PNG)</div>
+                  <div style="font-size:12px;color:var(--muted)">ระบบจะอัปเดตโลโก้ทุกหน้าอัตโนมัติ</div>
+                </div>
+              </div>
+              <input type="file" accept="image/*" onchange="uploadCustomLogo(event)" />
+            </div>
+
+            <div style="border:1px solid var(--border);border-radius:12px;padding:16px;">
+              <h4 style="margin-top:0;color:var(--primary)">👤 ชื่อผู้เข้าใช้ &amp; รหัสผ่านสิทธิ์แก้ไขข้อมูล (รหัสตั้งต้น 1234)</h4>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:0">
+                ผู้ที่แก้ไขข้อมูลได้ต้องยืนยันรหัสผ่าน (รหัสตั้งต้นคือ <strong>1234</strong>) และสามารถตั้งชื่อผู้เข้าใช้ได้เอง
+              </p>
+              <div class="admin-only" style="margin-bottom:12px">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+                  <div class="form-group"><label>ชื่อผู้เข้าใช้ (ตั้งเองได้)</label><input id="settingsUserName" placeholder="พิมพ์ชื่อผู้เข้าใช้" /></div>
+                  <div class="form-group"><label>ตำแหน่ง / บทบาท</label><input id="settingsUserRole" placeholder="เช่น ผู้ช่วยนักพัฒนาการกีฬา" /></div>
+                </div>
+                <button type="button" class="btn btn-accent btn-sm" style="margin-bottom:10px" onclick="saveEditorProfileFromSettings()">💾 บันทึกชื่อผู้เข้าใช้</button>
+
+                <label style="font-size:12px;font-weight:600;color:#334155;display:block;margin-bottom:4px">เปลี่ยนรหัสผ่านสิทธิ์แก้ไข (รหัสตั้งต้น: 1234)</label>
+                <div style="display:flex;gap:6px;margin-bottom:12px">
+                  <input type="password" id="adminPinInput" placeholder="ตั้งรหัสใหม่ (ตั้งต้น 1234)" style="flex:1" />
+                  <button type="button" class="btn btn-primary btn-sm" onclick="saveAdminPin()">บันทึกรหัส</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="resetAdminPinDefault()">รีเซ็ต 1234</button>
+                </div>
+              </div>
+              <div id="adminLockedNotice" style="background:#fef3c7;color:#92400e;padding:10px 12px;border-radius:8px;font-size:12.5px;margin-bottom:12px">
+                🔒 ขณะนี้อยู่ในโหมดดูอย่างเดียว — <button type="button" class="btn btn-primary btn-sm" style="margin-left:6px" onclick="openEditorLoginModal()">เข้าสู่ระบบเพื่อแก้ไข (รหัสตั้งต้น 1234)</button>
+              </div>
+              <label style="font-size:12px;font-weight:600;color:#334155;display:block;margin-bottom:4px">Gemini Vision API Key (ไม่บังคับ — สำหรับให้ AI อ่านภาพอาหารอัตโนมัติ)</label>
+              <div style="display:flex;gap:8px">
+                <input type="password" id="geminiKeyInput" placeholder="ใส่ API Key หรือปล่อยว่างเพื่อใช้โหมดวิเคราะห์ในเครื่อง" style="flex:1" />
+                <button class="btn btn-info" onclick="saveGeminiKey()">บันทึก Key</button>
+              </div>
+            </div>
+
+            <div style="border:1px solid var(--border);border-radius:12px;padding:16px;">
+              <h4 style="margin-top:0;color:var(--primary)">สำรองข้อมูล & เชื่อมต่อ Google Sheets</h4>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:0">
+                รองรับทั้งการใช้งานบนเว็บเบราว์เซอร์โดยตรง (LocalStorage) และโหมดเชื่อมต่อ Google Apps Script (`gas/Code.gs`)
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+                <button class="btn btn-accent btn-sm" onclick="seedSampleFromUI()">✨ เติมข้อมูลตัวอย่าง</button>
+                <button class="btn btn-outline btn-sm" onclick="syncFromGoogleSheets()">🔄 ซิงค์ Google Sheets</button>
+                <button class="btn btn-info btn-sm" onclick="exportBackupJSON()">💾 สำรอง JSON</button>
+              </div>
+              <div class="form-group">
+                <label>กู้คืนข้อมูลจากไฟล์สำรอง (.json)</label>
+                <input type="file" accept="application/json" onchange="importBackupJSON(event)" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= QUICK CHECK-IN MODAL (RPE) ================= -->
+  <div class="modal" id="quickModal">
+    <div class="modal-box">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <div class="school-logo-box" style="width:42px;height:42px"><svg><use href="#skp-logo"/></svg></div>
+        <div>
+          <h3 style="margin:0;color:var(--primary);font-size:16px;">บันทึกความเหนื่อยล้าหลังซ้อม (Quick Check-in)</h3>
+          <small style="color:var(--muted)">พิมพ์ชื่อ เลือกกีฬา และกดคะแนน 1–10 ใช้เวลาไม่ถึง 10 วินาที</small>
+        </div>
+      </div>
+
+      <form onsubmit="submitQuickCheckin(event)">
+        <div class="form-group" style="margin-bottom:8px;">
+          <label>ชื่อ-สกุล (นักเรียน / นักกีฬา / บุคลากร)</label>
+          <input required id="qName" list="athleteNameList" onchange="autoFillAthleteMeta('qName','qGrade','qSport','qGroupType','qSchool')" placeholder="พิมพ์หรือเลือกชื่อ-สกุล" style="font-size:15px;padding:10px;" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <div class="form-group">
+            <label>รายการแข่งขัน / การฝึกซ้อม</label>
+            <input id="qCompetition" list="competitionList" value="การฝึกซ้อมประจำวัน" placeholder="ชื่อรายการแข่งขัน" />
+          </div>
+          <div class="form-group">
+            <label>ช่วงเวลาทดสอบ</label>
+            <select id="qPhase">
+              <option value="หลังซ้อม (Post-Training)" selected>หลังซ้อม (Post-Training)</option>
+              <option value="ก่อนแข่ง (Pre-Competition)">ก่อนแข่ง (Pre-Competition)</option>
+              <option value="ระหว่างแข่ง (During Competition)">ระหว่างแข่ง (During Competition)</option>
+              <option value="หลังแข่ง (Post-Competition)">หลังแข่ง (Post-Competition)</option>
+              <option value="ก่อนซ้อม (Pre-Training)">ก่อนซ้อม (Pre-Training)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <div class="form-group">
+            <label>โรงเรียน</label>
+            <select id="qSchool" onchange="syncSkillOptionsBySchool('qSchool','qSport','qGroupType',true)"><option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์">ร.ร.อบจ.สงขลาฯ</option><option value="โรงเรียนเกาะแต้วพิทยาสรรค์">ร.ร.เกาะแต้วฯ (เกษตร/ดนตรี)</option></select>
+          </div>
+          <div class="form-group">
+            <label>กลุ่มบุคคล</label>
+            <select id="qGroupType"><option value="นักกีฬา">นักกีฬา</option><option value="นักเรียนความสามารถพิเศษ">เกษตร/ดนตรี</option><option value="นักเรียนทั่วไป">นักเรียนทั่วไป</option><option value="บุคลากร">บุคลากร</option></select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <div class="form-group">
+            <label>ชนิดกีฬา / ความสามารถ</label>
+            <select id="qSport"><option>ฟุตบอล</option><option>ฟุตซอล</option><option>วอลเลย์บอล</option><option>ปันจักสีลัต</option><option>กรีฑา</option><option>ตะกร้อ</option><option>เกษตร</option><option>ดนตรี</option><option>ออกกำลังกายทั่วไป</option></select>
+          </div>
+          <div class="form-group">
+            <label>ระดับชั้น / ฝ่าย</label>
+            <select id="qGrade"><option>ม.1</option><option>ม.2</option><option>ม.3</option><option selected>ม.4</option><option>ม.5</option><option>ม.6</option><option>บุคลากร</option></select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+          <div class="form-group"><label>วันที่</label><input type="date" required id="qDate" /></div>
+          <div class="form-group"><label>เวลา</label><input type="time" required id="qTime" /></div>
+        </div>
+
+        <label style="font-size:12.5px;font-weight:600;color:#334155;">ระดับความรู้สึกเหนื่อยหลังซ้อม (1 = สบายมาก, 10 = เหนื่อยสุดขีด)</label>
+        <div class="rpe-grid" id="rpeButtons"></div>
+        <input type="hidden" id="qRpeVal" value="7" />
+
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>ความรู้สึก / สภาพร่างกายวันนี้</label>
+          <select id="qMood">
+            <option>สดชื่น/พร้อมซ้อมเต็มที่</option>
+            <option>ปกติ/ซ้อมได้ตามแผน</option>
+            <option>เหนื่อยล้าปานกลาง</option>
+            <option>ล้ามาก/ต้องการพักฟื้น</option>
+          </select>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" class="btn btn-outline" onclick="closeQuickModal()">ยกเลิก</button>
+          <button type="submit" class="btn btn-accent" style="font-size:14.5px;padding:9px 20px;">✅ ส่งข้อมูลทันที</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= UNIVERSAL EDIT MODAL ================= -->
+  <div class="modal" id="editModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="margin:0;color:var(--primary);font-size:16px">✏️ แก้ไขข้อมูลรายการ</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeEditModal()">✕</button>
+      </div>
+      <form onsubmit="saveEditModal(event)">
+        <div id="editModalFields" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px"></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button type="button" class="btn btn-outline" onclick="closeEditModal()">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">💾 บันทึกการแก้ไข</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= SARABAN REFERENCE GUIDE MODAL ================= -->
+  <div class="modal" id="sarabanGuideModal">
+    <div class="modal-box modal-lg">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="margin:0;color:var(--primary)">📖 สรุปหลักเกณฑ์งานสารบรรณหนังสือราชการไทย (พ.ศ. ๒๕๒๖–๒๕๖๔)</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeSarabanGuideModal()">✕ ปิด</button>
+      </div>
+
+      <table class="ref-table">
+        <thead>
+          <tr><th>องค์ประกอบ</th><th>บันทึกข้อความ (หนังสือภายใน)</th><th>หนังสือภายนอก / คำสั่ง / ประกาศ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ขนาดตราครุฑ</td><td>สูง ๑.๕ ซม. ชิดขอบซ้าย</td><td>สูง ๓.๐ ซม. กึ่งกลางหน้ากระดาษ</td></tr>
+          <tr><td>ระยะขอบ A4</td><td>บน ๑.๕ ซม. | ล่าง ๒ ซม. | ซ้าย ๓ ซม. | ขวา ๒ ซม.</td><td>บน ๒.๕ ซม. | ล่าง ๒ ซม. | ซ้าย ๓ ซม. | ขวา ๒ ซม.</td></tr>
+          <tr><td>แบบอักษร / ย่อหน้า</td><td>TH Sarabun New ๑๖ พอยต์ (หัวเรื่อง ๒๙ พอยต์ ตัวหนา) / ย่อหน้า ๒.๕ ซม.</td><td>TH Sarabun New ๑๖ พอยต์ / ย่อหน้า ๒.๕ ซม.</td></tr>
+          <tr><td>รูปแบบวันที่</td><td>มีคำว่า "วันที่" แต่ <strong>ไม่มีคำว่า พ.ศ.</strong> (เช่น วันที่ ๘ ธันวาคม ๒๕๖๙)</td><td>หนังสือภายนอก <strong>ไม่มี "วันที่" และ "พ.ศ."</strong> | คำสั่ง/ประกาศ <strong>ต้องมี "พ.ศ."</strong></td></tr>
+          <tr><td>คำลงท้าย</td><td><strong>ห้ามมีคำลงท้าย</strong> (ลงชื่อต่อจากภาคสรุปทันที)</td><td>หนังสือภายนอกใช้ "ขอแสดงความนับถือ" (ตามชั้นบุคคล)</td></tr>
+          <tr><td>การลงชื่อ/ตำแหน่ง</td><td colspan="2">ใช้คำนำหน้าชื่อเต็ม (นาย/นาง/นางสาว) ไม่ย่อเป็น น.ส. และไม่พิมพ์คำว่า "ตำแหน่ง" ซ้ำหน้าชื่อตำแหน่ง</td></tr>
+        </tbody>
+      </table>
+
+      <h4 style="margin:12px 0 6px;color:var(--primary)">กฎโครงสร้างข้อความ ๓ ภาค และการใช้คำว่า "นั้น"</h4>
+      <ul style="font-size:13px;line-height:1.65;padding-left:20px;margin:0">
+        <li><strong>ภาคเหตุ:</strong> ขึ้นต้นด้วย "ตามที่ ..." หรือ "ด้วย ..." และปิดท้ายย่อหน้าด้วย <code>... นั้น</code> (ต้องเว้น ๑ เคาะก่อนคำว่า "นั้น" เสมอ)</li>
+        <li><strong>ภาคความประสงค์:</strong> ขึ้นต้นด้วย "ในการนี้ ..." ระบุข้อเท็จจริง สถิติ หรือความประสงค์ให้ชัดเจน (ใช้ตัวเลขไทย ๐–๙ ทั้งฉบับ)</li>
+        <li><strong>ภาคสรุป:</strong> "จึงเรียนมาเพื่อโปรดพิจารณา" / "จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ" / "จึงเรียนมาเพื่อโปรดทราบ"</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= IMAGE LIGHTBOX PREVIEW MODAL ================= -->
+  <div class="modal" id="imageLightboxModal" onclick="if(event.target===this) closeImageLightbox()">
+    <div class="modal-box modal-lg" style="text-align:center">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong id="lightboxTitle" style="color:var(--primary);font-size:15px">ภาพประกอบ</strong>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeImageLightbox()">✕ ปิด</button>
+      </div>
+      <img id="lightboxImg" src="" alt="ภาพขยาย" style="max-width:100%;max-height:68vh;border-radius:10px;border:1px solid var(--border)" />
+      <p id="lightboxCaption" style="font-size:13px;color:var(--text-secondary);margin:10px 0 0"></p>
+    </div>
+  </div>
+
+  <!-- ================= EXCEL IMPORT PREVIEW MODAL ================= -->
+  <div class="modal" id="excelImportModal">
+    <div class="modal-box modal-lg">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 id="excelModalTitle" style="margin:0;color:var(--primary)">📊 ตรวจสอบข้อมูลก่อนนำเข้าจากไฟล์ Excel</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeExcelImportModal()">✕</button>
+      </div>
+      <div id="excelImportSummary" style="font-size:13px;color:var(--text-secondary);margin-bottom:10px"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#f8fafc;padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:12.5px">
+        <label style="font-weight:600">รูปแบบการนำเข้า:</label>
+        <label style="cursor:pointer"><input type="radio" name="excelImportMode" value="upsert" checked /> อัปเดตข้อมูลเดิมหากรหัส/ชื่อซ้ำ และเพิ่มรายชื่อใหม่ (แนะนำ)</label>
+        <label style="cursor:pointer"><input type="radio" name="excelImportMode" value="append" /> เพิ่มต่อท้ายทั้งหมด</label>
+      </div>
+      <div class="table-wrap" style="max-height:300px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;margin-bottom:14px">
+        <table class="data-table" id="excelPreviewTable"></table>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="btn btn-outline" onclick="closeExcelImportModal()">ยกเลิก</button>
+        <button type="button" class="btn btn-accent" onclick="confirmExcelImport()">✅ ยืนยันนำเข้าข้อมูลทั้งหมด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= EDITOR LOGIN / CUSTOM USER MODAL ================= -->
+  <div class="modal" id="editorLoginModal">
+    <div class="modal-box" style="max-width:440px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="school-logo-box" style="width:40px;height:40px"><svg><use href="#skp-logo"/></svg></div>
+          <div>
+            <h3 id="editorLoginTitle" style="margin:0;color:var(--primary);font-size:16px">🔐 เข้าสู่ระบบผู้เข้าใช้เพื่อแก้ไขข้อมูล</h3>
+            <small style="color:var(--muted)">ตั้งชื่อผู้เข้าใช้ได้เอง และยืนยันรหัสผ่าน (รหัสตั้งต้นคือ 1234)</small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeEditorLoginModal()">✕</button>
+      </div>
+
+      <form onsubmit="submitEditorLogin(event)">
+        <div class="form-group" style="margin-bottom:10px">
+          <label>ชื่อผู้เข้าใช้ / ผู้แก้ไขข้อมูล (ตั้งชื่อได้เอง)</label>
+          <input required id="loginUserName" placeholder="เช่น นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์ หรือ ชื่อของคุณ" style="font-size:14.5px;padding:9px 11px" />
+        </div>
+        <div class="form-group" style="margin-bottom:10px">
+          <label>ตำแหน่ง / บทบาท (ไม่บังคับ)</label>
+          <input id="loginUserRole" placeholder="เช่น ผู้ช่วยนักพัฒนาการกีฬา / ครูผู้ฝึกสอน" />
+        </div>
+        <div class="form-group" id="loginPinGroup" style="margin-bottom:14px">
+          <label>รหัสผ่านสิทธิ์แก้ไขข้อมูล (PIN)</label>
+          <input type="password" id="loginUserPin" placeholder="กรอกรหัสผ่าน (รหัสตั้งต้น: 1234)" autocomplete="off" style="font-size:15px;padding:9px 11px;letter-spacing:2px" />
+          <small style="color:var(--muted);font-size:11.5px">💡 รหัสผ่านตั้งต้นคือ <strong>1234</strong> — เปลี่ยนรหัสผ่านใหม่ได้ในเมนู "ตั้งค่าหลังบ้าน"</small>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button type="button" class="btn btn-outline" onclick="closeEditorLoginModal()">ยกเลิก</button>
+          <button type="submit" class="btn btn-accent" id="editorLoginSubmitBtn">✅ ยืนยันเข้าสู่ระบบแก้ไขข้อมูล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ADD / MANAGE COMPETITIONS MODAL ================= -->
+  <div class="modal" id="addCompetitionModal">
+    <div class="modal-card" style="max-width:560px">
+      <div class="modal-head">
+        <h3>🏆 เพิ่มและจัดการรายการแข่งขัน / กิจกรรม</h3>
+        <button class="modal-close" onclick="closeCompetitionModal()">✕</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">
+        เพิ่มรายการแข่งขันกีฬา หรือการประกวดทักษะเกษตร/ดนตรี เพื่อใช้เลือกบันทึกผลจิตวิทยา (ก่อน–ระหว่าง–หลังแข่ง) และออกรายงานเชิงวิชาการแยกตามรายการแข่งขันได้ทันที
+      </p>
+      <form onsubmit="submitNewCompetition(event)" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px">
+        <div class="form-group span-2" style="grid-column:span 2">
+          <label>ชื่อรายการแข่งขัน / กิจกรรม *</label>
+          <input required id="compNewName" placeholder="เช่น กีฬานักเรียน อปท. ภาคใต้ ครั้งที่ ๔๐ / ประกวดดนตรีเยาวชนสงขลา" />
+        </div>
+        <div class="form-group">
+          <label>โรงเรียนที่เข้าร่วม</label>
+          <select id="compNewSchool">
+            <option value="โรงเรียนอบจ.สงขลาพิทยานุสรณ์">โรงเรียนอบจ.สงขลาพิทยานุสรณ์</option>
+            <option value="โรงเรียนเกาะแต้วพิทยาสรรค์">โรงเรียนเกาะแต้วพิทยาสรรค์ (เกษตร/ดนตรี)</option>
+            <option value="ALL">ทั้ง ๒ โรงเรียน (ร่วมกัน)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ชนิดกีฬา / ด้านความสามารถ</label>
+          <select id="compNewSport">
+            <option value="ALL">ทุกกีฬา / ทุกด้านความสามารถ</option>
+            <option value="ฟุตบอล">ฟุตบอล</option>
+            <option value="ฟุตซอล">ฟุตซอล</option>
+            <option value="วอลเลย์บอล">วอลเลย์บอล</option>
+            <option value="ปันจักสีลัต">ปันจักสีลัต</option>
+            <option value="กรีฑา">กรีฑา</option>
+            <option value="ตะกร้อ">ตะกร้อ</option>
+            <option value="เกษตร">เกษตร (ร.ร.เกาะแต้วฯ)</option>
+            <option value="ดนตรี">ดนตรี (ร.ร.เกาะแต้วฯ)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>วันที่เริ่มแข่ง (ไม่บังคับ)</label>
+          <input type="date" id="compNewDateFrom" />
+        </div>
+        <div class="form-group">
+          <label>วันที่สิ้นสุด (ไม่บังคับ)</label>
+          <input type="date" id="compNewDateTo" />
+        </div>
+        <div class="form-group span-2" style="grid-column:span 2">
+          <label>สถานที่จัดการแข่งขัน / ระดับการแข่งขัน (ไม่บังคับ)</label>
+          <input id="compNewVenue" placeholder="เช่น สนามกีฬาติณสูลานนท์ จังหวัดสงขลา / ระดับภาคใต้" />
+        </div>
+        <div style="grid-column:span 2;display:flex;justify-content:flex-end;gap:8px;margin-top:4px">
+          <button type="button" class="btn btn-outline" onclick="closeCompetitionModal()">ปิดหน้าต่าง</button>
+          <button type="submit" class="btn btn-accent">🏆 บันทึกเพิ่มรายการแข่งขัน</button>
+        </div>
+      </form>
+      <div style="border-top:1px solid var(--border);padding-top:10px">
+        <div style="font-size:12.5px;font-weight:700;color:var(--primary);margin-bottom:6px">📋 รายการแข่งขันที่บันทึกไว้ในระบบ</div>
+        <div id="competitionsManageList" style="max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="js/garuda-asset.js"></script>
+  <script src="js/excel-import.js"></script>
+  <script src="js/saraban-engine.js"></script>
+  <script src="js/nutrition-doh.js"></script>
+  <script src="js/report-builder.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

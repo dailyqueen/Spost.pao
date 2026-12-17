@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือโภชนาการนักกีฬาและการวิเคราะห์เมนูอาหาร | นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #0f2557;
+      --accent: #059669;
+      --gold: #d97706;
+      --bg: #e2e8f0;
+      --text: #111827;
+      --border: #94a3b8;
+      --sarabun: 'TH Sarabun New', 'TH SarabunPSK', 'Sarabun', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: var(--sarabun);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sarabun);
+      font-size: 16pt;
+      line-height: 1.4;
+    }
+
+    /* Floating Toolbar (No-Print) */
+    .manual-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #0b1b3d 0%, #065f46 100%);
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+    }
+
+    .manual-toolbar-title {
+      font-size: 16pt;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .manual-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tbtn, .tbtn-select {
+      font-family: var(--sarabun);
+      font-size: 14pt;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .tbtn-back { background: rgba(255,255,255,0.16); color: #fff; }
+    .tbtn-back:hover { background: rgba(255,255,255,0.26); }
+    .tbtn-select { background: rgba(255,255,255,0.95); color: #0f172a; padding: 6px 10px; }
+    .tbtn-word { background: #0284c7; color: #fff; }
+    .tbtn-word:hover { background: #0369a1; }
+    .tbtn-print { background: #059669; color: #fff; }
+    .tbtn-print:hover { background: #047857; }
+
+    /* Quick Jump Nav */
+    .quick-toc-bar {
+      background: #fff;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      font-size: 13.5pt;
+    }
+    .quick-toc-bar a {
+      color: var(--primary);
+      text-decoration: none;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: #eff6ff;
+      font-weight: 700;
+    }
+    .quick-toc-bar a:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Book Container */
+    .book-wrap {
+      margin: 22px auto 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      padding: 0 16px;
+    }
+
+    /* A4 Portrait Sheet */
+    .page-sheet {
+      background: #fff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 1.5cm 2cm 2cm 3cm; /* ซ้าย 3 ซม., ขวา 2 ซม., บน 1.5 ซม., ล่าง 2 ซม. */
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+      position: relative;
+      page-break-before: always;
+      break-before: page;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page-sheet:first-child {
+      page-break-before: auto;
+      break-before: auto;
+    }
+    .page-sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* A4 Landscape Sheet (สำหรับภาคผนวกแบบบันทึกเมนูอาหาร) */
+    .page-sheet.landscape-sheet {
+      page: landscape_page;
+      width: 297mm;
+      min-height: 210mm;
+      padding: 1.5cm 2cm 2cm 3cm;
+    }
+
+    /* ================= COVER PAGE (รูปแบบเดียวกับคู่มือทดสอบสมรรถภาพทางกาย) ================= */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-top: 10px solid var(--primary);
+      border-bottom: 10px solid var(--gold);
+    }
+
+    .cover-frame {
+      border: 2pt double var(--primary);
+      padding: 14mm 10mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-logo {
+      width: 40mm;
+      height: 40mm;
+      margin: 2mm auto 6mm;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 4pt 18pt;
+      border-radius: 999px;
+      font-size: 16pt;
+      font-weight: 700;
+      margin-bottom: 10pt;
+    }
+
+    .cover-title {
+      font-size: 24.5pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.3;
+      margin: 6pt 0 8pt;
+    }
+
+    .cover-subtitle {
+      font-size: 18pt;
+      font-weight: 700;
+      color: #059669;
+      margin: 0 0 10pt;
+    }
+
+    .cover-desc {
+      font-size: 16pt;
+      color: #334155;
+      max-width: 142mm;
+      margin: 0 auto;
+    }
+
+    .cover-divider {
+      width: 90mm;
+      height: 2.5pt;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--gold));
+      margin: 12pt auto;
+      border-radius: 999px;
+    }
+
+    .cover-author-box {
+      margin-top: 10pt;
+      padding: 10pt 18pt;
+      border: 1pt solid #cbd5e1;
+      border-radius: 8pt;
+      background: #ffffff;
+      width: 100%;
+    }
+
+    .cover-author-box .by-label {
+      font-size: 15.5pt;
+      color: #475569;
+    }
+
+    .cover-author-box .author-name {
+      font-size: 21pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 2pt 0;
+    }
+
+    .cover-author-box .author-role {
+      font-size: 16.5pt;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .cover-footer {
+      margin-top: 12pt;
+      font-size: 16.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.42;
+    }
+
+    /* ================= TYPOGRAPHY ================= */
+    h1.doc-heading {
+      text-align: center;
+      font-size: 22pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0 0 11pt;
+      padding-bottom: 4pt;
+      border-bottom: 1.5pt solid var(--primary);
+    }
+
+    h2.sec-heading {
+      font-size: 18pt;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 11pt 0 5pt;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 6pt;
+      text-align: justify;
+    }
+
+    p.indent {
+      text-indent: 2.5cm;
+    }
+
+    ul, ol {
+      margin: 3pt 0 7pt;
+      padding-left: 1.15cm;
+    }
+
+    li {
+      margin-bottom: 2.5pt;
+      text-align: justify;
+    }
+
+    /* Table of Contents */
+    .toc-row {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 4.5pt;
+      font-size: 16pt;
+    }
+    .toc-row.toc-main {
+      font-weight: 700;
+      margin-top: 5pt;
+    }
+    .toc-row.toc-sub {
+      padding-left: 11mm;
+      font-weight: 400;
+    }
+    .toc-dots {
+      flex: 1;
+      border-bottom: 1pt dotted #64748b;
+      margin: 0 6pt;
+    }
+
+    /* Info & Highlight Boxes */
+    .info-box {
+      border: 1pt solid #93c5fd;
+      border-left: 4pt solid var(--primary);
+      background: #eff6ff;
+      padding: 7pt 11pt;
+      border-radius: 4pt;
+      margin: 7pt 0 9pt;
+      page-break-inside: avoid;
+    }
+
+    .green-box {
+      border: 1pt solid #6ee7b7;
+      border-left: 4pt solid var(--accent);
+      background: #ecfdf5;
+      padding: 7pt 11pt;
+      border-radius: 4pt;
+      margin: 7pt 0 9pt;
+      page-break-inside: avoid;
+    }
+
+    .step-card {
+      border: 0.75pt solid #cbd5e1;
+      border-radius: 6pt;
+      padding: 8pt 11pt;
+      margin-bottom: 10pt;
+      page-break-inside: avoid;
+    }
+
+    .step-card-header {
+      background: #f1f5f9;
+      margin: -8pt -11pt 7pt;
+      padding: 5.5pt 11pt;
+      border-bottom: 0.75pt solid #cbd5e1;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 16.5pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag-pill {
+      font-size: 13pt;
+      background: var(--accent);
+      color: #fff;
+      padding: 1pt 9pt;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Screenshot / Illustration Frame */
+    .web-figure {
+      margin: 7pt auto 8pt;
+      padding: 6pt;
+      border: 1pt solid #94a3b8;
+      border-radius: 6pt;
+      background: #f8fafc;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+
+    .web-figure img {
+      width: 100%;
+      max-height: 98mm;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+      border: 0.5pt solid #cbd5e1;
+      border-radius: 4pt;
+      background: #fff;
+    }
+
+    .web-figure.compact img {
+      max-height: 66mm;
+    }
+
+    .web-figure.diagram img {
+      width: auto;
+      max-width: 100%;
+      max-height: 62mm;
+      border: none;
+    }
+
+    .web-figure figcaption {
+      margin-top: 5pt;
+      font-size: 14pt;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    /* Tables */
+    .table-caption {
+      font-weight: 700;
+      margin: 8pt 0 4pt;
+      color: var(--primary-dark);
+      font-size: 15.5pt;
+      page-break-after: avoid;
+    }
+
+    table.norm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8pt;
+      margin-bottom: 10pt;
+      page-break-inside: avoid;
+    }
+
+    table.norm-table th,
+    table.norm-table td {
+      border: 0.75pt solid #334155;
+      padding: 3.5pt 5pt;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    table.norm-table th {
+      background: #1e3a8a;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    table.norm-table tr.sub-th th {
+      background: #dbeafe;
+      color: #0f172a;
+    }
+
+    table.norm-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    table.norm-table td.left {
+      text-align: left;
+    }
+
+    .col-vg { background: #dcfce7 !important; font-weight: 700; color: #14532d; }
+    .col-g  { background: #dbeafe !important; color: #1e3a8a; }
+    .col-f  { background: #fef9c3 !important; color: #713f12; }
+    .col-vl { background: #fee2e2 !important; color: #7f1d1d; }
+
+    /* Bibliography */
+    .bib-item {
+      padding-left: 1.5cm;
+      text-indent: -1.5cm;
+      margin-bottom: 7pt;
+      text-align: justify;
+    }
+
+    .sign-right {
+      margin-top: 22pt;
+      margin-left: 48%;
+      text-align: center;
+    }
+
+    .page-num-footer {
+      position: absolute;
+      bottom: 8mm;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 13.5pt;
+      color: #475569;
+    }
+
+    table.field-sheet {
+      font-size: 13.5pt;
+      table-layout: fixed;
+    }
+    table.field-sheet td {
+      height: 22pt;
+    }
+
+    .landscape-badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      border-radius: 999px;
+      font-size: 12.5pt;
+      font-weight: 700;
+      padding: 1pt 10pt;
+      margin-bottom: 6pt;
+    }
+
+    @media (max-width: 1160px) {
+      .page-sheet.landscape-sheet {
+        width: 100%;
+        min-height: auto;
+        overflow-x: auto;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .book-wrap { margin: 10px; padding: 0 8px; }
+      .page-sheet { width: 100%; min-height: auto; padding: 18px; }
+      table.norm-table { font-size: 12pt; }
+    }
+
+    /* ================= PRINT A4 (ซ้าย 3 ซม. / ขวา 2 ซม. / บน 1.5 ซม. / ล่าง 2 ซม.) ================= */
+    @page {
+      size: A4 portrait;
+      margin: 1.5cm 2cm 2cm 3cm;
+    }
+
+    @page landscape_page {
+      size: A4 landscape;
+      margin: 1.5cm 2cm 2cm 3cm;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+      }
+      .manual-toolbar,
+      .quick-toc-bar,
+      .no-print {
+        display: none !important;
+      }
+      .book-wrap {
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+      .page-sheet,
+      .page-sheet.landscape-sheet {
+        width: auto !important;
+        min-height: auto !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+      .cover-page {
+        min-height: 260mm !important;
+      }
+      .page-num-footer {
+        display: none !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- School Emblem SVG (TH Sarabun) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="skp-logo" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#1e3a8a" stroke-width="5"/>
+        <circle cx="100" cy="100" r="64" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
+        <path id="topArcN" d="M 24,100 A 76,76 0 1,1 176,100" fill="none"/>
+        <path id="botArcN" d="M 22,102 A 78,78 0 0,0 178,102" fill="none"/>
+        <text font-size="14" font-weight="700" fill="#1e3a8a" font-family="TH Sarabun New, TH SarabunPSK, Sarabun, sans-serif">
+          <textPath href="#topArcN" startOffset="50%" text-anchor="middle">โรงเรียนอบจ.สงขลาพิทยานุสรณ์</textPath>
+        </text>
+        <text font-size="13" font-weight="700" fill="#1e3a8a" font-family="TH Sarabun New, TH SarabunPSK, Sarabun, sans-serif">
+          <textPath href="#botArcN" startOffset="50%" text-anchor="middle">องค์การบริหารส่วนจังหวัดสงขลา</textPath>
+        </text>
+        <circle cx="20" cy="100" r="4" fill="#1e3a8a"/>
+        <circle cx="180" cy="100" r="4" fill="#1e3a8a"/>
+        <path d="M 55,122 C 42,100 44,75 56,58 C 52,78 55,100 62,118 Z" fill="#059669"/>
+        <path d="M 145,122 C 158,100 156,75 144,58 C 148,78 145,100 138,118 Z" fill="#059669"/>
+        <path d="M 65,86 L 100,56 L 135,86" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 76,86 L 100,66 L 124,86" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="100" cy="96" rx="18" ry="8" fill="#f59e0b"/>
+        <path d="M 80,104 Q 100,114 120,104 L 112,116 L 88,116 Z" fill="#d97706"/>
+        <rect x="91" y="116" width="18" height="5" rx="2" fill="#b45309"/>
+        <path d="M 72,128 Q 86,124 100,128 T 128,128" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 78,136 Q 90,132 100,136 T 122,136" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 85,144 Q 93,141 100,144 T 115,144" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Toolbar -->
+  <div class="manual-toolbar">
+    <div class="manual-toolbar-title">
+      <span>📗 คู่มือโภชนาการนักกีฬาและการวิเคราะห์เมนูอาหาร (ตามหลักกรมอนามัย) — โรงเรียนอบจ.สงขลาพิทยานุสรณ์</span>
+    </div>
+    <div class="manual-toolbar-actions">
+      <a href="index.html" class="tbtn tbtn-back">← กลับหน้าหลักระบบ</a>
+      <select class="tbtn-select" onchange="if(this.value) location.href=this.value" aria-label="สลับคู่มือวิชาการทั้ง ๖ หมวด">
+        <option value="">📚 สลับดูคู่มือทั้ง ๖ หมวด...</option>
+        <option value="manual.html">📘 ๑. คู่มือสมรรถภาพทางกาย (DPE)</option>
+        <option value="fitdays-manual.html">📙 ๒. คู่มือองค์ประกอบร่างกาย (Fitdays)</option>
+        <option value="nutrition-manual.html" selected>📗 ๓. คู่มือโภชนาการนักกีฬา (กรมอนามัย)</option>
+        <option value="psychology-manual.html">💜 ๔. คู่มือจิตวิทยาการกีฬา &amp; RPE</option>
+        <option value="injury-manual.html">❤️ ๕. คู่มือการบาดเจ็บ &amp; ฟื้นฟู (RTP)</option>
+        <option value="gym-manual.html">🏋️ ๖. คู่มือห้องออกกำลังกาย &amp; PM</option>
+      </select>
+      <button type="button" class="tbtn tbtn-word" onclick="exportNutritionManualToWord()">📝 ส่งออก Word (.doc)</button>
+      <button type="button" class="tbtn tbtn-print" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF (A4)</button>
+    </div>
+  </div>
+
+  <!-- Quick Jump Nav -->
+  <nav class="quick-toc-bar">
+    <a href="#cover">หน้าปก</a>
+    <a href="#preface">คำนำ</a>
+    <a href="#toc">สารบัญ</a>
+    <a href="#ch1">บทที่ ๑ หลักโภชนาการกรมอนามัย</a>
+    <a href="#ch2">บทที่ ๒ ขั้นตอนการใช้งานบนเว็บจริง (ภาพแคป)</a>
+    <a href="#ch3">บทที่ ๓ ฐานข้อมูลอาหารไทย & ชุดเมนู</a>
+    <a href="#bib">บรรณานุกรม</a>
+    <a href="#appendix">ภาคผนวก (แบบบันทึกแนวนอน A4)</a>
+  </nav>
+
+  <main class="book-wrap" id="nutritionManualDoc">
+
+    <!-- ==================== หน้าปก (COVER PAGE) ==================== -->
+    <section class="page-sheet cover-page" id="cover">
+      <div class="cover-frame">
+        <div>
+          <div class="cover-logo" id="coverLogoSlot">
+            <svg width="100%" height="100%"><use href="#skp-logo"/></svg>
+          </div>
+          <div class="cover-badge">เอกสารวิชาการงานพัฒนาการกีฬา (ฝ่ายกีฬา)</div>
+          <div class="cover-title">คู่มือโภชนาการนักกีฬาและการวิเคราะห์เมนูอาหาร<br/>ตามหลักเกณฑ์กรมอนามัย กระทรวงสาธารณสุข</div>
+          <div class="cover-subtitle">หลักจานอาหารสุขภาพ ๒:๑:๑ เกณฑ์ ๖:๖:๑ และคู่มือการใช้งานระบบเว็บไซต์จริง</div>
+          <div class="cover-divider"></div>
+          <div class="cover-desc">
+            สำหรับนักกีฬาโรงเรียน ๖ ชนิดกีฬา นักเรียนระดับชั้นมัธยมศึกษาปีที่ ๑ – ๖<br/>
+            ผู้ฝึกสอน และเจ้าหน้าที่ผู้ดูแลอาหารนักกีฬาโรงเรียนอบจ.สงขลาพิทยานุสรณ์<br/>
+            (พร้อมภาพหน้าจอประกอบขั้นตอนการถ่ายภาพและวิเคราะห์สารอาหารจากระบบฐานข้อมูลจริง)
+          </div>
+        </div>
+
+        <div style="width:100%">
+          <div class="cover-author-box">
+            <div class="by-label">จัดทำโดย</div>
+            <div class="author-name">นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</div>
+            <div class="author-role">ผู้ช่วยนักพัฒนาการกีฬา</div>
+          </div>
+
+          <div class="cover-footer">
+            งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ<br/>
+            โรงเรียนอบจ.สงขลาพิทยานุสรณ์ สังกัดองค์การบริหารส่วนจังหวัดสงขลา<br/>
+            ปีการศึกษา ๒๕๖๙
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== คำนำ (PREFACE) ==================== -->
+    <section class="page-sheet" id="preface">
+      <h1 class="doc-heading">คำนำ</h1>
+      <p class="indent">
+        โภชนาการการกีฬา (Sports Nutrition) เป็นองค์ประกอบสำคัญที่ช่วยเสริมสร้างพลังงานสำหรับการฝึกซ้อม ซ่อมแซมและฟื้นฟูกล้ามเนื้อหลังการออกกำลังกาย ป้องกันการบาดเจ็บ และส่งเสริมการเจริญเติบโตอย่างเต็มศักยภาพของนักกีฬาเยาวชน โดยเฉพาะในระดับมัธยมศึกษาตอนต้นและตอนปลายซึ่งเป็นช่วงวัยที่มีความต้องการพลังงาน โปรตีน คาร์โบไฮเดรต วิตามิน และแร่ธาตุสูงกว่าวัยเรียนทั่วไป
+      </p>
+      <p class="indent">
+        <strong>คู่มือโภชนาการนักกีฬาและการวิเคราะห์เมนูอาหาร ตามหลักเกณฑ์กรมอนามัย กระทรวงสาธารณสุข</strong> ฉบับนี้ จัดทำขึ้นเพื่อใช้ประกอบการปฏิบัติงานของงานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ โรงเรียนอบจ.สงขลาพิทยานุสรณ์ เพื่อให้เจ้าหน้าที่ ผู้ฝึกสอน ผู้ประกอบอาหาร และนักกีฬา มีแนวทางที่ชัดเจนในการจัดสัดส่วนอาหารตาม<strong>หลักจานอาหารสุขภาพ ๒:๑:๑</strong> และ<strong>เกณฑ์ลดหวาน–มัน–เค็ม ๖:๖:๑</strong> ของสำนักโภชนาการ กรมอนามัย พร้อมทั้งอธิบายขั้นตอนการใช้งานระบบถ่ายภาพและวิเคราะห์สารอาหารบนเว็บไซต์จริงอย่างละเอียดทุกขั้นตอนด้วยภาพหน้าจอประกอบ เพื่อให้สามารถบันทึกข้อมูล ตรวจสอบคุณค่าทางโภชนาการ และสรุปผลประกอบรายงานประจำเดือนได้อย่างมีประสิทธิภาพ
+      </p>
+      <p class="indent">
+        ผู้จัดทำหวังเป็นอย่างยิ่งว่า คู่มือฉบับนี้จะเป็นประโยชน์ต่อการดูแลและพัฒนาศักยภาพนักกีฬาของโรงเรียนอบจ.สงขลาพิทยานุสรณ์ ให้มีความสมบูรณ์แข็งแรงทั้งร่างกายและจิตใจ พร้อมก้าวสู่ความเป็นเลิศทางการกีฬาในทุกระดับการแข่งขันต่อไป
+      </p>
+
+      <div class="sign-right">
+        <div style="margin-bottom:18pt"></div>
+        <div><strong>นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</strong></div>
+        <div>ผู้ช่วยนักพัฒนาการกีฬา</div>
+        <div>งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ</div>
+        <div>โรงเรียนอบจ.สงขลาพิทยานุสรณ์</div>
+        <div>ปีการศึกษา ๒๕๖๙</div>
+      </div>
+
+      <div class="page-num-footer">- ก -</div>
+    </section>
+
+    <!-- ==================== สารบัญ (TABLE OF CONTENTS) ==================== -->
+    <section class="page-sheet" id="toc">
+      <h1 class="doc-heading">สารบัญ</h1>
+
+      <div class="toc-row toc-main"><span>คำนำ</span><span class="toc-dots"></span><span>ก</span></div>
+      <div class="toc-row toc-main"><span>สารบัญ</span><span class="toc-dots"></span><span>ข</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๑ หลักโภชนาการนักกีฬาเยาวชนตามเกณฑ์กรมอนามัย</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๑ หลักจานอาหารสุขภาพ ๒:๑:๑ สำหรับนักกีฬาเยาวชน</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๒ เกณฑ์ลดหวาน–มัน–เค็ม (๖:๖:๑) กรมอนามัย</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๓ ปริมาณพลังงานและสารอาหารอ้างอิง (Thai DRI นักกีฬา ๑๓–๑๘ ปี)</span><span class="toc-dots"></span><span>๒</span></div>
+      <div class="toc-row toc-sub"><span>๑.๔ การจัดมื้ออาหารและน้ำดื่ม ๓ ช่วงเวลาการฝึกซ้อม</span><span class="toc-dots"></span><span>๒</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๒ ขั้นตอนการใช้งานระบบวิเคราะห์โภชนาการจากภาพถ่ายบนเว็บไซต์จริง</span><span class="toc-dots"></span><span>๓</span></div>
+      <div class="toc-row toc-sub"><span>ขั้นตอนที่ ๑ การเข้าสู่หมวดโภชนาการและการถ่ายภาพ/อัปโหลดรูปมื้ออาหาร</span><span class="toc-dots"></span><span>๓</span></div>
+      <div class="toc-row toc-sub"><span>ขั้นตอนที่ ๒ การเลือกรายการอาหาร ปรับหน่วยบริโภค และอ่านผลประเมินกรมอนามัย</span><span class="toc-dots"></span><span>๔</span></div>
+      <div class="toc-row toc-sub"><span>ขั้นตอนที่ ๓ การตรวจสอบค่าสารอาหารอัตโนมัติและการกดบันทึกข้อมูล</span><span class="toc-dots"></span><span>๕</span></div>
+      <div class="toc-row toc-sub"><span>ขั้นตอนที่ ๔ การดูตารางประวัติเมนูอาหารรายวัน การแก้ไข และการเปิดดูภาพขยาย</span><span class="toc-dots"></span><span>๖</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๓ ฐานข้อมูลคุณค่าทางโภชนาการอาหารไทยและตัวอย่างเมนูนักกีฬา</span><span class="toc-dots"></span><span>๗</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๑ ฐานข้อมูลอาหารไทยและคุณค่าทางโภชนาการในระบบ (กรมอนามัย)</span><span class="toc-dots"></span><span>๗</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๒ ตัวอย่างแผนเมนูอาหารนักกีฬาประจำวันตามหลัก ๒:๑:๑</span><span class="toc-dots"></span><span>๘</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๓ เกณฑ์การแปลผลคะแนนโภชนาการในระบบฐานข้อมูล</span><span class="toc-dots"></span><span>๘</span></div>
+
+      <div class="toc-row toc-main"><span>บรรณานุกรม</span><span class="toc-dots"></span><span>๙</span></div>
+      <div class="toc-row toc-main"><span>ภาคผนวก : แบบบันทึกและประเมินเมนูอาหารประจำวัน (แนวนอน A4)</span><span class="toc-dots"></span><span>๑๐</span></div>
+
+      <div class="page-num-footer">- ข -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๑ (หน้า ๑ : จานอาหารสุขภาพ 2:1:1 & 6:6:1) ==================== -->
+    <section class="page-sheet" id="ch1">
+      <h1 class="doc-heading">บทที่ ๑<br/>หลักโภชนาการนักกีฬาเยาวชนตามเกณฑ์กรมอนามัย</h1>
+
+      <h2 class="sec-heading">๑.๑ หลักจานอาหารสุขภาพ ๒:๑:๑ สำหรับนักกีฬาเยาวชน</h2>
+      <p class="indent">
+        สำนักโภชนาการ กรมอนามัย กระทรวงสาธารณสุข แนะนำการจัดสัดส่วนอาหารในแต่ละมื้อด้วย <strong>โมเดลจานอาหารสุขภาพ ๒:๑:๑ (Healthy Plate Model)</strong> โดยแบ่งพื้นที่จานขนาดเส้นผ่านศูนย์กลาง ๙ นิ้ว ออกเป็น ๔ ส่วนเท่า ๆ กัน เพื่อให้ได้รับสารอาหารครบถ้วนและสมดุลต่อการฝึกซ้อมกีฬา ดังนี้
+      </p>
+
+      <figure class="web-figure diagram">
+        <img src="assets/nutrition-manual/doh_plate_211.jpg" alt="ภาพประกอบจานอาหารสุขภาพ 2:1:1 กรมอนามัยสำหรับนักกีฬา" />
+        <figcaption>ภาพที่ ๑.๑ สัดส่วนจานอาหารสุขภาพ ๒:๑:๑ กรมอนามัย (ผัก ๒ ส่วน : ข้าว-แป้งไม่ขัดสี ๑ ส่วน : เนื้อสัตว์ไขมันต่ำ ๑ ส่วน พร้อมผลไม้และน้ำสะอาด)</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>ผัก ๒ ส่วน (ร้อยละ ๕๐ ของจาน — ประมาณ ๒ ทัพพี/มื้อ):</strong> เลือกผักใบเขียวและผักหลากสี เพื่อใยอาหาร วิตามิน ซี แร่ธาตุ และสารต้านอนุมูลอิสระช่วยลดการอักเสบของกล้ามเนื้อ</li>
+        <li><strong>ข้าว–แป้งไม่ขัดสี ๑ ส่วน (ร้อยละ ๒๕ ของจาน — ประมาณ ๒–๓ ทัพพีสำหรับนักกีฬา):</strong> เช่น ข้าวกล้อง ข้าวไรซ์เบอร์รี่ ขนมปังโฮลวีต เพื่อให้คาร์โบไฮเดรตเชิงซ้อนสะสมเป็นพลังงานไกลโคเจนในกล้ามเนื้อ</li>
+        <li><strong>เนื้อสัตว์ไขมันต่ำและโปรตีนคุณภาพ ๑ ส่วน (ร้อยละ ๒๕ ของจาน — ประมาณ ๓–๔ ช้อนกินข้าว/มื้อ):</strong> เช่น อกไก่ย่าง/นึ่ง ปลา ไข่ต้ม เต้าหู้ เพื่อซ่อมแซมเส้นใยกล้ามเนื้อหลังฝึกซ้อม</li>
+        <li><strong>เสริมด้วยผลไม้สด ๑ ส่วน (เช่น กล้วยน้ำว้า ฝรั่ง ส้ม) นมจืดพร่องมันเนย ๑–๒ กล่อง/วัน และน้ำสะอาด</strong></li>
+      </ul>
+
+      <h2 class="sec-heading">๑.๒ เกณฑ์ลดหวาน–มัน–เค็ม (๖:๖:๑) กรมอนามัย</h2>
+      <div class="green-box">
+        <strong>หลัก ๖ : ๖ : ๑ ต่อวัน (ไม่เกินปริมาณมาตรฐานกรมอนามัย):</strong>
+        <ul style="margin-bottom:0">
+          <li><strong>น้ำตาล ไม่เกิน ๖ ช้อนชา/วัน</strong> (หลีกเลี่ยงน้ำอัดลมและชาไข่มุก เลือกเครื่องดื่มเกลือแร่เฉพาะช่วงซ้อมหนักเกิน ๖๐ นาที)</li>
+          <li><strong>น้ำมัน/ไขมัน ไม่เกิน ๖ ช้อนชา/วัน</strong> (ไขมันไม่เกินร้อยละ ๓๐ ของพลังงานรวม เลือกเมนูต้ม ตุ๋น นึ่ง ย่าง แทนของทอด)</li>
+          <li><strong>เกลือ ไม่เกิน ๑ ช้อนชา/วัน</strong> (โซเดียมไม่เกิน ๒,๐๐๐ มก./วัน หรือไม่เกิน ๖๐๐–๗๐๐ มก./มื้ออาหารหลัก)</li>
+        </ul>
+      </div>
+
+      <div class="page-num-footer">- ๑ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๑ (หน้า ๒ : Thai DRI & ๓ ช่วงเวลา) ==================== -->
+    <section class="page-sheet">
+      <h2 class="sec-heading" style="margin-top:0">๑.๓ ปริมาณพลังงานและสารอาหารอ้างอิงสำหรับเยาวชนนักกีฬา (Thai DRI)</h2>
+      <p class="indent">
+        นักกีฬาเยาวชนอายุ ๑๓–๑๘ ปี ที่ฝึกซ้อมสม่ำเสมอวันละ ๑.๕–๒ ชั่วโมง มีความต้องการพลังงานและสารอาหารสูงกว่าวัยเรียนทั่วไป ตามปริมาณอ้างอิงสำนักโภชนาการ กรมอนามัย (พ.ศ. ๒๕๖๓) ร่วมกับหลักโภชนาการกีฬา ดังตารางที่ ๑.๑
+      </p>
+
+      <div class="table-caption">ตารางที่ ๑.๑ เกณฑ์พลังงาน สัดส่วนสารอาหารหลัก และหน่วยบริโภคแนะนำต่อวันสำหรับนักกีฬาเยาวชน (ม.๑–ม.๖)</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th>กลุ่มนักกีฬา</th>
+            <th>พลังงานรวม<br/>(kcal/วัน)</th>
+            <th>พลังงาน/มื้อหลัก<br/>(kcal)</th>
+            <th>คาร์โบไฮเดรต<br/>(๕๐–๖๐%)</th>
+            <th>โปรตีน<br/>(๑๕–๒๕%)</th>
+            <th>ไขมัน<br/>(≤ ๓๐%)</th>
+            <th>น้ำสะอาด<br/>(ลิตร/วัน)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>ชาย (๑๓–๑๕ ปี / ม.๑–ม.๓)</strong></td>
+            <td>๒,๒๐๐ – ๒,๖๐๐</td>
+            <td>๖๐๐ – ๗๕๐</td>
+            <td>๓๐๐ – ๓๖๐ ก.</td>
+            <td>๘๕ – ๑๑๐ ก.</td>
+            <td>ไม่เกิน ๗๕ ก.</td>
+            <td>๒.๒ – ๒.๘</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>ชาย (๑๖–๑๘ ปี / ม.๔–ม.๖)</strong></td>
+            <td>๒,๕๐๐ – ๓,๐๐๐</td>
+            <td>๗๐๐ – ๘๕๐</td>
+            <td>๓๕๐ – ๔๒๐ ก.</td>
+            <td>๑๐๐ – ๑๓๐ ก.</td>
+            <td>ไม่เกิน ๘๕ ก.</td>
+            <td>๒.๕ – ๓.๒</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>หญิง (๑๓–๑๕ ปี / ม.๑–ม.๓)</strong></td>
+            <td>๑,๙๐๐ – ๒,๒๐๐</td>
+            <td>๕๐๐ – ๖๕๐</td>
+            <td>๒๖๐ – ๓๑๐ ก.</td>
+            <td>๗๐ – ๙๐ ก.</td>
+            <td>ไม่เกิน ๖๕ ก.</td>
+            <td>๒.๐ – ๒.๕</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>หญิง (๑๖–๑๘ ปี / ม.๔–ม.๖)</strong></td>
+            <td>๒,๐๐๐ – ๒,๔๐๐</td>
+            <td>๕๕๐ – ๗๐๐</td>
+            <td>๒๘๐ – ๓๔๐ ก.</td>
+            <td>๗๕ – ๑๐๐ ก.</td>
+            <td>ไม่เกิน ๗๐ ก.</td>
+            <td>๒.๒ – ๒.๘</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="sec-heading">๑.๔ การจัดมื้ออาหารและน้ำดื่ม ๓ ช่วงเวลาการฝึกซ้อม</h2>
+      <div class="table-caption">ตารางที่ ๑.๒ แนวทางการบริโภคอาหารและน้ำดื่มก่อน ระหว่าง และหลังการฝึกซ้อม/แข่งขัน</div>
+      <table class="norm-table">
+        <thead>
+          <tr><th style="width:20%">ช่วงเวลา</th><th style="width:28%">เป้าหมายทางโภชนาการ</th><th style="width:52%">อาหารและเครื่องดื่มแนะนำ</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ก่อนซ้อม/แข่ง</strong><br/>(๒–๓ ชั่วโมง)</td>
+            <td class="left">เติมพลังงานไกลโคเจน ย่อยง่าย ไม่จุกเสียด</td>
+            <td class="left">ข้าวสวย/ข้าวกล้อง + อกไก่ย่าง/ปลา + ผักต้ม (ไขมันต่ำ กากใยพอเหมาะ) ดื่มน้ำ ๔๐๐–๕๐๐ มล. หากเหลือ ๓๐–๖๐ นาที ทานกล้วยน้ำว้า ๑–๒ ผล</td>
+          </tr>
+          <tr>
+            <td><strong>ระหว่างซ้อม/แข่ง</strong><br/>(ทุก ๑๕–๒๐ นาที)</td>
+            <td class="left">ป้องกันภาวะขาดน้ำและตะคริว</td>
+            <td class="left">จิบน้ำสะอาดเย็นครั้งละ ๑๕๐–๒๐๐ มล. (หากซ้อมหนักต่อเนื่องเกิน ๖๐ นาที เสริมเครื่องดื่มเกลือแร่เจือจาง)</td>
+          </tr>
+          <tr>
+            <td><strong>หลังซ้อม/แข่ง</strong><br/>(Golden Window<br/>๓๐–๖๐ นาที)</td>
+            <td class="left">ฟื้นฟูกล้ามเนื้อและเติมไกลโคเจนทันที</td>
+            <td class="left"><strong>โปรตีน ๒๐–๓๐ ก. + คาร์โบไฮเดรตเชิงซ้อน</strong> เช่น นมจืด + กล้วยน้ำว้า/ไข่ต้ม ตามด้วยมื้อเย็นตามหลักจาน ๒:๑:๑ และชดเชยน้ำที่สูญเสียจากเหงื่อ</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>ข้อควรระวังก่อนลงสนาม:</strong> งดอาหารทอดน้ำมันท่วม อาหารรสจัด อาหารหมักดอง น้ำอัดลม และเครื่องดื่มชูกำลังที่มีคาเฟอีนสูงก่อนการฝึกซ้อมและแข่งขันอย่างน้อย ๔ ชั่วโมง เพื่อป้องกันอาการปวดท้องและภาวะขาดน้ำ
+      </div>
+
+      <div class="page-num-footer">- ๒ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (ขึ้นหน้าใหม่ : ขั้นตอนที่ ๑) ==================== -->
+    <section class="page-sheet" id="ch2">
+      <h1 class="doc-heading">บทที่ ๒<br/>ขั้นตอนการใช้งานระบบวิเคราะห์โภชนาการจากภาพถ่ายบนเว็บไซต์จริง</h1>
+
+      <p class="indent">
+        ระบบฐานข้อมูลงานพัฒนาการกีฬา โรงเรียนอบจ.สงขลาพิทยานุสรณ์ ได้พัฒนาโมดูล <strong>โภชนาการนักกีฬา & วิเคราะห์สารอาหารจากภาพถ่ายตามหลักกรมอนามัย</strong> เพื่ออำนวยความสะดวกให้เจ้าหน้าที่และผู้ฝึกสอนสามารถถ่ายภาพมื้ออาหารประจำวัน วิเคราะห์สัดส่วน ๒:๑:๑ และจัดเก็บเป็นหลักฐานภาพประกอบรายงานได้อย่างเป็นระบบ โดยมีขั้นตอนการปฏิบัติ ๔ ขั้นตอน ดังนี้
+      </p>
+
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>ขั้นตอนที่ ๑ : การเข้าสู่หมวดโภชนาการและการถ่ายภาพ / อัปโหลดรูปมื้ออาหาร</span>
+          <span class="tag-pill">Step 1</span>
+        </div>
+
+        <figure class="web-figure">
+          <img src="assets/nutrition-manual/nut_step1_studio.png" alt="ภาพหน้าจอจริง ขั้นตอนที่ 1 การเข้าสู่หมวดโภชนาการและส่วนถ่ายภาพอาหาร" />
+          <figcaption>ภาพที่ ๒.๑ หน้าจอการใช้งานจริง — เมนู "โภชนาการ & เมนูอาหารรายวัน" และส่วนถ่ายภาพ/อัปโหลดรูปมื้ออาหาร</figcaption>
+        </figure>
+
+        <ol>
+          <li>เข้าสู่เว็บไซต์ระบบงานพัฒนาการกีฬา และเลือกโหมด <strong>🔐 Admin หลังบ้าน</strong> ที่แถบด้านบน</li>
+          <li>คลิกเมนูด้านซ้าย <strong>🥗 โภชนาการ & เมนูอาหารรายวัน</strong> หน้าจอจะแสดงส่วน <em>"๑. ถ่ายภาพ หรือ อัปโหลดรูปมื้ออาหาร"</em> ทางด้านซ้าย และฐานข้อมูลอาหารไทย กรมอนามัย ทางด้านขวา</li>
+          <li>คลิกที่กรอบเส้นประ <strong>"คลิกเพื่อถ่ายภาพ / เลือกรูปอาหาร"</strong> หรือกดปุ่มสีน้ำเงิน <strong>📷 ถ่ายภาพ/เลือกรูป</strong> (หากเปิดผ่านมือถือสามารถเปิดกล้องถ่ายจานอาหารได้ทันที)</li>
+          <li>ระบบจะบีบอัดขนาดภาพให้เหมาะสมอัตโนมัติ พร้อม<strong>วิเคราะห์โซนสีอาหารเบื้องต้นจากภาพถ่าย</strong> (ร้อยละโซนผักใบเขียว โซนข้าว-แป้ง โซนโปรตีน และดัชนีความมันของผัด/ทอด) และแนะนำรายการอาหารตั้งต้นให้อัตโนมัติ</li>
+          <li><em>(ตัวเลือกเสริม)</em> หากได้ตั้งค่า Gemini Vision API Key ไว้ในหน้าตั้งค่าหลังบ้าน สามารถกดปุ่ม <strong>🤖 วิเคราะห์ AI Vision</strong> เพื่อให้ AI อ่านชื่อเมนูและคำนวณสารอาหารจากภาพโดยตรงได้ทันที</li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๓ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (หน้า ๒ : ขั้นตอนที่ ๒) ==================== -->
+    <section class="page-sheet">
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>ขั้นตอนที่ ๒ : การเลือกรายการอาหาร ปรับหน่วยบริโภค และอ่านผลประเมินกรมอนามัย</span>
+          <span class="tag-pill">Step 2</span>
+        </div>
+
+        <figure class="web-figure">
+          <img src="assets/nutrition-manual/nut_step2_doh_eval.png" alt="ภาพหน้าจอจริง ขั้นตอนที่ 2 การเลือกรายการอาหารไทยและกล่องผลประเมินกรมอนามัย" />
+          <figcaption>ภาพที่ ๒.๒ หน้าจอการใช้งานจริง — การกดเลือกรายการอาหาร ปรับปริมาณ (+/-) และผลการประเมินตามหลักกรมอนามัย (๑๐๐%)</figcaption>
+        </figure>
+
+        <ol>
+          <li>ในส่วน <strong>"๒. ยืนยัน/ปรับรายการอาหารในภาพ (ฐานข้อมูลสำนักโภชนาการ กรมอนามัย)"</strong> กดคลิกปุ่มชิปรายการอาหารที่ปรากฏในภาพจริง เช่น <code>ข้าวกล้อง</code>, <code>อกไก่ย่าง/นึ่งไม่ติดหนัง</code>, <code>ไข่ต้ม</code>, <code>ผัดผักรวม</code>, <code>กล้วยน้ำว้า</code> (ปุ่มที่เลือกจะเปลี่ยนเป็นสีน้ำเงินเข้ม)</li>
+          <li>ปรับปริมาณหน่วยบริโภคของแต่ละรายการให้ตรงกับจานอาหารจริงด้วยปุ่ม <strong>[ − ]</strong> (ลดลง ๐.๕ หน่วย) หรือ <strong>[ + ]</strong> (เพิ่มขึ้น ๐.๕ หน่วย) หรือกด <strong>[ ✕ ]</strong> เพื่อนำรายการออก เช่น ปรับอกไก่ย่างเป็น ๔.๕ ช้อนกินข้าว และเพิ่มไข่ต้ม ๑ ฟอง</li>
+          <li>ตรวจสอบผลลัพธ์แบบเรียลไทม์ในกล่อง <strong>"ผลการประเมินตามหลักกรมอนามัย (2:1:1 & 6:6:1)"</strong> ด้านล่าง ซึ่งแสดงครบ ๔ องค์ประกอบ:
+            <ul>
+              <li><strong>แถบระดับคุณภาพและคะแนน (%)</strong>: เช่น <span style="color:#059669;font-weight:700">ดีเยี่ยม (ผ่านเกณฑ์ 2:1:1 กรมอนามัย) (100%)</span></li>
+              <li><strong>แถบสีสัดส่วนพลังงาน (Macro Bar)</strong>: สีน้ำเงิน = โปรตีน (P%), สีเขียว = คาร์โบไฮเดรต (C%), สีส้ม = ไขมัน (F%)</li>
+              <li><strong>สรุปตัวเลขสำคัญ</strong>: สัดส่วนจานสุขภาพ, พลังงานรวม (kcal), ใยอาหาร (กรัม) และปริมาณโซเดียม (มก.)</li>
+              <li><strong>ข้อแนะนำโภชนาการอัตโนมัติ</strong>: ระบบจะแจ้งทันทีหากผักน้อยไป โปรตีนไม่พอ หรือไขมัน/โซเดียมเกินเกณฑ์ ๖:๖:๑</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๔ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (หน้า ๓ : ขั้นตอนที่ ๓) ==================== -->
+    <section class="page-sheet">
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>ขั้นตอนที่ ๓ : การตรวจสอบแบบฟอร์มอัตโนมัติและการบันทึกข้อมูลลงระบบ</span>
+          <span class="tag-pill">Step 3</span>
+        </div>
+
+        <figure class="web-figure">
+          <img src="assets/nutrition-manual/nut_step3_form.png" alt="ภาพหน้าจอจริง ขั้นตอนที่ 3 แบบฟอร์มบันทึกเมนูอาหารที่ระบบเติมค่าอัตโนมัติ" />
+          <figcaption>ภาพที่ ๒.๓ หน้าจอการใช้งานจริง — แบบฟอร์มบันทึกเมนูอาหารที่ระบบคำนวณและเติมค่าสารอาหารให้โดยอัตโนมัติ</figcaption>
+        </figure>
+
+        <ol>
+          <li>เมื่อปรับรายการอาหารเรียบร้อยแล้ว ระบบจะนำข้อมูลทั้งหมดมาเติมลงในแบบฟอร์มด้านล่างให้อัตโนมัติ ได้แก่ <strong>รายการเมนูอาหาร, พลังงาน (kcal), โปรตีน (กรัม), คาร์โบไฮเดรต (กรัม), ไขมัน (กรัม), เกณฑ์ประเมินกรมอนามัย, สัดส่วน ๒:๑:๑</strong> และ <strong>ข้อแนะนำโภชนาการ</strong></li>
+          <li>ตรวจสอบและเลือก <strong>วันที่</strong>, <strong>เวลา</strong>, <strong>มื้ออาหาร</strong> (มื้อเช้า / มื้อกลางวัน / มื้อว่างหลังซ้อม / มื้อเย็น) และระบุ <strong>กลุ่มเป้าหมาย</strong> เช่น นักกีฬาทุกชนิดกีฬา (ม.๑–ม.๖) หรือเฉพาะชนิดกีฬา</li>
+          <li>สามารถพิมพ์ปรับแก้ชื่อเมนูหรือตัวเลขเพิ่มเติมในช่องฟอร์มได้โดยตรง (กรณีมีเมนูพิเศษหรืออาหารพื้นบ้านสงขลา)</li>
+          <li>กดปุ่มสีเขียว <strong>+ บันทึกภาพและผลวิเคราะห์โภชนาการ</strong> ระบบจะจัดเก็บภาพถ่ายมื้ออาหารพร้อมผลวิเคราะห์ลงฐานข้อมูล (และซิงค์ขึ้น Google Sheets อัตโนมัติเมื่อเปิดผ่าน Apps Script) พร้อมแสดงแถบแจ้งเตือนบันทึกสำเร็จ</li>
+        </ol>
+      </div>
+
+      <div class="green-box">
+        <strong>เคล็ดลับการถ่ายภาพอาหารให้ระบบวิเคราะห์แม่นยำที่สุด:</strong>
+        ถ่ายภาพจากมุมบนตรง (Top View) ในบริเวณที่มีแสงสว่างเพียงพอ ให้เห็นอาหารครบทุกส่วนในจาน (ข้าว กับข้าว ผัก และผลไม้) และหลีกเลี่ยงเงามืดทับอาหาร
+      </div>
+
+      <div class="page-num-footer">- ๕ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (หน้า ๔ : ขั้นตอนที่ ๔) ==================== -->
+    <section class="page-sheet">
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>ขั้นตอนที่ ๔ : การตรวจสอบตารางประวัติเมนูอาหาร การแก้ไข และการเปิดดูภาพขยาย</span>
+          <span class="tag-pill">Step 4</span>
+        </div>
+
+        <figure class="web-figure compact">
+          <img src="assets/nutrition-manual/nut_step4_table.png" alt="ภาพหน้าจอจริง ขั้นตอนที่ 4 ตารางประวัติเมนูอาหารประจำวัน" />
+          <figcaption>ภาพที่ ๒.๔ ตารางบันทึกเมนูอาหารประจำวัน แสดงภาพย่อ พลังงาน แถบสัดส่วน P/C/F และแบดจ์เกณฑ์กรมอนามัย</figcaption>
+        </figure>
+
+        <figure class="web-figure compact">
+          <img src="assets/nutrition-manual/nut_step5_lightbox.png" alt="ภาพหน้าจอจริง ขั้นตอนที่ 5 การเปิดดูภาพอาหารขนาดเต็มด้วย Lightbox" />
+          <figcaption>ภาพที่ ๒.๕ หน้าต่างภาพขยาย (Lightbox) เมื่อคลิกที่ภาพย่ออาหารในตาราง แสดงภาพเต็มพร้อมข้อแนะนำโภชนาการ</figcaption>
+        </figure>
+
+        <ol>
+          <li>ข้อมูลที่บันทึกแล้วจะแสดงใน<strong>ตารางรายการเมนูอาหารประจำวัน</strong> เรียงตามวันและเวลา พร้อมภาพย่ออาหาร แถบสัดส่วน P/C/F และป้ายสีผลการประเมินกรมอนามัย</li>
+          <li><strong>คลิกที่ภาพย่ออาหาร</strong> เพื่อเปิดหน้าต่างภาพขยาย (Lightbox) ตรวจสอบรายละเอียดมื้ออาหารและข้อแนะนำได้ชัดเจน</li>
+          <li>ในโหมด Admin สามารถเลื่อนตารางไปด้านขวาเพื่อกดปุ่ม <strong>แก้ไข</strong> หรือ <strong>ลบ</strong> รายการ รวมถึงกดปุ่ม <strong>📥 Export CSV</strong> ด้านบน หรือดึงสถิติอัตโนมัติเข้าสู่ <strong>📋 ศูนย์ออกรายงานผล</strong> และ <strong>📜 บันทึกข้อความรายงานผลประจำเดือน</strong> ได้ทันที</li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๖ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ (ขึ้นหน้าใหม่ : ฐานข้อมูลอาหารไทย กรมอนามัย) ==================== -->
+    <section class="page-sheet" id="ch3">
+      <h1 class="doc-heading">บทที่ ๓<br/>ฐานข้อมูลคุณค่าทางโภชนาการอาหารไทยและตัวอย่างเมนูนักกีฬา</h1>
+
+      <div class="table-caption">ตารางที่ ๓.๑ ฐานข้อมูลอาหารไทยและคุณค่าทางโภชนาการต่อ ๑ หน่วยบริโภคในระบบ (อ้างอิงสำนักโภชนาการ กรมอนามัย)</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th>หมวดอาหาร</th>
+            <th>รายการอาหาร</th>
+            <th>หน่วยบริโภค</th>
+            <th>พลังงาน<br/>(kcal)</th>
+            <th>โปรตีน<br/>(ก.)</th>
+            <th>คาร์บ<br/>(ก.)</th>
+            <th>ไขมัน<br/>(ก.)</th>
+            <th>ใยอาหาร<br/>(ก.)</th>
+            <th>โซเดียม<br/>(มก.)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="4"><strong>ข้าว–แป้ง</strong></td><td class="left">ข้าวกล้อง</td><td>๑ ทัพพี</td><td>๘๐</td><td>๒.๐</td><td>๑๗.๐</td><td>๐.๕</td><td>๑.๕</td><td>๕</td></tr>
+          <tr><td class="left">ข้าวสวย</td><td>๑ ทัพพี</td><td>๘๐</td><td>๒.๐</td><td>๑๘.๐</td><td>๐.๒</td><td>๐.๓</td><td>๕</td></tr>
+          <tr><td class="left">เส้นก๋วยเตี๋ยว/บะหมี่</td><td>๑ ทัพพี</td><td>๘๕</td><td>๒.๐</td><td>๑๘.๐</td><td>๐.๕</td><td>๐.๕</td><td>๘๐</td></tr>
+          <tr><td class="left">ขนมปังโฮลวีต</td><td>๑ แผ่น</td><td>๗๕</td><td>๓.๐</td><td>๑๓.๐</td><td>๑.๐</td><td>๒.๐</td><td>๑๒๐</td></tr>
+
+          <tr><td rowspan="6"><strong>เนื้อสัตว์ /<br/>โปรตีน</strong></td><td class="left">อกไก่ย่าง/นึ่งไม่ติดหนัง</td><td>๑ ช้อนกินข้าว</td><td>๓๕</td><td>๗.๐</td><td>๐.๐</td><td>๐.๘</td><td>๐.๐</td><td>๔๕</td></tr>
+          <tr><td class="left">ไข่ต้ม</td><td>๑ ฟอง</td><td>๗๕</td><td>๗.๐</td><td>๐.๕</td><td>๕.๐</td><td>๐.๐</td><td>๗๐</td></tr>
+          <tr><td class="left">ปลาทู/ปลานึ่ง</td><td>๑ ช้อนกินข้าว</td><td>๔๐</td><td>๗.๐</td><td>๐.๐</td><td>๑.๕</td><td>๐.๐</td><td>๕๕</td></tr>
+          <tr><td class="left">ต้มจืดเต้าหู้หมูสับ</td><td>๑ ถ้วยเล็ก</td><td>๑๓๐</td><td>๑๒.๐</td><td>๖.๐</td><td>๖.๐</td><td>๑.๕</td><td>๓๘๐</td></tr>
+          <tr><td class="left">ผัดกะเพราไก่/หมูสับ</td><td>๑ ทัพพี</td><td>๑๖๕</td><td>๑๔.๐</td><td>๕.๐</td><td>๙.๕</td><td>๑.๐</td><td>๔๖๐</td></tr>
+          <tr><td class="left">ไก่ทอด/หมูทอด</td><td>๑ ชิ้นกลาง</td><td>๒๔๐</td><td>๑๘.๐</td><td>๘.๐</td><td>๑๕.๐</td><td>๐.๐</td><td>๓๙๐</td></tr>
+
+          <tr><td rowspan="3"><strong>ผัก</strong></td><td class="left">ผัดผักรวม/ผักบุ้งน้ำมันน้อย</td><td>๑ ทัพพี</td><td>๔๕</td><td>๑.๕</td><td>๕.๐</td><td>๒.๐</td><td>๒.๕</td><td>๑๘๐</td></tr>
+          <tr><td class="left">ผักสด/ผักลวก/สลัดผัก</td><td>๑ ทัพพี</td><td>๒๕</td><td>๑.๐</td><td>๕.๐</td><td>๐.๒</td><td>๒.๘</td><td>๑๕</td></tr>
+          <tr><td class="left">แกงเลียง/แกงส้มผักรวม</td><td>๑ ถ้วยเล็ก</td><td>๗๕</td><td>๕.๐</td><td>๑๑.๐</td><td>๑.๐</td><td>๓.๕</td><td>๔๒๐</td></tr>
+
+          <tr><td rowspan="3"><strong>ผลไม้ & นม</strong></td><td class="left">กล้วยน้ำว้า</td><td>๑ ผล</td><td>๖๐</td><td>๐.๘</td><td>๑๕.๐</td><td>๐.๒</td><td>๒.๐</td><td>๑</td></tr>
+          <tr><td class="left">ฝรั่ง/ส้ม/แตงโม</td><td>๑ ส่วน (๖–๘ คำ)</td><td>๖๐</td><td>๐.๕</td><td>๑๕.๐</td><td>๐.๑</td><td>๓.๐</td><td>๒</td></tr>
+          <tr><td class="left">นมจืดพร่องมันเนย</td><td>๑ กล่อง (๒๐๐ มล.)</td><td>๑๑๐</td><td>๗.๐</td><td>๑๐.๐</td><td>๔.๕</td><td>๐.๐</td><td>๙๐</td></tr>
+        </tbody>
+      </table>
+
+      <div class="page-num-footer">- ๗ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ (หน้า ๒ : ตัวอย่างเมนู & เกณฑ์แปลผล) ==================== -->
+    <section class="page-sheet">
+      <div class="table-caption">ตารางที่ ๓.๒ ตัวอย่างชุดเมนูอาหารนักกีฬาประจำวันตามหลักจานอาหารสุขภาพ ๒:๑:๑ (รวม ~๒,๒๐๐–๒,๔๐๐ kcal/วัน)</div>
+      <table class="norm-table">
+        <thead>
+          <tr><th style="width:16%">มื้ออาหาร</th><th style="width:44%">ตัวอย่างรายการเมนูอาหาร</th><th style="width:12%">พลังงาน<br/>(kcal)</th><th style="width:14%">P / C / F<br/>(กรัม)</th><th style="width:14%">เกณฑ์กรมอนามัย</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>มื้อเช้า</strong><br/>(๐๗.๐๐ น.)</td>
+            <td class="left">ข้าวกล้อง ๒ ทัพพี + ไข่ต้ม ๒ ฟอง + ต้มจืดเต้าหู้หมูสับใส่ผักกาดขาว + นมจืดพร่องมันเนย ๑ กล่อง</td>
+            <td><strong>๕๕๐</strong></td>
+            <td>๓๗ / ๕๑ / ๒๑</td>
+            <td class="col-vg">ดีเยี่ยม (๒:๑:๑)</td>
+          </tr>
+          <tr>
+            <td><strong>มื้อกลางวัน</strong><br/>(๑๒.๐๐ น.)</td>
+            <td class="left">ข้าวกล้อง ๒.๕ ทัพพี + อกไก่ย่างสมุนไพร ๔ ช้อนกินข้าว + ผัดผักรวมน้ำมันน้อย ๒ ทัพพี + กล้วยน้ำว้า ๑ ผล</td>
+            <td><strong>๕๙๐</strong></td>
+            <td>๓๗ / ๗๔ / ๑๐</td>
+            <td class="col-vg">ดีเยี่ยม (๒:๑:๑)</td>
+          </tr>
+          <tr>
+            <td><strong>มื้อว่างหลังซ้อม</strong><br/>(๑๘.๐๐ น.)</td>
+            <td class="left">ขนมปังโฮลวีต ๒ แผ่น + นมจืดพร่องมันเนย ๑ กล่อง + กล้วยน้ำว้า ๑ ผล</td>
+            <td><strong>๓๒๐</strong></td>
+            <td>๑๔ / ๕๑ / ๗</td>
+            <td class="col-vg">เหมาะสมหลังซ้อม</td>
+          </tr>
+          <tr>
+            <td><strong>มื้อเย็น</strong><br/>(๑๙.๐๐ น.)</td>
+            <td class="left">ข้าวกล้อง ๒ ทัพพี + ปลาทูนึ่ง ๔ ช้อนกินข้าว + แกงส้มผักรวม ๑ ถ้วย + ผักลวก ๑ ทัพพี + ฝรั่ง ๑ ส่วน</td>
+            <td><strong>๕๒๐</strong></td>
+            <td>๓๘ / ๖๕ / ๘</td>
+            <td class="col-vg">ดีเยี่ยม (๒:๑:๑)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="table-caption">ตารางที่ ๓.๓ เกณฑ์การให้คะแนนและการแปลผลคุณภาพมื้ออาหารในระบบฐานข้อมูล (เต็ม ๑๐๐ คะแนน)</div>
+      <table class="norm-table">
+        <thead>
+          <tr><th style="width:20%">ช่วงคะแนน</th><th style="width:28%">ระดับการประเมินในระบบ</th><th style="width:52%">เกณฑ์การพิจารณาตามหลักกรมอนามัย (๔ ด้าน × ๒๕ คะแนน)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-vg">๘๕ – ๑๐๐%</td>
+            <td class="col-vg">ดีเยี่ยม (ผ่านเกณฑ์ ๒:๑:๑ กรมอนามัย)</td>
+            <td class="left">พลังงานเหมาะสม Thai DRI, ผัก ≥ ๑.๕–๒ ทัพพี, โปรตีนเพียงพอซ่อมแซมกล้ามเนื้อ (≥ ๒๕ ก.), ไขมัน ≤ ๓๐% และโซเดียม ≤ ๗๐๐ มก.</td>
+          </tr>
+          <tr>
+            <td class="col-g">๖๕ – ๘๔%</td>
+            <td class="col-g">เหมาะสม (ปานกลาง)</td>
+            <td class="left">ผ่านเกณฑ์หลักส่วนใหญ่ อาจขาดผักเล็กน้อยหรือพลังงานสูง/ต่ำกว่าเกณฑ์เล็กน้อย ควรปรับสมดุลในมื้อถัดไป</td>
+          </tr>
+          <tr>
+            <td class="col-f">๔๕ – ๖๔%</td>
+            <td class="col-f">พอใช้ (ควรปรับเพิ่มผัก/โปรตีน)</td>
+            <td class="left">ขาดหมวดผักหรือโปรตีนต่ำกว่าเกณฑ์นักกีฬา แนะนำเสริมไข่ต้ม อกไก่ หรือผักใบเขียวเพิ่มในมื้ออาหาร</td>
+          </tr>
+          <tr>
+            <td class="col-vl">ต่ำกว่า ๔๕%</td>
+            <td class="col-vl">ควรปรับสมดุลสารอาหาร</td>
+            <td class="left">พลังงาน ไขมัน หรือโซเดียมไม่เหมาะสมต่อการฝึกซ้อมกีฬา ควรปรับวิธีปรุงเป็นต้ม นึ่ง ย่าง และลดเครื่องปรุงรส</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-num-footer">- ๘ -</div>
+    </section>
+
+    <!-- ==================== บรรณานุกรม (ขึ้นหน้าใหม่ชัดเจน) ==================== -->
+    <section class="page-sheet" id="bib">
+      <h1 class="doc-heading">บรรณานุกรม</h1>
+
+      <div class="bib-item">
+        กรมอนามัย กระทรวงสาธารณสุข. (๒๕๖๑). <em>ตารางแสดงคุณค่าทางโภชนาการของอาหารไทย (Thai Food Composition Tables)</em>. กรุงเทพฯ: สำนักโภชนาการ กรมอนามัย.
+      </div>
+      <div class="bib-item">
+        กรมอนามัย กระทรวงสาธารณสุข. (๒๕๖๓). <em>ปริมาณสารอาหารอ้างอิงที่ควรได้รับประจำวันสำหรับคนไทย พ.ศ. ๒๕๖๓ (Dietary Reference Intake for Thais 2020)</em>. กรุงเทพฯ: สำนักโภชนาการ กรมอนามัย.
+      </div>
+      <div class="bib-item">
+        กรมอนามัย กระทรวงสาธารณสุข. (๒๕๖๕). <em>คู่มือการบริโภคอาหารตามหลักจานอาหารสุขภาพ ๒:๑:๑ และแนวทางลดหวาน มัน เค็ม ๖:๖:๑ สำหรับวัยเรียนและวัยรุ่น</em>. นนทบุรี: สำนักโภชนาการ กรมอนามัย.
+      </div>
+      <div class="bib-item">
+        กรมพลศึกษา กระทรวงการท่องเที่ยวและกีฬา. (๒๕๖๒). <em>คู่มือโภชนาการและการดูแลสุขภาพสำหรับนักกีฬาเยาวชนไทย</em>. กรุงเทพฯ: สำนักวิทยาศาสตร์การกีฬา กรมพลศึกษา.
+      </div>
+      <div class="bib-item">
+        อรวรรณ ภู่ชัยวัฒนานนท์. (๒๕๖๐). <em>โภชนาการทางการกีฬาเพื่อความเป็นเลิศ</em>. กรุงเทพฯ: สำนักพิมพ์แห่งจุฬาลงกรณ์มหาวิทยาลัย.
+      </div>
+      <div class="bib-item">
+        American College of Sports Medicine (ACSM), Academy of Nutrition and Dietetics, & Dietitians of Canada. (2016). Nutrition and Athletic Performance. <em>Medicine & Science in Sports & Exercise</em>, 48(3), 543–568.
+      </div>
+      <div class="bib-item">
+        Thomas, D. T., Erdman, K. A., & Burke, L. M. (2016). Position of the Academy of Nutrition and Dietetics, Dietitians of Canada, and the American College of Sports Medicine: Nutrition and Athletic Performance. <em>Journal of the Academy of Nutrition and Dietetics</em>, 116(3), 501–528.
+      </div>
+
+      <div class="page-num-footer">- ๙ -</div>
+    </section>
+
+    <!-- ==================== ภาคผนวก : แบบบันทึกเมนูอาหารประจำวัน (A4 แนวนอน / LANDSCAPE) ==================== -->
+    <section class="page-sheet landscape-sheet" id="appendix">
+      <div style="text-align:center" class="no-print"><span class="landscape-badge">📐 หน้ากระดาษ A4 แนวนอน (Landscape ๒๙๗ × ๒๑๐ มม.) — สำหรับบันทึกและประเมินเมนูอาหารนักกีฬาประจำวัน</span></div>
+      <h1 class="doc-heading" style="margin-bottom:8pt">ภาคผนวก : แบบบันทึกและประเมินเมนูอาหารนักกีฬาประจำวัน (ตามหลักเกณฑ์กรมอนามัย)</h1>
+
+      <p style="font-size:15pt;margin-bottom:7pt">
+        <strong>งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ โรงเรียนอบจ.สงขลาพิทยานุสรณ์</strong> &nbsp;&nbsp;
+        กลุ่มเป้าหมาย: ................................................... &nbsp;&nbsp;
+        สัปดาห์ที่: ........... &nbsp;&nbsp;
+        เดือน: ........................... พ.ศ. ๒๕๖๙
+      </p>
+
+      <table class="norm-table field-sheet">
+        <thead>
+          <tr>
+            <th style="width:9%">วัน / เวลา</th>
+            <th style="width:9%">มื้ออาหาร</th>
+            <th style="width:32%">รายการเมนูอาหารประจำวัน</th>
+            <th style="width:7%">พลังงาน<br/>(kcal)</th>
+            <th style="width:6%">โปรตีน<br/>(ก.)</th>
+            <th style="width:6%">คาร์บ<br/>(ก.)</th>
+            <th style="width:6%">ไขมัน<br/>(ก.)</th>
+            <th style="width:10%">สัดส่วน<br/>๒:๑:๑</th>
+            <th style="width:15%">ผลประเมินกรมอนามัย /<br/>ข้อแนะนำ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td class="left"></td></tr>
+          <tr><td></td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td class="left"></td></tr>
+          <tr><td></td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td class="left"></td></tr>
+          <tr><td></td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td class="left"></td></tr>
+          <tr><td></td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td class="left"></td></tr>
+          <tr><td></td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td class="left"></td></tr>
+          <tr><td></td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td class="left"></td></tr>
+          <tr><td></td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td class="left"></td></tr>
+          <tr><td></td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td class="left"></td></tr>
+          <tr><td></td><td></td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td class="left"></td></tr>
+        </tbody>
+      </table>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:14pt;text-align:center;font-size:15pt">
+        <div>
+          <div style="height:22pt"></div>
+          <div>ลงชื่อ ............................................................ ผู้ตรวจประเมินโภชนาการ</div>
+          <div>(นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์)</div>
+          <div>ผู้ช่วยนักพัฒนาการกีฬา</div>
+        </div>
+        <div>
+          <div style="height:22pt"></div>
+          <div>ลงชื่อ ............................................................ หัวหน้างาน / ผู้รับรอง</div>
+          <div>(...........................................................)</div>
+          <div>ตำแหน่ง ............................................................</div>
+        </div>
+      </div>
+
+      <div class="page-num-footer">- ๑๐ -</div>
+    </section>
+
+  </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const customLogo = localStorage.getItem('skp_custom_logo');
+        if (customLogo) {
+          const slot = document.getElementById('coverLogoSlot');
+          if (slot) slot.innerHTML = `<img src="${customLogo}" style="width:100%;height:100%;object-fit:contain;border-radius:50%" alt="ตราโรงเรียน" />`;
+        }
+      } catch (e) {}
+    });
+
+    function imgToDataUri(imgEl) {
+      return new Promise(resolve => {
+        try {
+          if (!imgEl || !imgEl.complete || imgEl.naturalWidth === 0) return resolve(imgEl?.src || '');
+          const c = document.createElement('canvas');
+          const maxW = 760;
+          const scale = imgEl.naturalWidth > maxW ? maxW / imgEl.naturalWidth : 1;
+          c.width = Math.round(imgEl.naturalWidth * scale);
+          c.height = Math.round(imgEl.naturalHeight * scale);
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(imgEl, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', 0.86));
+        } catch (e) {
+          resolve(imgEl?.src || '');
+        }
+      });
+    }
+
+    async function exportNutritionManualToWord() {
+      const clone = document.getElementById('nutritionManualDoc').cloneNode(true);
+      const origImgs = document.querySelectorAll('#nutritionManualDoc img');
+      const cloneImgs = clone.querySelectorAll('img');
+      for (let i = 0; i < origImgs.length; i++) {
+        const uri = await imgToDataUri(origImgs[i]);
+        if (cloneImgs[i] && uri) {
+          cloneImgs[i].src = uri;
+          cloneImgs[i].setAttribute('width', '540');
+        }
+      }
+      clone.querySelectorAll('.no-print, .page-num-footer').forEach(el => el.remove());
+
+      const landscapeEl = clone.querySelector('.landscape-sheet');
+      const landscapeHtml = landscapeEl ? landscapeEl.outerHTML : '';
+      if (landscapeEl) landscapeEl.remove();
+      const portraitHtml = clone.innerHTML;
+
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>คู่มือโภชนาการนักกีฬา_นางสาวนัฏฐากานต์</title>
+          <style>
+            @page WordSection1 {
+              size: 21.0cm 29.7cm;
+              margin: 1.5cm 2.0cm 2.0cm 3.0cm;
+              mso-header-margin: 1.0cm;
+              mso-footer-margin: 1.0cm;
+            }
+            @page WordSection2 {
+              size: 29.7cm 21.0cm;
+              mso-page-orientation: landscape;
+              margin: 1.5cm 2.0cm 2.0cm 3.0cm;
+              mso-header-margin: 1.0cm;
+              mso-footer-margin: 1.0cm;
+            }
+            div.WordSection1 { page: WordSection1; }
+            div.WordSection2 { page: WordSection2; }
+            body { font-family: "TH Sarabun New", "TH SarabunPSK", "Sarabun", sans-serif; font-size: 16pt; line-height: 1.38; color: #000; }
+            .page-sheet { page-break-before: always; page-break-after: always; }
+            .page-sheet:first-child { page-break-before: auto; }
+            .cover-page { text-align: center; }
+            .cover-title { font-size: 24.5pt; font-weight: bold; color: #0f2557; }
+            .cover-subtitle { font-size: 18pt; font-weight: bold; color: #059669; }
+            .cover-author-box { border: 1pt solid #94a3b8; padding: 10pt; margin: 14pt 0; }
+            h1.doc-heading { text-align: center; font-size: 22pt; font-weight: bold; color: #0f2557; border-bottom: 1.5pt solid #1e3a8a; }
+            h2.sec-heading { font-size: 17.5pt; font-weight: bold; color: #1e3a8a; }
+            p.indent { text-indent: 2.5cm; text-align: justify; }
+            .web-figure { text-align: center; margin: 6pt 0; border: 0.75pt solid #94a3b8; padding: 6pt; }
+            table.norm-table { width: 100%; border-collapse: collapse; font-size: 13.5pt; margin-bottom: 10pt; }
+            table.norm-table th, table.norm-table td { border: 0.75pt solid #334155; padding: 3pt 4pt; text-align: center; }
+            table.norm-table th { background: #1e3a8a; color: #fff; font-weight: bold; }
+            .col-vg { background: #dcfce7; font-weight: bold; }
+            .col-g  { background: #dbeafe; }
+            .col-f  { background: #fef9c3; }
+            .col-vl { background: #fee2e2; }
+            .bib-item { margin-left: 1.5cm; text-indent: -1.5cm; margin-bottom: 6pt; }
+            .sign-right { margin-left: 8cm; text-align: center; margin-top: 20pt; }
+          </style>
+        </head>
+        <body>
+          <div class="WordSection1">${portraitHtml}</div>
+          <br clear="all" style="page-break-before:always;mso-break-type:section-break" />
+          <div class="WordSection2">${landscapeHtml}</div>
+        </body>
+        </html>
+      `;
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'คู่มือโภชนาการนักกีฬา_นางสาวนัฏฐากานต์_ทิพย์สุราษฎร์.doc';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  </script>
+</body>
+</html>

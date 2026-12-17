@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือจิตวิทยาการกีฬาและการติดตามความเหนื่อยล้าหลังซ้อม (Psychology & RPE) | นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #0f2557;
+      --accent: #059669;
+      --gold: #d97706;
+      --purple: #6d28d9;
+      --bg: #e2e8f0;
+      --text: #111827;
+      --border: #94a3b8;
+      --sarabun: 'TH Sarabun New', 'TH SarabunPSK', 'Sarabun', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: var(--sarabun);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sarabun);
+      font-size: 16pt;
+      line-height: 1.4;
+    }
+
+    /* Floating Toolbar (No-Print) */
+    .manual-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #0b1b3d 0%, #4c1d95 100%);
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+    }
+
+    .manual-toolbar-title {
+      font-size: 16pt;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .manual-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tbtn, .tbtn-select {
+      font-family: var(--sarabun);
+      font-size: 14pt;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .tbtn-back { background: rgba(255,255,255,0.16); color: #fff; }
+    .tbtn-back:hover { background: rgba(255,255,255,0.26); }
+    .tbtn-select { background: rgba(255,255,255,0.95); color: #0f172a; padding: 6px 10px; }
+    .tbtn-word { background: #0284c7; color: #fff; }
+    .tbtn-word:hover { background: #0369a1; }
+    .tbtn-print { background: #059669; color: #fff; }
+    .tbtn-print:hover { background: #047857; }
+
+    /* Quick Jump Nav */
+    .quick-toc-bar {
+      background: #fff;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      font-size: 13.5pt;
+    }
+    .quick-toc-bar a {
+      color: var(--primary);
+      text-decoration: none;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: #eff6ff;
+      font-weight: 700;
+    }
+    .quick-toc-bar a:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Book Container */
+    .book-wrap {
+      margin: 22px auto 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      padding: 0 16px;
+    }
+
+    /* A4 Portrait Sheet */
+    .page-sheet {
+      background: #fff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 1.5cm 2cm 2cm 3cm; /* ซ้าย 3 ซม., ขวา 2 ซม., บน 1.5 ซม., ล่าง 2 ซม. */
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+      position: relative;
+      page-break-before: always;
+      break-before: page;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page-sheet:first-child {
+      page-break-before: auto;
+      break-before: auto;
+    }
+    .page-sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* A4 Landscape Sheet (สำหรับภาคผนวกแบบบันทึกแนวนอน) */
+    .page-sheet.landscape-sheet {
+      page: landscape_page;
+      width: 297mm;
+      min-height: 210mm;
+      padding: 1.5cm 2cm 2cm 3cm;
+    }
+
+    /* ================= COVER PAGE ================= */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-top: 10px solid var(--primary);
+      border-bottom: 10px solid var(--gold);
+    }
+
+    .cover-frame {
+      border: 2pt double var(--primary);
+      padding: 14mm 10mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-logo {
+      width: 40mm;
+      height: 40mm;
+      margin: 2mm auto 6mm;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 4pt 18pt;
+      border-radius: 999px;
+      font-size: 16pt;
+      font-weight: 700;
+      margin-bottom: 10pt;
+    }
+
+    .cover-title {
+      font-size: 24pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.3;
+      margin: 6pt 0 8pt;
+    }
+
+    .cover-subtitle {
+      font-size: 17.5pt;
+      font-weight: 700;
+      color: var(--purple);
+      margin: 0 0 10pt;
+    }
+
+    .cover-desc {
+      font-size: 16pt;
+      color: #334155;
+      max-width: 142mm;
+      margin: 0 auto;
+    }
+
+    .cover-divider {
+      width: 90mm;
+      height: 2.5pt;
+      background: linear-gradient(90deg, var(--primary), var(--purple), var(--accent), var(--gold));
+      margin: 12pt auto;
+      border-radius: 999px;
+    }
+
+    .cover-author-box {
+      margin-top: 10pt;
+      padding: 10pt 18pt;
+      border: 1pt solid #cbd5e1;
+      border-radius: 8pt;
+      background: #ffffff;
+      width: 100%;
+    }
+
+    .cover-author-box .by-label { font-size: 15.5pt; color: #475569; }
+    .cover-author-box .author-name { font-size: 21pt; font-weight: 700; color: var(--primary-dark); margin: 2pt 0; }
+    .cover-author-box .author-role { font-size: 16.5pt; font-weight: 700; color: #059669; }
+
+    .cover-footer {
+      margin-top: 12pt;
+      font-size: 16.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.42;
+    }
+
+    /* ================= TYPOGRAPHY ================= */
+    h1.doc-heading {
+      text-align: center;
+      font-size: 22pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0 0 11pt;
+      padding-bottom: 4pt;
+      border-bottom: 1.5pt solid var(--primary);
+    }
+
+    h2.sec-heading {
+      font-size: 18pt;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 11pt 0 5pt;
+      page-break-after: avoid;
+    }
+
+    p { margin: 0 0 6pt; text-align: justify; }
+    p.indent { text-indent: 2.5cm; }
+    ul, ol { margin: 3pt 0 7pt; padding-left: 1.15cm; }
+    li { margin-bottom: 2.5pt; text-align: justify; }
+
+    /* Table of Contents */
+    .toc-row { display: flex; align-items: baseline; margin-bottom: 4.5pt; font-size: 16pt; }
+    .toc-row.toc-main { font-weight: 700; margin-top: 5pt; }
+    .toc-row.toc-sub { padding-left: 11mm; font-weight: 400; }
+    .toc-dots { flex: 1; border-bottom: 1pt dotted #64748b; margin: 0 6pt; }
+
+    /* Boxes */
+    .info-box {
+      border: 1pt solid #c4b5fd;
+      border-left: 4pt solid var(--purple);
+      background: #f5f3ff;
+      padding: 7pt 11pt;
+      border-radius: 4pt;
+      margin: 7pt 0 9pt;
+      page-break-inside: avoid;
+    }
+
+    .warn-box {
+      border: 1pt solid #fca5a5;
+      border-left: 4pt solid #dc2626;
+      background: #fef2f2;
+      padding: 7pt 11pt;
+      border-radius: 4pt;
+      margin: 7pt 0 9pt;
+      page-break-inside: avoid;
+    }
+
+    .step-card {
+      border: 0.75pt solid #cbd5e1;
+      border-radius: 6pt;
+      padding: 8pt 11pt;
+      margin-bottom: 10pt;
+      page-break-inside: avoid;
+    }
+
+    .step-card-header {
+      background: #f1f5f9;
+      margin: -8pt -11pt 7pt;
+      padding: 5.5pt 11pt;
+      border-bottom: 0.75pt solid #cbd5e1;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 16.5pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag-pill {
+      font-size: 13pt;
+      background: var(--purple);
+      color: #fff;
+      padding: 1pt 9pt;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Figures */
+    .web-figure {
+      margin: 7pt auto 8pt;
+      padding: 6pt;
+      border: 1pt solid #94a3b8;
+      border-radius: 6pt;
+      background: #f8fafc;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+
+    .web-figure img {
+      width: 100%;
+      max-height: 98mm;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+      border: 0.5pt solid #cbd5e1;
+      border-radius: 4pt;
+      background: #fff;
+    }
+
+    .web-figure.diagram img {
+      width: auto;
+      max-width: 100%;
+      max-height: 66mm;
+      border: none;
+    }
+
+    .web-figure figcaption {
+      margin-top: 5pt;
+      font-size: 14pt;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    /* Tables */
+    .table-caption {
+      font-weight: 700;
+      margin: 8pt 0 4pt;
+      color: var(--primary-dark);
+      font-size: 15.5pt;
+      page-break-after: avoid;
+    }
+
+    table.norm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8pt;
+      margin-bottom: 10pt;
+      page-break-inside: avoid;
+    }
+
+    table.norm-table th, table.norm-table td {
+      border: 0.75pt solid #334155;
+      padding: 3.5pt 5pt;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    table.norm-table th {
+      background: #1e3a8a;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    table.norm-table tbody tr:nth-child(even) { background: #f8fafc; }
+    table.norm-table td.left { text-align: left; }
+
+    .col-vg { background: #dcfce7 !important; font-weight: 700; color: #14532d; }
+    .col-g  { background: #dbeafe !important; color: #1e3a8a; }
+    .col-f  { background: #fef9c3 !important; color: #713f12; }
+    .col-l  { background: #ffedd5 !important; color: #7c2d12; }
+    .col-vl { background: #fee2e2 !important; font-weight: 700; color: #7f1d1d; }
+
+    .bib-item {
+      padding-left: 1.5cm;
+      text-indent: -1.5cm;
+      margin-bottom: 7pt;
+      text-align: justify;
+    }
+
+    .sign-right { margin-top: 22pt; margin-left: 48%; text-align: center; }
+
+    .page-num-footer {
+      position: absolute;
+      bottom: 8mm;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 13.5pt;
+      color: #475569;
+    }
+
+    table.field-sheet { font-size: 13pt; table-layout: fixed; }
+    table.field-sheet td { height: 21pt; }
+
+    .landscape-badge {
+      display: inline-block;
+      background: #ede9fe;
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+      border-radius: 999px;
+      font-size: 12.5pt;
+      font-weight: 700;
+      padding: 1pt 10pt;
+      margin-bottom: 6pt;
+    }
+
+    @media (max-width: 1160px) {
+      .page-sheet.landscape-sheet { width: 100%; min-height: auto; overflow-x: auto; }
+    }
+    @media (max-width: 860px) {
+      .book-wrap { margin: 10px; padding: 0 8px; }
+      .page-sheet { width: 100%; min-height: auto; padding: 18px; }
+      table.norm-table { font-size: 12pt; }
+    }
+
+    /* ================= PRINT A4 (ซ้าย 3 ซม. / ขวา 2 ซม. / บน 1.5 ซม. / ล่าง 2 ซม.) ================= */
+    @page { size: A4 portrait; margin: 1.5cm 2cm 2cm 3cm; }
+    @page landscape_page { size: A4 landscape; margin: 1.5cm 2cm 2cm 3cm; }
+
+    @media print {
+      body { background: #fff !important; }
+      .manual-toolbar, .quick-toc-bar, .no-print { display: none !important; }
+      .book-wrap { margin: 0 !important; padding: 0 !important; gap: 0 !important; display: block !important; }
+      .page-sheet, .page-sheet.landscape-sheet {
+        width: auto !important; min-height: auto !important; padding: 0 !important;
+        box-shadow: none !important; margin: 0 !important;
+      }
+      .cover-page { min-height: 260mm !important; }
+      .page-num-footer { display: none !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- School Emblem SVG (TH Sarabun) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="skp-logo" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#1e3a8a" stroke-width="5"/>
+        <circle cx="100" cy="100" r="64" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
+        <path id="topArcP" d="M 24,100 A 76,76 0 1,1 176,100" fill="none"/>
+        <path id="botArcP" d="M 22,102 A 78,78 0 0,0 178,102" fill="none"/>
+        <text font-size="14" font-weight="700" fill="#1e3a8a" font-family="TH Sarabun New, TH SarabunPSK, Sarabun, sans-serif">
+          <textPath href="#topArcP" startOffset="50%" text-anchor="middle">โรงเรียนอบจ.สงขลาพิทยานุสรณ์</textPath>
+        </text>
+        <text font-size="13" font-weight="700" fill="#1e3a8a" font-family="TH Sarabun New, TH SarabunPSK, Sarabun, sans-serif">
+          <textPath href="#botArcP" startOffset="50%" text-anchor="middle">องค์การบริหารส่วนจังหวัดสงขลา</textPath>
+        </text>
+        <circle cx="20" cy="100" r="4" fill="#1e3a8a"/>
+        <circle cx="180" cy="100" r="4" fill="#1e3a8a"/>
+        <path d="M 55,122 C 42,100 44,75 56,58 C 52,78 55,100 62,118 Z" fill="#059669"/>
+        <path d="M 145,122 C 158,100 156,75 144,58 C 148,78 145,100 138,118 Z" fill="#059669"/>
+        <path d="M 65,86 L 100,56 L 135,86" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 76,86 L 100,66 L 124,86" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="100" cy="96" rx="18" ry="8" fill="#f59e0b"/>
+        <path d="M 80,104 Q 100,114 120,104 L 112,116 L 88,116 Z" fill="#d97706"/>
+        <rect x="91" y="116" width="18" height="5" rx="2" fill="#b45309"/>
+        <path d="M 72,128 Q 86,124 100,128 T 128,128" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 78,136 Q 90,132 100,136 T 122,136" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 85,144 Q 93,141 100,144 T 115,144" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Toolbar -->
+  <div class="manual-toolbar">
+    <div class="manual-toolbar-title">
+      <span>🧠 คู่มือจิตวิทยาการกีฬาและระดับความเหนื่อยล้าหลังซ้อม (RPE) — โรงเรียนอบจ.สงขลาพิทยานุสรณ์</span>
+    </div>
+    <div class="manual-toolbar-actions">
+      <a href="index.html" class="tbtn tbtn-back">← กลับหน้าหลักระบบ</a>
+      <select class="tbtn-select" onchange="if(this.value) location.href=this.value" aria-label="สลับคู่มือวิชาการทั้ง ๖ หมวด">
+        <option value="">📚 สลับดูคู่มือทั้ง ๖ หมวด...</option>
+        <option value="manual.html">📘 ๑. คู่มือสมรรถภาพทางกาย (DPE)</option>
+        <option value="fitdays-manual.html">📙 ๒. คู่มือองค์ประกอบร่างกาย (Fitdays)</option>
+        <option value="nutrition-manual.html">📗 ๓. คู่มือโภชนาการนักกีฬา (กรมอนามัย)</option>
+        <option value="psychology-manual.html" selected>💜 ๔. คู่มือจิตวิทยาการกีฬา &amp; RPE</option>
+        <option value="injury-manual.html">❤️ ๕. คู่มือการบาดเจ็บ &amp; ฟื้นฟู (RTP)</option>
+        <option value="gym-manual.html">🏋️ ๖. คู่มือห้องออกกำลังกาย &amp; PM</option>
+      </select>
+      <button type="button" class="tbtn tbtn-word" onclick="exportPsychManualToWord()">📝 ส่งออก Word (.doc)</button>
+      <button type="button" class="tbtn tbtn-print" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF (A4)</button>
+    </div>
+  </div>
+
+  <!-- Quick Jump Nav -->
+  <nav class="quick-toc-bar">
+    <a href="#cover">หน้าปก</a>
+    <a href="#preface">คำนำ</a>
+    <a href="#toc">สารบัญ</a>
+    <a href="#ch1">บทที่ ๑ จิตวิทยา ๔ ระยะ &amp; RPE</a>
+    <a href="#ch2">บทที่ ๒ ขั้นตอนใช้งานเว็บจริง</a>
+    <a href="#ch3">บทที่ ๓ เกณฑ์แปลผล &amp; เทคนิคคลายเครียด</a>
+    <a href="#bib">บรรณานุกรม</a>
+    <a href="#appendix">ภาคผนวก (แบบบันทึกแนวนอน A4)</a>
+  </nav>
+
+  <main class="book-wrap" id="psychManualDoc">
+
+    <!-- ==================== หน้าปก ==================== -->
+    <section class="page-sheet cover-page" id="cover">
+      <div class="cover-frame">
+        <div>
+          <div class="cover-logo" id="coverLogoSlot">
+            <svg width="100%" height="100%"><use href="#skp-logo"/></svg>
+          </div>
+          <div class="cover-badge">เอกสารวิชาการงานพัฒนาการกีฬา (ฝ่ายกีฬา)</div>
+          <div class="cover-title">คู่มือจิตวิทยาการกีฬาและการติดตาม<br/>ความเหนื่อยล้าหลังซ้อม (Psychology &amp; RPE)</div>
+          <div class="cover-subtitle">การประเมินจิตวิทยา ๔ ระยะ มาตราส่วน Borg CR-10 RPE และการฟื้นฟูสภาพจิตใจ</div>
+          <div class="cover-divider"></div>
+          <div class="cover-desc">
+            สำหรับนักกีฬาโรงเรียน ๖ ชนิดกีฬา นักเรียนระดับชั้นมัธยมศึกษาปีที่ ๑ – ๖<br/>
+            และบุคลากรในสถานศึกษา โรงเรียนอบจ.สงขลาพิทยานุสรณ์<br/>
+            (พร้อมภาพหน้าจอประกอบขั้นตอนการบันทึกและโหมดเด็กกรอกด่วนจากเว็บไซต์จริง)
+          </div>
+        </div>
+
+        <div style="width:100%">
+          <div class="cover-author-box">
+            <div class="by-label">จัดทำโดย</div>
+            <div class="author-name">นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</div>
+            <div class="author-role">ผู้ช่วยนักพัฒนาการกีฬา</div>
+          </div>
+
+          <div class="cover-footer">
+            งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ<br/>
+            โรงเรียนอบจ.สงขลาพิทยานุสรณ์ สังกัดองค์การบริหารส่วนจังหวัดสงขลา<br/>
+            ปีการศึกษา ๒๕๖๙
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== คำนำ ==================== -->
+    <section class="page-sheet" id="preface">
+      <h1 class="doc-heading">คำนำ</h1>
+      <p class="indent">
+        ความสำเร็จของนักกีฬาเยาวชนในระดับการแข่งขันไม่ได้ขึ้นอยู่กับสมรรถภาพทางกายหรือทักษะกีฬาเพียงอย่างเดียว หากแต่<strong>ความพร้อมทางด้านจิตใจ (Mental Readiness)</strong> และการบริหารจัดการ<strong>ภาระการฝึกซ้อม (Training Load)</strong> อย่างสมดุลคือกุญแจสำคัญที่ช่วยให้นักกีฬาแสดงศักยภาพสูงสุดได้อย่างต่อเนื่องโดยไม่เกิดภาวะล้าสะสม (Overtraining Syndrome) หรือภาวะหมดไฟทางการกีฬา (Burnout)
+      </p>
+      <p class="indent">
+        <strong>คู่มือจิตวิทยาการกีฬาและการติดตามความเหนื่อยล้าหลังซ้อม (Psychology &amp; RPE)</strong> ฉบับนี้ จัดทำขึ้นเพื่อใช้เป็นแนวทางปฏิบัติมาตรฐานของงานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ โรงเรียนอบจ.สงขลาพิทยานุสรณ์ โดยครอบคลุมกรอบแนวคิดการประเมินจิตวิทยา ๔ ระยะ (ก่อนซ้อม หลังซ้อม ก่อนแข่งขัน หลังแข่งขัน) หลักการใช้มาตราส่วนรับรู้ความเหนื่อยล้า Borg CR-10 RPE (ระดับ ๑–๑๐) การคำนวณดัชนี Session-RPE การติดตามชั่วโมงการนอนหลับ ขั้นตอนการบันทึกผ่านหน้าเว็บไซต์จริงและโหมดเด็กกรอกด่วน (Quick Check-in) รวมถึงเทคนิคจิตวิทยาการกีฬาเพื่อผ่อนคลายความตึงเครียดก่อนลงสนาม
+      </p>
+      <p class="indent">
+        ผู้จัดทำหวังเป็นอย่างยิ่งว่า คู่มือฉบับนี้จะช่วยให้ผู้ฝึกสอน ครูผู้สอน นักกีฬา และบุคลากรสามารถเฝ้าระวังระดับความเหนื่อยล้าและดูแลสุขภาวะทางใจของนักกีฬาได้อย่างทันท่วงทีและเป็นระบบ
+      </p>
+
+      <div class="sign-right">
+        <div style="margin-bottom:18pt"></div>
+        <div><strong>นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</strong></div>
+        <div>ผู้ช่วยนักพัฒนาการกีฬา</div>
+        <div>งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ</div>
+        <div>โรงเรียนอบจ.สงขลาพิทยานุสรณ์</div>
+        <div>ปีการศึกษา ๒๕๖๙</div>
+      </div>
+
+      <div class="page-num-footer">- ก -</div>
+    </section>
+
+    <!-- ==================== สารบัญ ==================== -->
+    <section class="page-sheet" id="toc">
+      <h1 class="doc-heading">สารบัญ</h1>
+
+      <div class="toc-row toc-main"><span>คำนำ</span><span class="toc-dots"></span><span>ก</span></div>
+      <div class="toc-row toc-main"><span>สารบัญ</span><span class="toc-dots"></span><span>ข</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๑ ความรู้พื้นฐานด้านจิตวิทยาการกีฬาและมาตราส่วน RPE</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๑ วงจรจิตวิทยาการกีฬา ๔ ระยะและการเฝ้าระวังภาวะล้าสะสม</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๒ ความหมายของการประเมินจิตวิทยา ๔ ช่วงเวลาในระบบฐานข้อมูล</span><span class="toc-dots"></span><span>๒</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๒ ขั้นตอนการบันทึกผลจิตวิทยาและ RPE บนเว็บไซต์จริง</span><span class="toc-dots"></span><span>๓</span></div>
+      <div class="toc-row toc-sub"><span>๒.๑ ขั้นตอนที่ ๑ การบันทึกข้อมูลรายบุคคลในเมนู "จิตวิทยาการกีฬา &amp; RPE"</span><span class="toc-dots"></span><span>๓</span></div>
+      <div class="toc-row toc-sub"><span>๒.๒ ขั้นตอนที่ ๒ การใช้งาน "โหมดเด็กกรอกด่วน (RPE)" ภายใน ๑๐ วินาที</span><span class="toc-dots"></span><span>๔</span></div>
+      <div class="toc-row toc-sub"><span>๒.๓ ขั้นตอนที่ ๓ การตรวจสอบตารางประวัติและระบบแจ้งเตือน RPE สูงอัตโนมัติ</span><span class="toc-dots"></span><span>๕</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๓ เกณฑ์การแปลผล RPE การนอนหลับ และเทคนิคจิตวิทยาการกีฬา</span><span class="toc-dots"></span><span>๖</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๑ เกณฑ์มาตราส่วนความเหนื่อยล้า Borg CR-10 RPE (ระดับ ๑–๑๐)</span><span class="toc-dots"></span><span>๖</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๒ การคำนวณภาระการฝึกซ้อม (Session-RPE) และเกณฑ์ชั่วโมงการนอน</span><span class="toc-dots"></span><span>๗</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๓ เทคนิคจิตวิทยาการกีฬา ๔ ประการสำหรับนักกีฬาโรงเรียน</span><span class="toc-dots"></span><span>๘</span></div>
+
+      <div class="toc-row toc-main"><span>บรรณานุกรม</span><span class="toc-dots"></span><span>๙</span></div>
+      <div class="toc-row toc-main"><span>ภาคผนวก : แบบบันทึกจิตวิทยาการกีฬาและ RPE ประจำวัน (แนวนอน A4)</span><span class="toc-dots"></span><span>๑๐</span></div>
+
+      <div class="page-num-footer">- ข -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๑ (หน้า ๑) ==================== -->
+    <section class="page-sheet" id="ch1">
+      <h1 class="doc-heading">บทที่ ๑<br/>ความรู้พื้นฐานด้านจิตวิทยาการกีฬาและมาตราส่วน RPE</h1>
+
+      <h2 class="sec-heading">๑.๑ วงจรจิตวิทยาการกีฬา ๔ ระยะและการเฝ้าระวังภาวะล้าสะสม</h2>
+      <p class="indent">
+        <strong>จิตวิทยาการกีฬา (Sport Psychology)</strong> คือ การประยุกต์หลักจิตวิทยาเพื่อเสริมสร้างสมาธิ ความมั่นใจ การควบคุมอารมณ์ และการรับมือกับความกดดันในการฝึกซ้อมและแข่งขัน ควบคู่กับการประเมิน<strong>ระดับความเหนื่อยล้าที่รับรู้ได้ (Rating of Perceived Exertion : RPE)</strong> ซึ่งเป็นดัชนีสากลที่ยอมรับทั่วโลกว่ามีความสัมพันธ์สูงกับอัตราการเต้นหัวใจ ระดับกรดแลกติก และความเสี่ยงต่อการบาดเจ็บจากการฝึกหนักเกินไป
+      </p>
+
+      <figure class="web-figure diagram">
+        <img src="assets/psychology-manual/psych_rpe_zones.jpg" alt="แผนภาพวงจรจิตวิทยาการกีฬา การประเมินความเหนื่อยล้า RPE การสื่อสารกับโค้ช และการนอนพักฟื้น" />
+        <figcaption>ภาพที่ ๑.๑ วงจรการดูแลจิตวิทยาการกีฬาครบระบบ — เตรียมสมาธิก่อนซ้อม → ติดตามระดับความเหนื่อยล้า (RPE) → สื่อสารปรับแผนกับผู้ฝึกสอน → ฟื้นฟูด้วยการนอนหลับมีคุณภาพ</figcaption>
+      </figure>
+
+      <div class="info-box">
+        <strong>สัญญาณเตือนภาวะล้าสะสม (Overtraining Red Flags) ที่ผู้ฝึกสอนต้องสังเกตทันที:</strong>
+        <ul style="margin-bottom:0">
+          <li>ค่า <strong>RPE อยู่ที่ระดับ ๘ – ๑๐</strong> ติดต่อกันเกิน ๓ วัน หรือสูงผิดปกติแม้การฝึกซ้อมไม่หนัก</li>
+          <li>ชั่วโมงการนอนหลับลดลงต่ำกว่า <strong>๖.๕ ชั่วโมง/คืน</strong> ร่วมกับอารมณ์หงุดหงิด ขาดสมาธิ หรือไม่อยากซ้อม</li>
+          <li>สภาพจิตใจถูกระบุเป็น <strong>"เครียด/กังวล"</strong> หรือ <strong>"ล้าสะสม"</strong> ต่อเนื่องกันหลายมื้อฝึกซ้อม</li>
+        </ul>
+      </div>
+
+      <div class="page-num-footer">- ๑ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๑ (หน้า ๒) ==================== -->
+    <section class="page-sheet">
+      <h2 class="sec-heading" style="margin-top:0">๑.๒ ความหมายของการประเมินจิตวิทยา ๔ ช่วงเวลาในระบบฐานข้อมูล</h2>
+      <p class="indent">
+        เพื่อให้ผู้ฝึกสอนและเจ้าหน้าที่งานพัฒนาการกีฬาเห็นภาพรวมความพร้อมของนักกีฬาตลอดวงรอบการฝึกซ้อมและแข่งขัน ระบบฐานข้อมูลโรงเรียนอบจ.สงขลาพิทยานุสรณ์จึงแบ่งช่วงเวลาการประเมินออกเป็น <strong>๔ ระยะมาตรฐาน</strong> ดังตารางที่ ๑.๑
+      </p>
+
+      <div class="table-caption">ตารางที่ ๑.๑ วัตถุประสงค์และจุดเน้นในการประเมินจิตวิทยาการกีฬาทั้ง ๔ ช่วงเวลา</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th style="width:24%">ช่วงเวลาประเมิน</th>
+            <th style="width:20%">เวลาที่เหมาะสม</th>
+            <th style="width:30%">สิ่งที่ต้องการคัดกรอง</th>
+            <th style="width:26%">การนำข้อมูลไปใช้ทันที</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>๑. ก่อนซ้อม</strong><br/>(Pre-Training)</td>
+            <td>ก่อนเริ่มซ้อม<br/>๑๕–๓๐ นาที</td>
+            <td class="left">ชั่วโมงการนอนหลับเมื่อคืน ความสดชื่น ความตึงเครียดจากการเรียนหรืออาการล้าค้างจากวันก่อน</td>
+            <td class="left">ปรับความหนักของตารางซ้อมรายคน ลดความเสี่ยงกล้ามเนื้อฉีกขาด</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๒. หลังซ้อม</strong><br/>(Post-Training)</td>
+            <td>หลังเลิกซ้อม<br/>๑๕–๓๐ นาที</td>
+            <td class="left">ค่าความเหนื่อยล้า RPE (๑–๑๐) โดยรวมของมื้อซ้อม เพื่อให้สะท้อนภาระงานจริงทั้งหมด</td>
+            <td class="left">คำนวณ Session-RPE และวางแผนวันพักฟื้น (Recovery Day)</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๓. ก่อนแข่งขัน</strong><br/>(Pre-Competition)</td>
+            <td>ก่อนลงสนาม<br/>๑–๓ ชั่วโมง</td>
+            <td class="left">ระดับความตื่นเต้น วิตกกังวล (Anxiety) และความมั่นใจในตนเอง (Self-Confidence)</td>
+            <td class="left">ใช้เทคนิคหายใจลึก การจินตภาพ (Imagery) และพูดคุยให้กำลังใจ</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๔. หลังแข่งขัน</strong><br/>(Post-Competition)</td>
+            <td>หลังจบแมตช์<br/>ภายในวันเดียวกัน</td>
+            <td class="left">ความเหนื่อยล้าสะสมจากการแข่งขัน ปฏิกิริยาทางอารมณ์ต่อผลแพ้–ชนะ และขวัญกำลังใจ</td>
+            <td class="left">จัดกิจกรรม Debrief เชิงบวก และฟื้นฟูร่างกาย–จิตใจก่อนแข่งนัดต่อไป</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>ข้อควรปฏิบัติสำคัญในการเก็บค่า RPE หลังซ้อม:</strong> ควรถามค่า RPE หลังเลิกซ้อมประมาณ <strong>๑๕ – ๓๐ นาที</strong> และให้นักกีฬาประเมินอย่างเป็นส่วนตัว (ไม่ตะโกนตอบตามเพื่อน) เพื่อป้องกันความเอนเอียงจากความเหนื่อยเฉพาะช่วงสุดท้ายของการวิ่งคูลดาวน์
+      </div>
+
+      <div class="page-num-footer">- ๒ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (ขึ้นหน้าใหม่ : ใช้งานเว็บจริง) ==================== -->
+    <section class="page-sheet" id="ch2">
+      <h1 class="doc-heading">บทที่ ๒<br/>ขั้นตอนการบันทึกผลจิตวิทยาและ RPE บนเว็บไซต์จริง</h1>
+
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๑ ขั้นตอนที่ ๑ : การบันทึกข้อมูลรายบุคคลในเมนู "จิตวิทยาการกีฬา &amp; RPE"</span>
+          <span class="tag-pill">Step 1</span>
+        </div>
+
+        <figure class="web-figure">
+          <img src="assets/psychology-manual/psy_step1_form.png" alt="ภาพหน้าจอจริง เมนูจิตวิทยาการกีฬาและแบบฟอร์มบันทึกผล 4 ระยะ" />
+          <figcaption>ภาพที่ ๒.๑ หน้าจอการใช้งานจริง — เมนู "🧠 จิตวิทยาการกีฬา &amp; RPE" พร้อมแบบฟอร์มบันทึกครบทั้ง ๔ ระยะ</figcaption>
+        </figure>
+
+        <ol>
+          <li>คลิกเมนูด้านซ้าย <strong>🧠 จิตวิทยาการกีฬา &amp; RPE</strong> หน้าจอจะแสดงหัวข้อ <em>"จิตวิทยาการกีฬา 4 ระยะ &amp; ความเหนื่อยล้าหลังซ้อม (RPE 1–10)"</em></li>
+          <li>พิมพ์หรือเลือก <strong>ชื่อ-สกุล (นักเรียน/บุคลากร)</strong> จากระบบ Autocomplete ระบบจะดึง <strong>กลุ่มบุคคล, ระดับชั้น/ฝ่ายงาน</strong> และ <strong>ชนิดกีฬา</strong> ให้อัตโนมัติ</li>
+          <li>เลือก <strong>ช่วงเวลาประเมิน</strong> (ก่อนซ้อม / หลังซ้อม / ก่อนแข่งขัน / หลังแข่งขัน) ตรวจสอบ <strong>วันที่</strong> และ <strong>เวลา</strong></li>
+          <li>กรอกค่า <strong>RPE (๑–๑๐)</strong>, เลือก <strong>สภาพจิตใจ / อารมณ์</strong> (๕ ตัวเลือกมาตรฐาน), กรอก <strong>ชั่วโมงการนอน</strong> และ <strong>หมายเหตุ</strong> แล้วกดปุ่ม <strong>+ บันทึกผลจิตวิทยา</strong></li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๓ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (หน้า ๒ : โหมดเด็กกรอกด่วน) ==================== -->
+    <section class="page-sheet">
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๒ ขั้นตอนที่ ๒ : การใช้งาน "โหมดเด็กกรอกด่วน (RPE)" ภายใน ๑๐ วินาที</span>
+          <span class="tag-pill">Step 2</span>
+        </div>
+
+        <figure class="web-figure">
+          <img src="assets/psychology-manual/psy_step2_quick_modal.png" alt="ภาพหน้าจอจริง หน้าต่างโหมดเด็กกรอกด่วน RPE 1-10 สำหรับแท็บเล็ตและมือถือ" />
+          <figcaption>ภาพที่ ๒.๒ หน้าจอการใช้งานจริง — หน้าต่าง "📱 โหมดเด็กกรอกด่วน (RPE)" แสดงปุ่มกดระดับ ๑–๑๐ และเลือกสภาพจิตใจใช้งานง่ายผ่านมือถือ/แท็บเล็ต</figcaption>
+        </figure>
+
+        <ol>
+          <li>หลังการฝึกซ้อมเสร็จสิ้น ผู้ฝึกสอนหรือเจ้าหน้าที่กดปุ่มสีส้ม <strong>📱 โหมดเด็กกรอกด่วน (RPE)</strong> ที่แถบด้านบนของเว็บ (เข้าถึงได้จากทุกหน้า) หรือปุ่มด้านขวาในหน้าจิตวิทยา</li>
+          <li>ให้นักกีฬาแตะพิมพ์เลือก <strong>ชื่อ-สกุล</strong> ของตนเอง แล้วแตะเลือกตัวเลข <strong>ระดับความเหนื่อยล้า RPE (๑ ถึง ๑๐)</strong> บนตารางปุ่มกดขนาดใหญ่ ซึ่งแบ่งเฉดสีชัดเจน (เขียว/เหลือง/แดง)</li>
+          <li>เลือก <strong>สภาพจิตใจ</strong> และระบุ <strong>ชั่วโมงการนอนเมื่อคืน</strong> แล้วกด <strong>บันทึกส่งโค้ชทันที</strong> ใช้เวลาไม่เกินคนละ ๑๐ วินาที ข้อมูลจะเข้าสู่ตารางจิตวิทยาและคำนวณค่าเฉลี่ยบนแดชบอร์ดทันที</li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๔ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (หน้า ๓ : ตารางและระบบแจ้งเตือน) ==================== -->
+    <section class="page-sheet">
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๓ ขั้นตอนที่ ๓ : การตรวจสอบตารางประวัติและระบบแจ้งเตือน RPE สูงอัตโนมัติ</span>
+          <span class="tag-pill">Step 3</span>
+        </div>
+
+        <figure class="web-figure">
+          <img src="assets/psychology-manual/psy_step3_table.png" alt="ภาพหน้าจอจริง ตารางประวัติจิตวิทยาการกีฬาแสดงแบดจ์สี RPE และชั่วโมงการนอน" />
+          <figcaption>ภาพที่ ๒.๓ หน้าจอการใช้งานจริง — ตารางประวัติจิตวิทยาและ RPE แสดงแบดจ์สีตามระดับความเหนื่อยล้า (เขียว/เหลือง/แดง) พร้อมปุ่มแก้ไข–ลบ</figcaption>
+        </figure>
+
+        <ol>
+          <li>ตารางประวัติจะแสดงรายการเรียงตามวัน–เวลา พร้อมแบดจ์สีระดับ RPE อัตโนมัติ ได้แก่ <span style="color:#15803d;font-weight:700">สีเขียว (RPE ๑–๕ ปกติ)</span>, <span style="color:#b45309;font-weight:700">สีเหลือง (RPE ๖–๗ หนักปานกลาง–สูง)</span> และ <span style="color:#b91c1c;font-weight:700">สีแดง (RPE ๘–๑๐ เหนื่อยมาก/ต้องเฝ้าระวัง)</span></li>
+          <li>เมื่อมีนักกีฬาบันทึกค่า <strong>RPE ตั้งแต่ระดับ ๘ ขึ้นไป</strong> แถบแจ้งเตือนสีแดง <strong>"⚠️ แจ้งเตือนเฝ้าระวังนักกีฬา"</strong> บนหน้า <em>ภาพรวมแดชบอร์ด (Overview)</em> จะปรากฏขึ้นทันที เพื่อให้ผู้ฝึกสอนตรวจสอบและปรับลดความหนักในวันถัดไป</li>
+          <li>สามารถใช้แถบตัวกรองด้านบนกรองเฉพาะ <strong>ชนิดกีฬา</strong> หรือ <strong>ระดับชั้น</strong> และส่งออกสรุปรายงานค่าเฉลี่ย RPE แยกนักเรียน–บุคลากรได้ในเมนู <em>ศูนย์ออกรายงานผล</em></li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๕ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ (ขึ้นหน้าใหม่ : เกณฑ์แปลผล RPE) ==================== -->
+    <section class="page-sheet" id="ch3">
+      <h1 class="doc-heading">บทที่ ๓<br/>เกณฑ์การแปลผล RPE การนอนหลับ และเทคนิคจิตวิทยาการกีฬา</h1>
+
+      <p class="indent">
+        การแปลผลระดับความเหนื่อยล้าในโรงเรียนอบจ.สงขลาพิทยานุสรณ์ อ้างอิงมาตราส่วน <strong>Modified Borg CR-10 Scale (Foster et al., 2001)</strong> ซึ่งออกแบบให้เข้าใจง่ายสำหรับนักกีฬาระดับมัธยมศึกษาตอนต้นและตอนปลาย ดังตารางที่ ๓.๑
+      </p>
+
+      <div class="table-caption">ตารางที่ ๓.๑ เกณฑ์มาตรฐานมาตราส่วนความเหนื่อยล้า Borg CR-10 RPE (ระดับ ๑ – ๑๐) และแนวทางปฏิบัติ</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th style="width:12%">ระดับ RPE</th>
+            <th style="width:22%">ความรู้สึกขณะฝึกซ้อม</th>
+            <th style="width:28%">ลักษณะทางสรีรวิทยาที่สังเกตได้</th>
+            <th style="width:38%">แนวทางการบริหารภาระฝึกซ้อม (Coaching Action)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-vg">๑ – ๒</td>
+            <td class="col-vg">เบามาก / ผ่อนคลาย</td>
+            <td class="left">หายใจปกติ พูดคุยร้องเพลงได้สบาย แทบไม่เสียเหงื่อ</td>
+            <td class="left">เหมาะสำหรับการอบอุ่นร่างกาย (Warm-up), คูลดาวน์ และวันฟื้นฟูร่างกาย (Active Recovery)</td>
+          </tr>
+          <tr>
+            <td class="col-g">๓ – ๔</td>
+            <td class="col-g">เบาถึงปานกลาง</td>
+            <td class="left">หายใจลึกขึ้นเล็กน้อย พูดเป็นประโยคยาวได้ เหงื่อซึม</td>
+            <td class="left">เหมาะกับการฝึกทักษะพื้นฐาน แท็กติก และสร้างฐานความทนทานแอโรบิก (Aerobic Base)</td>
+          </tr>
+          <tr>
+            <td class="col-g">๕ – ๖</td>
+            <td class="col-g">ค่อนข้างหนัก</td>
+            <td class="left">หายใจแรง พูดได้เป็นวลีสั้น ๆ กล้ามเนื้อเริ่มล้าชัดเจน</td>
+            <td class="left">โซนฝึกซ้อมหลัก (Target Zone) สำหรับพัฒนาสมรรถภาพและเกมจำลองการแข่งขัน</td>
+          </tr>
+          <tr>
+            <td class="col-f">๗</td>
+            <td class="col-f">หนักมาก</td>
+            <td class="left">หายใจถี่ พูดได้เพียง ๒–๓ คำ รู้สึกต้องใช้แรงใจสูง</td>
+            <td class="left">ใช้เฉพาะวันฝึกหนัก (Peak Load Day) ควรมีวันซ้อมเบาหรือพักฟื้นสลับในวันถัดไป</td>
+          </tr>
+          <tr>
+            <td class="col-vl">๘ – ๙</td>
+            <td class="col-vl">หนักมากที่สุด (เฝ้าระวัง)</td>
+            <td class="left">หอบเหนื่อยมาก แทบพูดไม่ได้ ขาหนัก อัตราชีพจรใกล้สูงสุด</td>
+            <td class="left"><strong>ระบบขึ้นแจ้งเตือนสีแดง!</strong> เติมน้ำ–คาร์โบไฮเดรตทันที ตรวจการนอน และลดความหนักวันพรุ่งนี้</td>
+          </tr>
+          <tr>
+            <td class="col-vl">๑๐</td>
+            <td class="col-vl">สุดขีดความสามารถ</td>
+            <td class="left">หมดแรงไม่สามารถทำต่อได้ เวียนศีรษะหรือตะคริว</td>
+            <td class="left"><strong>หยุดพักและประเมินอาการทันที</strong> คัดกรองภาวะขาดน้ำ ลมแดด หรือบาดเจ็บก่อนกลับลงซ้อม</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-num-footer">- ๖ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ (หน้า ๒ : Session-RPE & การนอนหลับ) ==================== -->
+    <section class="page-sheet">
+      <div class="table-caption">ตารางที่ ๓.๒ สูตรการคำนวณดัชนีภาระการฝึกซ้อม (Session-RPE) และเกณฑ์ประเมินภาระงานต่อมื้อ</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th style="width:28%">ช่วงค่า Session-RPE (AU)</th>
+            <th style="width:22%">ระดับภาระการฝึก</th>
+            <th style="width:50%">ตัวอย่างการคำนวณและการวางแผนสัปดาห์ฝึกซ้อม</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-vg">น้อยกว่า ๓๐๐ AU</td>
+            <td class="col-vg">ภาระงานเบา (ฟื้นฟู)</td>
+            <td class="left">เช่น ซ้อม ๖๐ นาที × RPE ๔ = ๒๔๐ AU — เหมาะสำหรับวันก่อนแข่งขัน ๑ วัน (Tapering)</td>
+          </tr>
+          <tr>
+            <td class="col-g">๓๐๐ – ๕๙๙ AU</td>
+            <td class="col-g">ภาระงานปานกลาง (พัฒนา)</td>
+            <td class="left">เช่น ซ้อม ๙๐ นาที × RPE ๕ = ๔๕๐ AU — เหมาะสำหรับวันซ้อมปกติ ๓–๔ วันต่อสัปดาห์</td>
+          </tr>
+          <tr>
+            <td class="col-f">๖๐๐ – ๘๙๙ AU</td>
+            <td class="col-f">ภาระงานสูง (เข้มข้น)</td>
+            <td class="left">เช่น ซ้อม ๑๐๐ นาที × RPE ๗ = ๗๐๐ AU — ควรจัดไม่เกิน ๒ วันต่อสัปดาห์และไม่ติดกัน</td>
+          </tr>
+          <tr>
+            <td class="col-vl">๙๐๐ AU ขึ้นไป</td>
+            <td class="col-vl">ภาระงานสูงมาก (เสี่ยงล้า)</td>
+            <td class="left">เช่น ซ้อม ๑๒๐ นาที × RPE ๘ = ๙๖๐ AU — ต้องติดตามอาการปวดกล้ามเนื้อและการนอนอย่างใกล้ชิด</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>สูตรคำนวณ Session-RPE (Foster, 1998):</strong> <code>ภาระการฝึกซ้อม (Arbitrary Units : AU) = ค่า RPE (๑–๑๐) × ระยะเวลาฝึกซ้อมทั้งหมด (นาที)</code><br/>
+        ไม่ควรเพิ่มผลรวม Session-RPE รายสัปดาห์เกิน <strong>ร้อยละ ๑๐ – ๑๕</strong> จากสัปดาห์ก่อนหน้า เพื่อป้องกันการบาดเจ็บจากการใช้งานหนักเกินไป (Overuse Injury)
+      </div>
+
+      <div class="table-caption">ตารางที่ ๓.๓ เกณฑ์มาตรฐานชั่วโมงการนอนหลับสำหรับนักกีฬาเยาวชน (ม.๑–ม.๖) และบุคลากร</div>
+      <table class="norm-table">
+        <thead>
+          <tr><th style="width:24%">กลุ่มเป้าหมาย</th><th style="width:22%">น้อยเกินไป (เสี่ยงบาดเจ็บ)</th><th style="width:24%">เหมาะสม (แนะนำ)</th><th style="width:30%">ผลต่อสมรรถภาพและอารมณ์</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>นักกีฬาเยาวชน (๑๒–๑๘ ปี)</strong></td>
+            <td class="col-vl">&lt; ๗.๐ ชม./คืน</td>
+            <td class="col-vg">๘.๐ – ๑๐.๐ ชม./คืน</td>
+            <td class="left">หลั่ง Growth Hormone ซ่อมแซมกล้ามเนื้อ ลดโอกาสบาดเจ็บได้ถึง ๑.๗ เท่า</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>บุคลากรสถานศึกษา</strong></td>
+            <td class="col-vl">&lt; ๖.๐ ชม./คืน</td>
+            <td class="col-vg">๗.๐ – ๘.๕ ชม./คืน</td>
+            <td class="left">ฟื้นฟูระบบประสาท ลดฮอร์โมนความเครียด (Cortisol) และเพิ่มสมาธิทำงาน</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-num-footer">- ๗ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ (หน้า ๓ : เทคนิคจิตวิทยาการกีฬา) ==================== -->
+    <section class="page-sheet">
+      <div class="table-caption">ตารางที่ ๓.๔ เทคนิคจิตวิทยาการกีฬา ๔ ประการสำหรับเตรียมความพร้อมและคลายเครียดก่อนลงสนาม</div>
+      <table class="norm-table">
+        <thead>
+          <tr><th style="width:24%">เทคนิคจิตวิทยา</th><th style="width:42%">ขั้นตอนการปฏิบัติจริง (ใช้เวลา ๓–๕ นาที)</th><th style="width:34%">เหมาะสำหรับสถานการณ์ใด</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>๑. การหายใจแบบกล่อง</strong><br/>(Box Breathing ๔-๔-๔-๔)</td>
+            <td class="left">หายใจเข้าช้า ๆ ทางจมูกนับ ๑–๔ → กลั้นไว้ ๔ วินาที → ผ่อนออกทางปากช้า ๆ ๔ วินาที → พัก ๔ วินาที ทำซ้ำ ๔–๖ รอบ</td>
+            <td class="left">ลดหัวใจเต้นเร็ว มือสั่น และความตื่นตระหนกก่อนลงแข่งขันหรือก่อนยิงลูกโทษ</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๒. การสร้างจินตภาพ</strong><br/>(Mental Imagery)</td>
+            <td class="left">หลับตานึกภาพตนเองเคลื่อนไหวและทำทักษะกีฬาได้อย่างสมบูรณ์ครบทุกประสาทสัมผัส (ภาพ เสียง ความรู้สึกกล้ามเนื้อ)</td>
+            <td class="left">สร้างความมั่นใจก่อนแข่งขัน (Pre-Competition) และช่วงพักฟื้นจากการบาดเจ็บ</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๓. การพูดกับตนเองเชิงบวก</strong><br/>(Positive Self-Talk)</td>
+            <td class="left">เปลี่ยนคำพูดเชิงลบ เช่น <em>"กลัวพลาด"</em> เป็นคำสั่งเชิงรุกสั้น ๆ เช่น <em>"สายตาจ้องลูก คุมจังหวะ ทำได้"</em></td>
+            <td class="left">ดึงสมาธิกลับมาทันทีเมื่อทำแต้มเสีย ถูกนำคะแนน หรือเริ่มท้อใจระหว่างเกม</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๔. การตั้งเป้าหมายแบบ SMART</strong><br/>(Goal Setting)</td>
+            <td class="left">เน้นเป้าหมายด้านกระบวนการ (Process Goal) ที่ควบคุมได้เอง เช่น เปอร์เซ็นต์การเสิร์ฟเข้าแดน มากกว่าคิดถึงผลแพ้–ชนะอย่างเดียว</td>
+            <td class="left">ช่วยลดความกดดันและสร้างแรงจูงใจระยะยาวตลอดฤดูกาลฝึกซ้อม</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>หลักสุขอนามัยการนอน (Sleep Hygiene) ก่อนวันแข่งขัน:</strong> งดใช้โทรศัพท์มือถือและหน้าจอแสงสีฟ้าก่อนนอนอย่างน้อย <strong>๔๕–๖๐ นาที</strong> งดเครื่องดื่มคาเฟอีนหลังเวลา ๑๔.๐๐ น. ปรับห้องนอนให้มืด เงียบ เย็นสบาย และเข้านอนเวลาเดิมสม่ำเสมอ
+      </div>
+
+      <div class="page-num-footer">- ๘ -</div>
+    </section>
+
+    <!-- ==================== บรรณานุกรม ==================== -->
+    <section class="page-sheet" id="bib">
+      <h1 class="doc-heading">บรรณานุกรม</h1>
+
+      <div class="bib-item">
+        กรมพลศึกษา กระทรวงการท่องเที่ยวและกีฬา. (๒๕๖๑). <em>คู่มือจิตวิทยาการกีฬาสำหรับผู้ฝึกสอนกีฬาและนักกีฬาเยาวชน</em>. กรุงเทพฯ: สำนักวิทยาศาสตร์การกีฬา กรมพลศึกษา.
+      </div>
+      <div class="bib-item">
+        การกีฬาแห่งประเทศไทย. (๒๕๖๓). <em>องค์ความรู้ด้านวิทยาศาสตร์การกีฬา: จิตวิทยาการกีฬาและการติดตามภาระการฝึกซ้อม</em>. กรุงเทพฯ: ฝ่ายวิทยาศาสตร์การกีฬา การกีฬาแห่งประเทศไทย.
+      </div>
+      <div class="bib-item">
+        Borg, G. (1998). <em>Borg's Perceived Exertion and Pain Scales</em>. Champaign, IL: Human Kinetics.
+      </div>
+      <div class="bib-item">
+        Foster, C., Florhaug, J. A., Franklin, J., Gottschall, L., Hrovatin, L. A., Parker, S., et al. (2001). A new approach to monitoring exercise training. <em>Journal of Strength and Conditioning Research</em>, 15(1), 109–115.
+      </div>
+      <div class="bib-item">
+        Milewski, M. D., Skaggs, D. L., Bishop, G. A., Pace, J. L., Ibrahim, D. A., Wren, T. A., &amp; Barzdukas, A. (2014). Chronic lack of sleep is associated with increased sports injuries in adolescent athletes. <em>Journal of Pediatric Orthopaedics</em>, 34(2), 129–133.
+      </div>
+      <div class="bib-item">
+        Weinberg, R. S., &amp; Gould, D. (2019). <em>Foundations of Sport and Exercise Psychology</em> (7th ed.). Champaign, IL: Human Kinetics.
+      </div>
+
+      <div class="page-num-footer">- ๙ -</div>
+    </section>
+
+    <!-- ==================== ภาคผนวก (A4 แนวนอน / LANDSCAPE) ==================== -->
+    <section class="page-sheet landscape-sheet" id="appendix">
+      <div style="text-align:center" class="no-print"><span class="landscape-badge">📐 หน้ากระดาษ A4 แนวนอน (Landscape ๒๙๗ × ๒๑๐ มม.) — แบบบันทึกจิตวิทยาการกีฬาและ RPE ประจำวัน</span></div>
+      <h1 class="doc-heading" style="margin-bottom:8pt">ภาคผนวก : แบบบันทึกจิตวิทยาการกีฬาและระดับความเหนื่อยล้าหลังซ้อม (Psychology &amp; RPE)</h1>
+
+      <p style="font-size:15pt;margin-bottom:7pt">
+        <strong>งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ โรงเรียนอบจ.สงขลาพิทยานุสรณ์</strong> &nbsp;&nbsp;
+        ชนิดกีฬา: ..................................... &nbsp;&nbsp;
+        วันที่: ....... / ............... / ๒๕๖๙ &nbsp;&nbsp;
+        ระยะเวลาซ้อม: ............. นาที
+      </p>
+
+      <table class="norm-table field-sheet">
+        <thead>
+          <tr>
+            <th style="width:4%">ที่</th>
+            <th style="width:27%">ชื่อ – นามสกุล</th>
+            <th style="width:8%">ชั้น / ฝ่าย</th>
+            <th style="width:14%">ช่วงเวลาประเมิน<br/>(ก่อน/หลังซ้อม/แข่ง)</th>
+            <th style="width:7%">RPE<br/>(๑–๑๐)</th>
+            <th style="width:9%">Session-RPE<br/>(AU)</th>
+            <th style="width:13%">สภาพจิตใจ / อารมณ์</th>
+            <th style="width:7%">นอน<br/>(ชม.)</th>
+            <th style="width:11%">หมายเหตุ / แผนดูแล</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>๑</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๒</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๓</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๔</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๕</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๖</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๗</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๘</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๙</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๑๐</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๑๑</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๑๒</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:12pt;text-align:center;font-size:15pt">
+        <div>
+          <div style="height:22pt"></div>
+          <div>ลงชื่อ ............................................................ ผู้บันทึกและติดตามผล</div>
+          <div>(นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์)</div>
+          <div>ผู้ช่วยนักพัฒนาการกีฬา</div>
+        </div>
+        <div>
+          <div style="height:22pt"></div>
+          <div>ลงชื่อ ............................................................ ผู้ฝึกสอน / ผู้รับรอง</div>
+          <div>(...........................................................)</div>
+          <div>ตำแหน่ง ............................................................</div>
+        </div>
+      </div>
+
+      <div class="page-num-footer">- ๑๐ -</div>
+    </section>
+
+  </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const customLogo = localStorage.getItem('skp_custom_logo');
+        if (customLogo) {
+          const slot = document.getElementById('coverLogoSlot');
+          if (slot) slot.innerHTML = `<img src="${customLogo}" style="width:100%;height:100%;object-fit:contain;border-radius:50%" alt="ตราโรงเรียน" />`;
+        }
+      } catch (e) {}
+    });
+
+    function imgToDataUri(imgEl) {
+      return new Promise(resolve => {
+        try {
+          if (!imgEl || !imgEl.complete || imgEl.naturalWidth === 0) return resolve(imgEl?.src || '');
+          const c = document.createElement('canvas');
+          const maxW = 760;
+          const scale = imgEl.naturalWidth > maxW ? maxW / imgEl.naturalWidth : 1;
+          c.width = Math.round(imgEl.naturalWidth * scale);
+          c.height = Math.round(imgEl.naturalHeight * scale);
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(imgEl, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', 0.86));
+        } catch (e) { resolve(imgEl?.src || ''); }
+      });
+    }
+
+    async function exportPsychManualToWord() {
+      const clone = document.getElementById('psychManualDoc').cloneNode(true);
+      const origImgs = document.querySelectorAll('#psychManualDoc img');
+      const cloneImgs = clone.querySelectorAll('img');
+      for (let i = 0; i < origImgs.length; i++) {
+        const uri = await imgToDataUri(origImgs[i]);
+        if (cloneImgs[i] && uri) {
+          cloneImgs[i].src = uri;
+          cloneImgs[i].setAttribute('width', '520');
+        }
+      }
+      clone.querySelectorAll('.no-print, .page-num-footer').forEach(el => el.remove());
+
+      const landscapeEl = clone.querySelector('.landscape-sheet');
+      const landscapeHtml = landscapeEl ? landscapeEl.outerHTML : '';
+      if (landscapeEl) landscapeEl.remove();
+      const portraitHtml = clone.innerHTML;
+
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>คู่มือจิตวิทยาการกีฬาและRPE_นางสาวนัฏฐากานต์</title>
+          <style>
+            @page WordSection1 { size: 21.0cm 29.7cm; margin: 1.5cm 2.0cm 2.0cm 3.0cm; }
+            @page WordSection2 { size: 29.7cm 21.0cm; mso-page-orientation: landscape; margin: 1.5cm 2.0cm 2.0cm 3.0cm; }
+            div.WordSection1 { page: WordSection1; }
+            div.WordSection2 { page: WordSection2; }
+            body { font-family: "TH Sarabun New", "TH SarabunPSK", "Sarabun", sans-serif; font-size: 16pt; line-height: 1.38; color: #000; }
+            .page-sheet { page-break-before: always; page-break-after: always; }
+            .page-sheet:first-child { page-break-before: auto; }
+            .cover-page { text-align: center; }
+            .cover-title { font-size: 24pt; font-weight: bold; color: #0f2557; }
+            .cover-subtitle { font-size: 17.5pt; font-weight: bold; color: #6d28d9; }
+            .cover-author-box { border: 1pt solid #94a3b8; padding: 10pt; margin: 14pt 0; }
+            h1.doc-heading { text-align: center; font-size: 22pt; font-weight: bold; color: #0f2557; border-bottom: 1.5pt solid #1e3a8a; }
+            h2.sec-heading { font-size: 17.5pt; font-weight: bold; color: #1e3a8a; }
+            p.indent { text-indent: 2.5cm; text-align: justify; }
+            .web-figure { text-align: center; margin: 6pt 0; border: 0.75pt solid #94a3b8; padding: 6pt; }
+            table.norm-table { width: 100%; border-collapse: collapse; font-size: 13.5pt; margin-bottom: 10pt; }
+            table.norm-table th, table.norm-table td { border: 0.75pt solid #334155; padding: 3pt 4pt; text-align: center; }
+            table.norm-table th { background: #1e3a8a; color: #fff; font-weight: bold; }
+            .col-vg { background: #dcfce7; font-weight: bold; }
+            .col-g  { background: #dbeafe; }
+            .col-f  { background: #fef9c3; }
+            .col-vl { background: #fee2e2; font-weight: bold; }
+            .bib-item { margin-left: 1.5cm; text-indent: -1.5cm; margin-bottom: 6pt; }
+            .sign-right { margin-left: 8cm; text-align: center; margin-top: 20pt; }
+          </style>
+        </head>
+        <body>
+          <div class="WordSection1">${portraitHtml}</div>
+          <br clear="all" style="page-break-before:always;mso-break-type:section-break" />
+          <div class="WordSection2">${landscapeHtml}</div>
+        </body>
+        </html>
+      `;
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'คู่มือจิตวิทยาการกีฬาและRPE_นางสาวนัฏฐากานต์_ทิพย์สุราษฎร์.doc';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือการตรวจวัดและวิเคราะห์องค์ประกอบร่างกาย (Fitdays) | นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #0f2557;
+      --accent: #059669;
+      --gold: #d97706;
+      --cyan: #0284c7;
+      --bg: #e2e8f0;
+      --text: #111827;
+      --border: #94a3b8;
+      --sarabun: 'TH Sarabun New', 'TH SarabunPSK', 'Sarabun', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: var(--sarabun);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sarabun);
+      font-size: 16pt;
+      line-height: 1.4;
+    }
+
+    /* Floating Toolbar (No-Print) */
+    .manual-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #0b1b3d 0%, #0369a1 100%);
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+    }
+
+    .manual-toolbar-title {
+      font-size: 16pt;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .manual-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tbtn, .tbtn-select {
+      font-family: var(--sarabun);
+      font-size: 14pt;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .tbtn-back { background: rgba(255,255,255,0.16); color: #fff; }
+    .tbtn-back:hover { background: rgba(255,255,255,0.26); }
+    .tbtn-select { background: rgba(255,255,255,0.95); color: #0f172a; padding: 6px 10px; }
+    .tbtn-word { background: #0284c7; color: #fff; }
+    .tbtn-word:hover { background: #0369a1; }
+    .tbtn-print { background: #059669; color: #fff; }
+    .tbtn-print:hover { background: #047857; }
+
+    /* Quick Jump Nav */
+    .quick-toc-bar {
+      background: #fff;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      font-size: 13.5pt;
+    }
+    .quick-toc-bar a {
+      color: var(--primary);
+      text-decoration: none;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: #eff6ff;
+      font-weight: 700;
+    }
+    .quick-toc-bar a:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Book Container */
+    .book-wrap {
+      margin: 22px auto 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      padding: 0 16px;
+    }
+
+    /* A4 Portrait Sheet */
+    .page-sheet {
+      background: #fff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 1.5cm 2cm 2cm 3cm; /* ซ้าย 3 ซม., ขวา 2 ซม., บน 1.5 ซม., ล่าง 2 ซม. */
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+      position: relative;
+      page-break-before: always;
+      break-before: page;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page-sheet:first-child {
+      page-break-before: auto;
+      break-before: auto;
+    }
+    .page-sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* A4 Landscape Sheet (สำหรับภาคผนวกแบบบันทึก Fitdays) */
+    .page-sheet.landscape-sheet {
+      page: landscape_page;
+      width: 297mm;
+      min-height: 210mm;
+      padding: 1.5cm 2cm 2cm 3cm;
+    }
+
+    /* ================= COVER PAGE (รูปแบบชุดคู่มือเดียวกับ DPE และโภชนาการ) ================= */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-top: 10px solid var(--primary);
+      border-bottom: 10px solid var(--gold);
+    }
+
+    .cover-frame {
+      border: 2pt double var(--primary);
+      padding: 14mm 10mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-logo {
+      width: 40mm;
+      height: 40mm;
+      margin: 2mm auto 6mm;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 4pt 18pt;
+      border-radius: 999px;
+      font-size: 16pt;
+      font-weight: 700;
+      margin-bottom: 10pt;
+    }
+
+    .cover-title {
+      font-size: 24.5pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.3;
+      margin: 6pt 0 8pt;
+    }
+
+    .cover-subtitle {
+      font-size: 18pt;
+      font-weight: 700;
+      color: #0284c7;
+      margin: 0 0 10pt;
+    }
+
+    .cover-desc {
+      font-size: 16pt;
+      color: #334155;
+      max-width: 142mm;
+      margin: 0 auto;
+    }
+
+    .cover-divider {
+      width: 90mm;
+      height: 2.5pt;
+      background: linear-gradient(90deg, var(--primary), var(--cyan), var(--accent), var(--gold));
+      margin: 12pt auto;
+      border-radius: 999px;
+    }
+
+    .cover-author-box {
+      margin-top: 10pt;
+      padding: 10pt 18pt;
+      border: 1pt solid #cbd5e1;
+      border-radius: 8pt;
+      background: #ffffff;
+      width: 100%;
+    }
+
+    .cover-author-box .by-label {
+      font-size: 15.5pt;
+      color: #475569;
+    }
+
+    .cover-author-box .author-name {
+      font-size: 21pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 2pt 0;
+    }
+
+    .cover-author-box .author-role {
+      font-size: 16.5pt;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .cover-footer {
+      margin-top: 12pt;
+      font-size: 16.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.42;
+    }
+
+    /* ================= TYPOGRAPHY ================= */
+    h1.doc-heading {
+      text-align: center;
+      font-size: 22pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0 0 11pt;
+      padding-bottom: 4pt;
+      border-bottom: 1.5pt solid var(--primary);
+    }
+
+    h2.sec-heading {
+      font-size: 18pt;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 11pt 0 5pt;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 6pt;
+      text-align: justify;
+    }
+
+    p.indent {
+      text-indent: 2.5cm;
+    }
+
+    ul, ol {
+      margin: 3pt 0 7pt;
+      padding-left: 1.15cm;
+    }
+
+    li {
+      margin-bottom: 2.5pt;
+      text-align: justify;
+    }
+
+    /* Table of Contents */
+    .toc-row {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 4.5pt;
+      font-size: 16pt;
+    }
+    .toc-row.toc-main {
+      font-weight: 700;
+      margin-top: 5pt;
+    }
+    .toc-row.toc-sub {
+      padding-left: 11mm;
+      font-weight: 400;
+    }
+    .toc-dots {
+      flex: 1;
+      border-bottom: 1pt dotted #64748b;
+      margin: 0 6pt;
+    }
+
+    /* Boxes */
+    .info-box {
+      border: 1pt solid #93c5fd;
+      border-left: 4pt solid var(--primary);
+      background: #eff6ff;
+      padding: 7pt 11pt;
+      border-radius: 4pt;
+      margin: 7pt 0 9pt;
+      page-break-inside: avoid;
+    }
+
+    .warn-box {
+      border: 1pt solid #fca5a5;
+      border-left: 4pt solid #dc2626;
+      background: #fef2f2;
+      padding: 7pt 11pt;
+      border-radius: 4pt;
+      margin: 7pt 0 9pt;
+      page-break-inside: avoid;
+    }
+
+    .step-card {
+      border: 0.75pt solid #cbd5e1;
+      border-radius: 6pt;
+      padding: 8pt 11pt;
+      margin-bottom: 10pt;
+      page-break-inside: avoid;
+    }
+
+    .step-card-header {
+      background: #f1f5f9;
+      margin: -8pt -11pt 7pt;
+      padding: 5.5pt 11pt;
+      border-bottom: 0.75pt solid #cbd5e1;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 16.5pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag-pill {
+      font-size: 13pt;
+      background: var(--cyan);
+      color: #fff;
+      padding: 1pt 9pt;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Figures */
+    .web-figure {
+      margin: 7pt auto 8pt;
+      padding: 6pt;
+      border: 1pt solid #94a3b8;
+      border-radius: 6pt;
+      background: #f8fafc;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+
+    .web-figure img {
+      width: 100%;
+      max-height: 98mm;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+      border: 0.5pt solid #cbd5e1;
+      border-radius: 4pt;
+      background: #fff;
+    }
+
+    .web-figure.compact img {
+      max-height: 64mm;
+    }
+
+    .web-figure.diagram img {
+      width: auto;
+      max-width: 100%;
+      max-height: 68mm;
+      border: none;
+    }
+
+    .web-figure figcaption {
+      margin-top: 5pt;
+      font-size: 14pt;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    /* Tables */
+    .table-caption {
+      font-weight: 700;
+      margin: 8pt 0 4pt;
+      color: var(--primary-dark);
+      font-size: 15.5pt;
+      page-break-after: avoid;
+    }
+
+    table.norm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8pt;
+      margin-bottom: 10pt;
+      page-break-inside: avoid;
+    }
+
+    table.norm-table th,
+    table.norm-table td {
+      border: 0.75pt solid #334155;
+      padding: 3.5pt 5pt;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    table.norm-table th {
+      background: #1e3a8a;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    table.norm-table tr.sub-th th {
+      background: #dbeafe;
+      color: #0f172a;
+    }
+
+    table.norm-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    table.norm-table td.left {
+      text-align: left;
+    }
+
+    .col-vg { background: #dcfce7 !important; font-weight: 700; color: #14532d; }
+    .col-g  { background: #dbeafe !important; color: #1e3a8a; }
+    .col-f  { background: #fef9c3 !important; color: #713f12; }
+    .col-l  { background: #ffedd5 !important; color: #7c2d12; }
+    .col-vl { background: #fee2e2 !important; color: #7f1d1d; }
+
+    /* Bibliography */
+    .bib-item {
+      padding-left: 1.5cm;
+      text-indent: -1.5cm;
+      margin-bottom: 7pt;
+      text-align: justify;
+    }
+
+    .sign-right {
+      margin-top: 22pt;
+      margin-left: 48%;
+      text-align: center;
+    }
+
+    .page-num-footer {
+      position: absolute;
+      bottom: 8mm;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 13.5pt;
+      color: #475569;
+    }
+
+    table.field-sheet {
+      font-size: 13pt;
+      table-layout: fixed;
+    }
+    table.field-sheet td {
+      height: 21pt;
+    }
+
+    .landscape-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #7dd3fc;
+      border-radius: 999px;
+      font-size: 12.5pt;
+      font-weight: 700;
+      padding: 1pt 10pt;
+      margin-bottom: 6pt;
+    }
+
+    @media (max-width: 1160px) {
+      .page-sheet.landscape-sheet {
+        width: 100%;
+        min-height: auto;
+        overflow-x: auto;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .book-wrap { margin: 10px; padding: 0 8px; }
+      .page-sheet { width: 100%; min-height: auto; padding: 18px; }
+      table.norm-table { font-size: 12pt; }
+    }
+
+    /* ================= PRINT A4 (ซ้าย 3 ซม. / ขวา 2 ซม. / บน 1.5 ซม. / ล่าง 2 ซม.) ================= */
+    @page {
+      size: A4 portrait;
+      margin: 1.5cm 2cm 2cm 3cm;
+    }
+
+    @page landscape_page {
+      size: A4 landscape;
+      margin: 1.5cm 2cm 2cm 3cm;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+      }
+      .manual-toolbar,
+      .quick-toc-bar,
+      .no-print {
+        display: none !important;
+      }
+      .book-wrap {
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+      .page-sheet,
+      .page-sheet.landscape-sheet {
+        width: auto !important;
+        min-height: auto !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+      .cover-page {
+        min-height: 260mm !important;
+      }
+      .page-num-footer {
+        display: none !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- School Emblem SVG (TH Sarabun) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="skp-logo" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#1e3a8a" stroke-width="5"/>
+        <circle cx="100" cy="100" r="64" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
+        <path id="topArcF" d="M 24,100 A 76,76 0 1,1 176,100" fill="none"/>
+        <path id="botArcF" d="M 22,102 A 78,78 0 0,0 178,102" fill="none"/>
+        <text font-size="14" font-weight="700" fill="#1e3a8a" font-family="TH Sarabun New, TH SarabunPSK, Sarabun, sans-serif">
+          <textPath href="#topArcF" startOffset="50%" text-anchor="middle">โรงเรียนอบจ.สงขลาพิทยานุสรณ์</textPath>
+        </text>
+        <text font-size="13" font-weight="700" fill="#1e3a8a" font-family="TH Sarabun New, TH SarabunPSK, Sarabun, sans-serif">
+          <textPath href="#botArcF" startOffset="50%" text-anchor="middle">องค์การบริหารส่วนจังหวัดสงขลา</textPath>
+        </text>
+        <circle cx="20" cy="100" r="4" fill="#1e3a8a"/>
+        <circle cx="180" cy="100" r="4" fill="#1e3a8a"/>
+        <path d="M 55,122 C 42,100 44,75 56,58 C 52,78 55,100 62,118 Z" fill="#059669"/>
+        <path d="M 145,122 C 158,100 156,75 144,58 C 148,78 145,100 138,118 Z" fill="#059669"/>
+        <path d="M 65,86 L 100,56 L 135,86" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 76,86 L 100,66 L 124,86" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="100" cy="96" rx="18" ry="8" fill="#f59e0b"/>
+        <path d="M 80,104 Q 100,114 120,104 L 112,116 L 88,116 Z" fill="#d97706"/>
+        <rect x="91" y="116" width="18" height="5" rx="2" fill="#b45309"/>
+        <path d="M 72,128 Q 86,124 100,128 T 128,128" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 78,136 Q 90,132 100,136 T 122,136" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 85,144 Q 93,141 100,144 T 115,144" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Toolbar -->
+  <div class="manual-toolbar">
+    <div class="manual-toolbar-title">
+      <span>📙 คู่มือการตรวจวัดและวิเคราะห์องค์ประกอบร่างกาย (Fitdays) — โรงเรียนอบจ.สงขลาพิทยานุสรณ์</span>
+    </div>
+    <div class="manual-toolbar-actions">
+      <a href="index.html" class="tbtn tbtn-back">← กลับหน้าหลักระบบ</a>
+      <select class="tbtn-select" onchange="if(this.value) location.href=this.value" aria-label="สลับคู่มือวิชาการทั้ง ๖ หมวด">
+        <option value="">📚 สลับดูคู่มือทั้ง ๖ หมวด...</option>
+        <option value="manual.html">📘 ๑. คู่มือสมรรถภาพทางกาย (DPE)</option>
+        <option value="fitdays-manual.html" selected>📙 ๒. คู่มือองค์ประกอบร่างกาย (Fitdays)</option>
+        <option value="nutrition-manual.html">📗 ๓. คู่มือโภชนาการนักกีฬา (กรมอนามัย)</option>
+        <option value="psychology-manual.html">💜 ๔. คู่มือจิตวิทยาการกีฬา &amp; RPE</option>
+        <option value="injury-manual.html">❤️ ๕. คู่มือการบาดเจ็บ &amp; ฟื้นฟู (RTP)</option>
+        <option value="gym-manual.html">🏋️ ๖. คู่มือห้องออกกำลังกาย &amp; PM</option>
+      </select>
+      <button type="button" class="tbtn tbtn-word" onclick="exportFitdaysManualToWord()">📝 ส่งออก Word (.doc)</button>
+      <button type="button" class="tbtn tbtn-print" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF (A4)</button>
+    </div>
+  </div>
+
+  <!-- Quick Jump Nav -->
+  <nav class="quick-toc-bar">
+    <a href="#cover">หน้าปก</a>
+    <a href="#preface">คำนำ</a>
+    <a href="#toc">สารบัญ</a>
+    <a href="#ch1">บทที่ ๑ หลักการ BIA & ๘ ตัวชี้วัด</a>
+    <a href="#ch2">บทที่ ๒ ขั้นตอนวัด & ใช้งานเว็บจริง</a>
+    <a href="#ch3">บทที่ ๓ เกณฑ์แปลผลอย่างละเอียด</a>
+    <a href="#bib">บรรณานุกรม</a>
+    <a href="#appendix">ภาคผนวก (แบบบันทึกแนวนอน A4)</a>
+  </nav>
+
+  <main class="book-wrap" id="fitdaysManualDoc">
+
+    <!-- ==================== หน้าปก (COVER PAGE) ==================== -->
+    <section class="page-sheet cover-page" id="cover">
+      <div class="cover-frame">
+        <div>
+          <div class="cover-logo" id="coverLogoSlot">
+            <svg width="100%" height="100%"><use href="#skp-logo"/></svg>
+          </div>
+          <div class="cover-badge">เอกสารวิชาการงานพัฒนาการกีฬา (ฝ่ายกีฬา)</div>
+          <div class="cover-title">คู่มือการตรวจวัดและวิเคราะห์องค์ประกอบร่างกาย<br/>(Fitdays Body Composition Analysis)</div>
+          <div class="cover-subtitle">หลักการวัดด้วยคลื่นไฟฟ้าชีวภาพ (BIA) เกณฑ์มาตรฐาน และขั้นตอนการใช้งานระบบจริง</div>
+          <div class="cover-divider"></div>
+          <div class="cover-desc">
+            สำหรับนักกีฬาโรงเรียน ๖ ชนิดกีฬา นักเรียนระดับชั้นมัธยมศึกษาปีที่ ๑ – ๖<br/>
+            และบุคลากรในสถานศึกษา โรงเรียนอบจ.สงขลาพิทยานุสรณ์<br/>
+            (พร้อมภาพหน้าจอประกอบขั้นตอนการบันทึกและออกรายงานแยกกลุ่มจากเว็บไซต์จริง)
+          </div>
+        </div>
+
+        <div style="width:100%">
+          <div class="cover-author-box">
+            <div class="by-label">จัดทำโดย</div>
+            <div class="author-name">นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</div>
+            <div class="author-role">ผู้ช่วยนักพัฒนาการกีฬา</div>
+          </div>
+
+          <div class="cover-footer">
+            งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ<br/>
+            โรงเรียนอบจ.สงขลาพิทยานุสรณ์ สังกัดองค์การบริหารส่วนจังหวัดสงขลา<br/>
+            ปีการศึกษา ๒๕๖๙
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== คำนำ (PREFACE) ==================== -->
+    <section class="page-sheet" id="preface">
+      <h1 class="doc-heading">คำนำ</h1>
+      <p class="indent">
+        การประเมินสมรรถภาพและติดตามพัฒนาการของนักกีฬาในปัจจุบันไม่อาจพิจารณาจากน้ำหนักตัวหรือค่าดัชนีมวลกาย (BMI) เพียงอย่างเดียวได้ เนื่องจากนักกีฬามักมีมวลกล้ามเนื้อมากกว่าคนทั่วไป การตรวจวิเคราะห์<strong>องค์ประกอบของร่างกาย (Body Composition)</strong> ด้วยเครื่องวัดระบบคลื่นไฟฟ้าชีวภาพ (Bioelectrical Impedance Analysis : BIA) หรือระบบ Fitdays จึงเป็นเครื่องมือทางวิทยาศาสตร์การกีฬาที่มีความสำคัญอย่างยิ่งในการจำแนกสัดส่วนของมวลกล้ามเนื้อ ไขมันใต้ผิวหนัง ไขมันในช่องท้อง ปริมาณน้ำในร่างกาย และอัตราการเผาผลาญพลังงานพื้นฐาน (BMR)
+      </p>
+      <p class="indent">
+        <strong>คู่มือการตรวจวัดและวิเคราะห์องค์ประกอบร่างกาย (Fitdays Body Composition Analysis)</strong> ฉบับนี้ จัดทำขึ้นเพื่อใช้เป็นแนวทางปฏิบัติมาตรฐานของงานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ โรงเรียนอบจ.สงขลาพิทยานุสรณ์ สำหรับใช้ในการตรวจประเมินนักกีฬา ๖ ชนิดกีฬา นักเรียนทั่วไป และบุคลากรในสถานศึกษา โดยนำเสนอตั้งแต่ความรู้พื้นฐานของเทคโนโลยี BIA ความหมายของ ๘ ตัวชี้วัดหลัก วิธีเตรียมตัวและข้อควรระวังก่อนวัด ขั้นตอนการบันทึกและออกรายงานผลบนเว็บไซต์จริงพร้อมภาพหน้าจอประกอบ ตลอดจนเกณฑ์มาตรฐานการแปลผลแยกตามชนิดกีฬาและแนวทางปรับแผนการฝึกซ้อม
+      </p>
+      <p class="indent">
+        ผู้จัดทำหวังเป็นอย่างยิ่งว่า คู่มือฉบับนี้จะช่วยให้ผู้ฝึกสอน ครูผู้สอน นักกีฬา และบุคลากรสามารถนำข้อมูลองค์ประกอบร่างกายไปใช้ประโยชน์ในการวางแผนพัฒนาศักยภาพทางกาย ควบคุมรุ่นน้ำหนัก และส่งเสริมสุขภาพได้อย่างถูกต้องและปลอดภัยสูงสุด
+      </p>
+
+      <div class="sign-right">
+        <div style="margin-bottom:18pt"></div>
+        <div><strong>นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</strong></div>
+        <div>ผู้ช่วยนักพัฒนาการกีฬา</div>
+        <div>งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ</div>
+        <div>โรงเรียนอบจ.สงขลาพิทยานุสรณ์</div>
+        <div>ปีการศึกษา ๒๕๖๙</div>
+      </div>
+
+      <div class="page-num-footer">- ก -</div>
+    </section>
+
+    <!-- ==================== สารบัญ (TABLE OF CONTENTS) ==================== -->
+    <section class="page-sheet" id="toc">
+      <h1 class="doc-heading">สารบัญ</h1>
+
+      <div class="toc-row toc-main"><span>คำนำ</span><span class="toc-dots"></span><span>ก</span></div>
+      <div class="toc-row toc-main"><span>สารบัญ</span><span class="toc-dots"></span><span>ข</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๑ ความรู้พื้นฐานและหลักการวิเคราะห์องค์ประกอบร่างกาย (BIA)</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๑ ความสำคัญขององค์ประกอบร่างกายต่อสมรรถภาพนักกีฬา</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๒ หลักการทำงานของเครื่องวัดระบบคลื่นไฟฟ้าชีวภาพ (Fitdays BIA)</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๓ ความหมายของ ๘ ตัวชี้วัดหลักในเครื่อง Fitdays</span><span class="toc-dots"></span><span>๒</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๒ ขั้นตอนการเตรียมตัว การตรวจวัด และการบันทึกผลบนเว็บไซต์จริง</span><span class="toc-dots"></span><span>๓</span></div>
+      <div class="toc-row toc-sub"><span>๒.๑ กฎ ๕ ข้อก่อนขึ้นเครื่องวัดและข้อห้ามด้านความปลอดภัย</span><span class="toc-dots"></span><span>๓</span></div>
+      <div class="toc-row toc-sub"><span>๒.๒ ขั้นตอนที่ ๑ การเข้าสู่เมนู Fitdays และการเลือกชื่อจากทะเบียนบุคคล</span><span class="toc-dots"></span><span>๔</span></div>
+      <div class="toc-row toc-sub"><span>๒.๓ ขั้นตอนที่ ๒ การกรอกค่า ๘ ตัวชี้วัดและการคำนวณ BMI อัตโนมัติ</span><span class="toc-dots"></span><span>๕</span></div>
+      <div class="toc-row toc-sub"><span>๒.๔ ขั้นตอนที่ ๓ การตรวจตารางประวัติและการออกรายงานแยกนักเรียน–บุคลากร</span><span class="toc-dots"></span><span>๖</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๓ เกณฑ์มาตรฐานการแปลผลองค์ประกอบร่างกาย (Fitdays) อย่างละเอียด</span><span class="toc-dots"></span><span>๗</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๑ เกณฑ์ร้อยละไขมันในร่างกาย (% Body Fat) แยกตาม ๖ ชนิดกีฬาและบุคลากร</span><span class="toc-dots"></span><span>๗</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๒ เกณฑ์ระดับไขมันในช่องท้อง (Visceral Fat Index)</span><span class="toc-dots"></span><span>๘</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๓ เกณฑ์ร้อยละน้ำในร่างกาย (% Body Water)</span><span class="toc-dots"></span><span>๘</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๔ เกณฑ์อ้างอิงมวลกล้ามเนื้อ BMR และอายุร่างกาย</span><span class="toc-dots"></span><span>๘</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๕ แนวทางการปรับโปรแกรมฝึกซ้อมและโภชนาการตามผล Fitdays</span><span class="toc-dots"></span><span>๙</span></div>
+
+      <div class="toc-row toc-main"><span>บรรณานุกรม</span><span class="toc-dots"></span><span>๑๐</span></div>
+      <div class="toc-row toc-main"><span>ภาคผนวก : แบบบันทึกผลการตรวจวัดองค์ประกอบร่างกาย (แนวนอน A4)</span><span class="toc-dots"></span><span>๑๑</span></div>
+
+      <div class="page-num-footer">- ข -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๑ (หน้า ๑ : ความสำคัญ & หลักการ BIA) ==================== -->
+    <section class="page-sheet" id="ch1">
+      <h1 class="doc-heading">บทที่ ๑<br/>ความรู้พื้นฐานและหลักการวิเคราะห์องค์ประกอบร่างกาย (BIA)</h1>
+
+      <h2 class="sec-heading">๑.๑ ความสำคัญขององค์ประกอบร่างกายต่อสมรรถภาพนักกีฬา</h2>
+      <p class="indent">
+        ร่างกายมนุษย์ประกอบด้วยส่วนประกอบหลัก ๔ ส่วน ได้แก่ <strong>มวลกล้ามเนื้อ (Muscle Mass), มวลไขมัน (Body Fat), น้ำในร่างกาย (Body Water)</strong> และ <strong>มวลกระดูก (Bone Mass)</strong> สำหรับนักกีฬาโรงเรียน การติดตามองค์ประกอบร่างกายมีความสำคัญมากกว่าการชั่งน้ำหนักเพียงอย่างเดียว เนื่องจากนักกีฬาที่ฝึกเวทเทรนนิ่งจะมีมวลกล้ามเนื้อเพิ่มขึ้นและมวลไขมันลดลง แม้น้ำหนักตัวจะเท่าเดิมหรือเพิ่มขึ้นเล็กน้อย แต่ความเร็ว พลังระเบิด และความทนทานจะสูงขึ้นอย่างเห็นได้ชัด
+      </p>
+
+      <figure class="web-figure diagram">
+        <img src="assets/fitdays-manual/bia_components.jpg" alt="ภาพประกอบองค์ประกอบร่างกาย 4 ส่วนหลักในการวัด BIA" />
+        <figcaption>ภาพที่ ๑.๑ องค์ประกอบหลัก ๔ ส่วนของร่างกาย (มวลกล้ามเนื้อ, น้ำในร่างกาย, มวลไขมัน และมวลกระดูก) ที่ตรวจวัดผ่านเครื่อง BIA</figcaption>
+      </figure>
+
+      <h2 class="sec-heading">๑.๒ หลักการทำงานของเครื่องวัดระบบคลื่นไฟฟ้าชีวภาพ (Fitdays BIA)</h2>
+      <p class="indent">
+        <strong>Bioelectrical Impedance Analysis (BIA)</strong> ทำงานโดยส่งกระแสไฟฟ้ากระแสสลับขนาดต่ำมาก (ไม่เป็นอันตรายและไม่รู้สึกเจ็บ) ผ่านแผ่นอิเล็กโทรดสัมผัสฝ่าเท้าและฝ่ามือ (ระบบ ๔ จุด หรือ ๘ จุดสัมผัส) เนื้อเยื่อที่มีน้ำและอิเล็กโทรไลต์สูง เช่น <strong>กล้ามเนื้อ</strong> จะนำไฟฟ้าได้ดี (ความต้านทานต่ำ) ขณะที่<strong>เนื้อเยื่อไขมัน</strong>มีน้ำน้อยจึงมีแรงต้านทานไฟฟ้าสูง จากนั้นเครื่องจะนำค่าความต้านทานมาคำนวณร่วมกับ เพศ อายุ ส่วนสูง และน้ำหนัก เพื่อประเมินค่าองค์ประกอบร่างกายทั้ง ๘ ตัวชี้วัดอย่างรวดเร็วภายใน ๑๕–๒๐ วินาที
+      </p>
+
+      <div class="page-num-footer">- ๑ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๑ (หน้า ๒ : ๘ ตัวชี้วัดหลัก Fitdays) ==================== -->
+    <section class="page-sheet">
+      <h2 class="sec-heading" style="margin-top:0">๑.๓ ความหมายของ ๘ ตัวชี้วัดหลักในเครื่อง Fitdays</h2>
+      <p class="indent">
+        ในระบบฐานข้อมูลงานพัฒนาการกีฬา โรงเรียนอบจ.สงขลาพิทยานุสรณ์ จัดเก็บตัวชี้วัดหลักจากเครื่อง Fitdays จำนวน ๘ ค่าสำคัญ เพื่อให้ผู้ฝึกสอนและเจ้าหน้าที่สามารถวิเคราะห์สุขภาพและวางแผนการฝึกได้ครบทุกมิติ ดังตารางที่ ๑.๑
+      </p>
+
+      <div class="table-caption">ตารางที่ ๑.๑ คำอธิบายตัวชี้วัดองค์ประกอบร่างกายทั้ง ๘ ค่าในระบบฐานข้อมูล Fitdays</div>
+      <table class="norm-table">
+        <thead>
+          <tr><th style="width:24%">ตัวชี้วัด (หน่วย)</th><th style="width:42%">ความหมายทางวิทยาศาสตร์การกีฬา</th><th style="width:34%">ประโยชน์ต่อการพัฒนานักกีฬา</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>๑. น้ำหนักตัว (Weight)</strong><br/>หน่วย: กิโลกรัม (กก.)</td>
+            <td class="left">น้ำหนักรวมของมวลกล้ามเนื้อ ไขมัน น้ำ กระดูก และอวัยวะทั้งหมดในร่างกาย</td>
+            <td class="left">ใช้ควบคุมรุ่นน้ำหนัก (เช่น ปันจักสีลัต) และติดตามการสูญเสียน้ำหลังซ้อม</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๒. ดัชนีมวลกาย (BMI)</strong><br/>หน่วย: กก./ตร.ม.</td>
+            <td class="left">อัตราส่วนน้ำหนัก (กก.) หารด้วยส่วนสูง (เมตร) ยกกำลังสอง</td>
+            <td class="left">คัดกรองสมดุลรูปร่างเบื้องต้น (ควรอ่านควบคู่กับ % ไขมันและมวลกล้ามเนื้อเสมอ)</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๓. ร้อยละไขมัน (Body Fat)</strong><br/>หน่วย: เปอร์เซ็นต์ (%)</td>
+            <td class="left">สัดส่วนน้ำหนักของเนื้อเยื่อไขมันทั้งหมดเทียบกับน้ำหนักตัว</td>
+            <td class="left">บ่งชี้ความคล่องตัว อัตราส่วนพลังต่อน้ำหนักตัว (Power-to-Weight Ratio)</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๔. มวลกล้ามเนื้อ (Muscle)</strong><br/>หน่วย: กิโลกรัม (กก.)</td>
+            <td class="left">ปริมาณมวลกล้ามเนื้อโครงร่างและกล้ามเนื้อเรียบในร่างกาย</td>
+            <td class="left">ชี้วัดประสิทธิผลของการฝึกเวทเทรนนิ่งและความเพียงพอของโปรตีน</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๕. ไขมันช่องท้อง (Visceral)</strong><br/>หน่วย: ระดับดัชนี (๑–๓๐)</td>
+            <td class="left">ปริมาณไขมันที่สะสมรอบอวัยวะภายในช่องท้อง</td>
+            <td class="left">ประเมินความเสี่ยงโรคเมตาบอลิก (สำคัญมากสำหรับกลุ่มบุคลากรสถานศึกษา)</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๖. น้ำในร่างกาย (Water)</strong><br/>หน่วย: เปอร์เซ็นต์ (%)</td>
+            <td class="left">สัดส่วนของเหลวทั้งหมดภายในและภายนอกเซลล์เทียบกับน้ำหนักตัว</td>
+            <td class="left">คัดกรองภาวะขาดน้ำ (Dehydration) เพื่อป้องกันตะคริวและโรคลมแดด</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๗. การเผาผลาญพื้นฐาน (BMR)</strong><br/>หน่วย: กิโลแคลอรี/วัน</td>
+            <td class="left">พลังงานขั้นต่ำที่ร่างกายใช้ขณะพักเพื่อรักษาการทำงานของอวัยวะสำคัญ</td>
+            <td class="left">ใช้คำนวณปริมาณแคลอรีที่ควรจัดให้ในหมวดโภชนาการประจำวัน</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๘. อายุร่างกาย (Body Age)</strong><br/>หน่วย: ปี</td>
+            <td class="left">อายุเชิงสรีรวิทยาเปรียบเทียบจากค่า BMR มวลกล้ามเนื้อ และไขมัน</td>
+            <td class="left">สร้างแรงจูงใจให้นักกีฬาและบุคลากรดูแลสุขภาพให้อายุร่างกายอ่อนกว่าอายุจริง</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-num-footer">- ๒ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (ขึ้นหน้าใหม่ : เตรียมตัว & ท่ายืนวัดจริง) ==================== -->
+    <section class="page-sheet" id="ch2">
+      <h1 class="doc-heading">บทที่ ๒<br/>ขั้นตอนการเตรียมตัว การตรวจวัด และการบันทึกผลบนเว็บไซต์จริง</h1>
+
+      <h2 class="sec-heading">๒.๑ กฎ ๕ ข้อก่อนขึ้นเครื่องวัด Fitdays และข้อห้ามความปลอดภัย</h2>
+      <p class="indent">
+        เนื่องจากเทคโนโลยี BIA อาศัยการนำไฟฟ้าผ่านน้ำในร่างกาย ปัจจัยด้านเวลา อาหาร เหงื่อ และปัสสาวะจึงส่งผลโดยตรงต่อความคลาดเคลื่อนของค่าที่วัดได้ เพื่อให้การเปรียบเทียบผลระหว่าง<strong>ครั้งที่ ๑</strong> และ<strong>ครั้งที่ ๒</strong> มีความเที่ยงตรงสูงสุด ต้องปฏิบัติตามมาตรฐาน ๕ ข้อ ดังนี้
+      </p>
+
+      <figure class="web-figure diagram">
+        <img src="assets/manual/step1_fitdays.jpg" alt="ท่ายืนมาตรฐานบนเครื่องวัดองค์ประกอบร่างกาย Fitdays" />
+        <figcaption>ภาพที่ ๒.๑ ท่ายืนเท้าเปล่ามาตรฐานบนเครื่อง Fitdays — ยืนตัวตรง ฝ่าเท้าแนบอิเล็กโทรด ๔ จุด ยกแขนทำมุม ๓๐–๔๕ องศา</figcaption>
+      </figure>
+
+      <div class="info-box">
+        <strong>กฎ ๕ ข้อเพื่อความแม่นยำในการวัด Fitdays:</strong>
+        <ol style="margin-bottom:0">
+          <li><strong>วัดในเวลาเดียวกันของวัน:</strong> ควรวัดก่อนการฝึกซ้อม (เช่น เวลา ๑๕.๓๐ – ๑๖.๐๐ น.) ขณะร่างกายยังไม่ออกเหงื่อ</li>
+          <li><strong>งดอาหารหนักและน้ำปริมาณมาก:</strong> งดก่อนวัดอย่างน้อย ๒ ชั่วโมง และปัสสาวะให้เรียบร้อยก่อนขึ้นชั่ง</li>
+          <li><strong>งดออกกำลังกายหนักก่อนวัด:</strong> ห้ามวัดทันทีหลังวิ่งหรือซ้อมหนัก เพราะการสูญเสียเหงื่อทำให้ค่า % ไขมันคลาดเคลื่อน</li>
+          <li><strong>ถอดรองเท้า ถุงเท้า และเครื่องประดับโลหะ:</strong> เช็ดฝ่าเท้าให้สะอาดและหมาดพอดี (ไม่เปียกโชกและไม่แห้งแตกระแหง)</li>
+          <li><strong>จัดท่ายืนให้ถูกต้อง:</strong> ยืนนิ่งตัวตรง ไม่ก้มมองจอขณะวัด แขนกางออกจากลำตัวประมาณ ๓๐–๔๕ องศา ไม่ให้ต้นขาเบียดกัน</li>
+        </ol>
+      </div>
+
+      <div class="warn-box">
+        <strong>ข้อห้ามเด็ดขาด (Contraindications):</strong> ห้ามใช้เครื่องวัด BIA กับผู้ที่ฝังเครื่องกระตุ้นไฟฟ้าหัวใจ (Pacemaker), ผู้มีอุปกรณ์ทางการแพทย์อิเล็กทรอนิกส์ในร่างกาย หรือสตรีมีครรภ์ (สำหรับกลุ่มนี้ให้ชั่งน้ำหนักและวัดส่วนสูงแบบปกติเท่านั้น)
+      </div>
+
+      <div class="page-num-footer">- ๓ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (หน้า ๒ : ขั้นตอนที่ ๑ บนเว็บจริง) ==================== -->
+    <section class="page-sheet">
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๒ ขั้นตอนที่ ๑ : การเข้าสู่เมนู Fitdays และการเลือกชื่อจากทะเบียนบุคคล</span>
+          <span class="tag-pill">Step 1</span>
+        </div>
+
+        <figure class="web-figure">
+          <img src="assets/fitdays-manual/fitdays_step1_form.png" alt="ภาพหน้าจอจริง ขั้นตอนที่ 1 หน้าเมนูองค์ประกอบร่างกาย Fitdays" />
+          <figcaption>ภาพที่ ๒.๒ หน้าจอการใช้งานจริง — เมนู "องค์ประกอบร่างกาย (Fitdays)" และแบบฟอร์มรับข้อมูล</figcaption>
+        </figure>
+
+        <ol>
+          <li>เข้าสู่เว็บไซต์ระบบงานพัฒนาการกีฬา และตรวจสอบว่าแถบด้านบนอยู่ในโหมด <strong>🔐 Admin หลังบ้าน</strong></li>
+          <li>คลิกเมนูด้านซ้าย <strong>⚖️ องค์ประกอบร่างกาย (Fitdays)</strong> หน้าจอจะแสดงหัวข้อ <em>"วิเคราะห์องค์ประกอบร่างกาย (Fitdays Body Composition)"</em> พร้อมแบบฟอร์มกรอกข้อมูล</li>
+          <li>คลิกที่ช่อง <strong>ชื่อ-สกุล (นักเรียน/บุคลากร)</strong> แล้วพิมพ์ชื่อบางส่วน ระบบ Autocomplete จะแสดงรายชื่อจากทั้ง<strong>ทะเบียนนักเรียน/นักกีฬา</strong> และ<strong>ทะเบียนบุคลากรสถานศึกษา</strong></li>
+          <li>เมื่อเลือกรายชื่อ ระบบจะดึงข้อมูล <strong>กลุ่มบุคคล</strong> (<code>นักกีฬา</code> / <code>นักเรียนทั่วไป</code> / <code>บุคลากร</code>), <strong>ระดับชั้น/ฝ่ายงาน</strong> และ<strong>ชนิดกีฬา</strong> ให้อัตโนมัติ ลดความผิดพลาดในการพิมพ์ซ้ำ</li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๔ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (หน้า ๓ : ขั้นตอนที่ ๒ บนเว็บจริง) ==================== -->
+    <section class="page-sheet">
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๓ ขั้นตอนที่ ๒ : การกรอกค่า ๘ ตัวชี้วัดและการคำนวณ BMI อัตโนมัติ</span>
+          <span class="tag-pill">Step 2</span>
+        </div>
+
+        <figure class="web-figure">
+          <img src="assets/fitdays-manual/fitdays_step2_filled.png" alt="ภาพหน้าจอจริง ขั้นตอนที่ 2 การกรอกข้อมูล Fitdays และคำนวณ BMI อัตโนมัติ" />
+          <figcaption>ภาพที่ ๒.๓ หน้าจอการใช้งานจริง — ตัวอย่างกรอกน้ำหนัก ๖๓.๐ กก. ส่วนสูง ๑๗๔ ซม. ระบบคำนวณ BMI ได้ ๒๐.๘ อัตโนมัติ</figcaption>
+        </figure>
+
+        <ol>
+          <li>ตรวจสอบ <strong>วันที่วัดผล</strong> และ <strong>เวลาที่วัดผล</strong> (ระบบตั้งค่าวัน–เวลาปัจจุบันให้โดยอัตโนมัติ หรือปรับแก้ย้อนหลังได้)</li>
+          <li>กรอกค่า <strong>น้ำหนัก (กก.)</strong> และ <strong>ส่วนสูง (ซม.)</strong> จากการตรวจวัดจริง — ระบบจะคำนวณค่า <strong>BMI</strong> ลงในช่องให้โดยอัตโนมัติทันที (หรือสามารถพิมพ์ค่า BMI ที่อ่านจากแอป Fitdays ทับได้)</li>
+          <li>กรอกค่าตัวชี้วัดที่อ่านได้จากหน้าจอเครื่อง/แอปพลิเคชัน Fitdays ให้ครบทุกช่อง ได้แก่ <strong>ไขมันในร่างกาย (%), มวลกล้ามเนื้อ (กก.), ไขมันช่องท้อง, น้ำในร่างกาย (%), BMR (kcal)</strong> และ <strong>อายุร่างกาย (ปี)</strong></li>
+          <li>ตรวจสอบความถูกต้องของตัวเลขอีกครั้ง แล้วกดปุ่มสีน้ำเงิน <strong>+ บันทึก Fitdays</strong> ข้อมูลจะถูกจัดเก็บเข้าสู่ฐานข้อมูล (และซิงค์ขึ้น Google Sheets อัตโนมัติหากใช้งานผ่าน Apps Script)</li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๕ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (หน้า ๔ : ขั้นตอนที่ ๓ ตาราง & ออกรายงาน) ==================== -->
+    <section class="page-sheet">
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๔ ขั้นตอนที่ ๓ : การตรวจตารางประวัติและการออกรายงานแยกนักเรียน–บุคลากร</span>
+          <span class="tag-pill">Step 3</span>
+        </div>
+
+        <figure class="web-figure compact">
+          <img src="assets/fitdays-manual/fitdays_step3_table.png" alt="ภาพหน้าจอจริง ตารางประวัติการวัด Fitdays พร้อมแบดจ์กลุ่มและ BMI" />
+          <figcaption>ภาพที่ ๒.๔ ตารางข้อมูล Fitdays แสดงป้ายกลุ่มบุคคล (นักกีฬา/บุคลากร), แบดจ์สี BMI และค่าองค์ประกอบร่างกายครบทุกช่อง</figcaption>
+        </figure>
+
+        <figure class="web-figure compact">
+          <img src="assets/fitdays-manual/fitdays_step4_report.png" alt="ภาพหน้าจอจริง ศูนย์ออกรายงานผลแสดงตาราง Fitdays แยกส่วนนักเรียนและบุคลากร" />
+          <figcaption>ภาพที่ ๒.๕ การออกรายงานใน "ศูนย์ออกรายงานผล" — แสดงค่าเฉลี่ย BMI และตาราง Fitdays แยกส่วนนักเรียนกับบุคลากรชัดเจน</figcaption>
+        </figure>
+
+        <ol>
+          <li>ในตารางประวัติ Fitdays ด้านล่างฟอร์ม ระบบแสดงป้ายแยกกลุ่มชัดเจน (<span style="color:#1e40af;font-weight:700">สีน้ำเงิน = นักกีฬา</span>, <span style="color:#92400e;font-weight:700">สีทอง = บุคลากร</span>) พร้อมแบดจ์สีค่า BMI (สีเขียว = ช่วงเหมาะสม ๑๘.๕–๒๓.๕, สีเหลือง = ควรติดตามดูแล) และปุ่ม <strong>แก้ไข / ลบ</strong> ด้านขวา</li>
+          <li>หากต้องการสรุปผลเฉพาะช่วงการแข่งขันหรือแยกสรุปรายงานบุคลากร ให้ไปที่เมนู <strong>📋 ศูนย์ออกรายงานผล (เลือกวัน-เวลา)</strong> ติ๊กเลือก <code>Fitdays</code> และเลือกโหมดแยกสรุป ๒ ส่วน เพื่อพิมพ์ A4 หรือส่งออก Excel/Word และส่งสรุปเข้าบันทึกข้อความประจำเดือนได้ทันที</li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๖ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ (ขึ้นหน้าใหม่ : เกณฑ์มาตรฐาน % Body Fat) ==================== -->
+    <section class="page-sheet" id="ch3">
+      <h1 class="doc-heading">บทที่ ๓<br/>เกณฑ์มาตรฐานการแปลผลองค์ประกอบร่างกาย (Fitdays) อย่างละเอียด</h1>
+
+      <p class="indent">
+        การแปลผลองค์ประกอบร่างกายของนักกีฬาโรงเรียนจำเป็นต้องพิจารณาแยกตามเพศ วัย และลักษณะเฉพาะของแต่ละชนิดกีฬา เนื่องจากกีฬาแต่ละประเภทมีความต้องการสัดส่วนไขมันและมวลกล้ามเนื้อแตกต่างกัน ดังรายละเอียดในตารางที่ ๓.๑ – ๓.๕
+      </p>
+
+      <div class="table-caption">ตารางที่ ๓.๑ เกณฑ์มาตรฐานร้อยละไขมันในร่างกาย (% Body Fat) แยกตาม ๖ ชนิดกีฬา เยาวชน และบุคลากร</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th style="width:26%">ชนิดกีฬา / กลุ่มเป้าหมาย</th>
+            <th style="width:20%">เพศชาย<br/>(ช่วงเหมาะสมสำหรับแข่ง)</th>
+            <th style="width:20%">เพศหญิง<br/>(ช่วงเหมาะสมสำหรับแข่ง)</th>
+            <th style="width:34%">จุดเน้นด้านองค์ประกอบร่างกาย</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>ฟุตบอล (Football)</strong></td>
+            <td class="col-vg">๘ – ๑๓%</td>
+            <td class="col-vg">๑๕ – ๒๑%</td>
+            <td class="left">เน้นกล้ามเนื้อช่วงล่างแข็งแรงและไขมันต่ำเพื่อวิ่งได้ครบ ๙๐ นาที</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>ฟุตซอล (Futsal)</strong></td>
+            <td class="col-vg">๘ – ๑๔%</td>
+            <td class="col-vg">๑๕ – ๒๑%</td>
+            <td class="left">เน้นความคล่องตัว สปีดต้นสูง และความทนทานแบบไม่ใช้ออกซิเจน</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>วอลเลย์บอล (Volleyball)</strong></td>
+            <td class="col-vg">๙ – ๑๔%</td>
+            <td class="col-vg">๑๖ – ๒๒%</td>
+            <td class="left">เน้นอัตราส่วนพลังกระโดดต่อน้ำหนักตัวและกล้ามเนื้อแกนกลาง</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>ปันจักสีลัต (Pencak Silat)</strong></td>
+            <td class="col-vg">๗ – ๑๒%</td>
+            <td class="col-vg">๑๔ – ๒๐%</td>
+            <td class="left">กีฬาแบ่งรุ่นน้ำหนัก เน้นมวลกล้ามเนื้อไร้ไขมัน (Lean Mass) สูงสุด</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>กรีฑา — วิ่ง/กระโดด (Athletics)</strong></td>
+            <td class="col-vg">๖ – ๑๒%</td>
+            <td class="col-vg">๑๓ – ๑๙%</td>
+            <td class="left">ลดไขมันส่วนเกินเพื่อให้แรงขับเคลื่อนต่อน้ำหนักตัวมีประสิทธิภาพสูงสุด</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>เซปักตะกร้อ (Sepak Takraw)</strong></td>
+            <td class="col-vg">๘ – ๑๓%</td>
+            <td class="col-vg">๑๕ – ๒๑%</td>
+            <td class="left">เน้นความยืดหยุ่น พลังขาในการฟาด/บล็อก และน้ำหนักตัวคล่องแคล่ว</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>นักเรียนทั่วไป (ม.๑–ม.๖)</strong></td>
+            <td class="col-g">๑๑ – ๒๐%</td>
+            <td class="col-g">๑๘ – ๒๖%</td>
+            <td class="left">ส่งเสริมการเจริญเติบโตสมวัย ป้องกันภาวะผอมหรืออ้วนเกินเกณฑ์</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>บุคลากรสถานศึกษา (๒๐–๕๙ ปี)</strong></td>
+            <td class="col-g">๑๒ – ๒๒%</td>
+            <td class="col-g">๒๐ – ๓๐%</td>
+            <td class="left">คงมวลกล้ามเนื้อ ป้องกันไขมันสะสมในช่องท้องและโรคไม่ติดต่อเรื้อรัง</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>ข้อควรระวังสำหรับนักกีฬาเยาวชน:</strong> ไม่ควรลดไขมันในร่างกายต่ำกว่าเกณฑ์ปลอดภัย (<strong>ชาย &lt; ๕–๖%</strong>, <strong>หญิง &lt; ๑๒%</strong>) เพราะจะส่งผลกระทบต่อฮอร์โมน การเจริญเติบโต ภูมิคุ้มกัน และเพิ่มความเสี่ยงภาวะกระดูกล้า (Stress Fracture)
+      </div>
+
+      <div class="page-num-footer">- ๗ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ (หน้า ๒ : Visceral Fat, Water, Muscle/BMR) ==================== -->
+    <section class="page-sheet">
+      <div class="table-caption">ตารางที่ ๓.๒ เกณฑ์มาตรฐานระดับไขมันในช่องท้อง (Visceral Fat Index)</div>
+      <table class="norm-table">
+        <thead>
+          <tr><th style="width:22%">ระดับดัชนี</th><th style="width:24%">การแปลผล</th><th style="width:54%">คำแนะนำด้านสุขภาพและการฝึกซ้อม</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-vg">ระดับ ๑ – ๙</td><td class="col-vg">ปกติ (เหมาะสม)</td><td class="left">ไขมันในช่องท้องอยู่ในเกณฑ์ปลอดภัย (นักกีฬาเยาวชนมักอยู่ที่ระดับ ๑ – ๔)</td></tr>
+          <tr><td class="col-f">ระดับ ๑๐ – ๑๔</td><td class="col-f">สูงกว่าปกติ (เฝ้าระวัง)</td><td class="left">เพิ่มการออกกำลังกายแบบแอโรบิก คุมน้ำตาล–ของทอดตามหลัก ๖:๖:๑</td></tr>
+          <tr><td class="col-vl">ระดับ ๑๕ ขึ้นไป</td><td class="col-vl">สูงมาก (เสี่ยงโรคเรื้อรัง)</td><td class="left">ควรตรวจสุขภาพประจำปี ปรับอาหารตามหลัก ๒:๑:๑ และออกกำลังกายสม่ำเสมอ</td></tr>
+        </tbody>
+      </table>
+
+      <div class="table-caption">ตารางที่ ๓.๓ เกณฑ์มาตรฐานร้อยละปริมาณน้ำในร่างกาย (% Body Water)</div>
+      <table class="norm-table">
+        <thead>
+          <tr><th>เพศ / กลุ่ม</th><th>ต่ำ (เสี่ยงขาดน้ำ)</th><th>ปกติเหมาะสม</th><th>ดีมาก (นักกีฬากล้ามเนื้อสูง)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="left"><strong>เพศชาย</strong></td><td class="col-vl">&lt; ๕๕.๐%</td><td class="col-g">๕๕.๐ – ๖๕.๐%</td><td class="col-vg">&gt; ๖๕.๐%</td></tr>
+          <tr><td class="left"><strong>เพศหญิง</strong></td><td class="col-vl">&lt; ๕๐.๐%</td><td class="col-g">๕๐.๐ – ๖๐.๐%</td><td class="col-vg">&gt; ๖๐.๐%</td></tr>
+        </tbody>
+      </table>
+
+      <div class="table-caption">ตารางที่ ๓.๔ เกณฑ์อ้างอิงมวลกล้ามเนื้อ (Muscle Mass), BMR และอายุร่างกาย (Body Age)</div>
+      <table class="norm-table">
+        <thead>
+          <tr><th style="width:24%">ตัวชี้วัด</th><th style="width:32%">เกณฑ์ที่พึงประสงค์สำหรับนักกีฬา</th><th style="width:44%">วิธีอ่านผลเพื่อติดตามพัฒนาการ</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>มวลกล้ามเนื้อ (Muscle Mass)</strong></td>
+            <td>ชาย ≥ ๗๕–๘๒% ของน้ำหนักตัว<br/>หญิง ≥ ๖๘–๗๕% ของน้ำหนักตัว</td>
+            <td class="left">เปรียบเทียบค่าตัวเลข (กก.) ของคนเดิมทุก ๔–๘ สัปดาห์ ควรคงที่หรือเพิ่มขึ้นในช่วงเสริมสร้างพละกำลัง</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>อัตราเผาผลาญ (BMR)</strong></td>
+            <td>ชายวัยรุ่น ~๑,๕๐๐–๑,๘๕๐ kcal<br/>หญิงวัยรุ่น ~๑,๒๕๐–๑,๕๐๐ kcal</td>
+            <td class="left">ยิ่งมวลกล้ามเนื้อมาก ค่า BMR ยิ่งสูง นำไปคูณระดับกิจกรรม (๑.๕–๑.๘) เพื่อวางแผนแคลอรีต่อวัน</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>อายุร่างกาย (Body Age)</strong></td>
+            <td class="col-vg">น้อยกว่า หรือ เท่ากับ อายุจริง</td>
+            <td class="left">หากอายุร่างกายสูงกว่าอายุจริง แสดงว่ามีไขมันสะสมสูงหรือมวลกล้ามเนื้อน้อยกว่าเกณฑ์วัย</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-num-footer">- ๘ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ (หน้า ๓ : แนวทางปรับแผนฝึกซ้อมตามผล Fitdays) ==================== -->
+    <section class="page-sheet">
+      <div class="table-caption">ตารางที่ ๓.๕ แนวทางการปรับโปรแกรมฝึกซ้อมและโภชนาการตามรูปแบบผลการตรวจ Fitdays</div>
+      <table class="norm-table">
+        <thead>
+          <tr><th style="width:26%">ลักษณะผลตรวจ Fitdays</th><th style="width:37%">แนวทางปรับโปรแกรมฝึกซ้อม</th><th style="width:37%">แนวทางปรับโภชนาการ (กรมอนามัย)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>๑. BMI สูง แต่ % ไขมันต่ำและกล้ามเนื้อสูง</strong><br/>(หุ่นนักกีฬาแข็งแรง)</td>
+            <td class="left">ถือว่าเหมาะสม ไม่ต้องลดน้ำหนัก เน้นรักษาความยืดหยุ่นและความเร็วควบคู่แรงระเบิด</td>
+            <td class="left">รับประทานอาหารครบ ๓ มื้อหลัก + มื้อว่างหลังซ้อม รักษาระดับโปรตีน ๑.๔–๑.๖ ก./กก./วัน</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๒. % ไขมันสูง และไขมันช่องท้องเริ่มสูง</strong></td>
+            <td class="left">เพิ่มการฝึกแอโรบิกโซน ๒ (๓๐–๔๕ นาที) ๓–๔ วัน/สัปดาห์ ร่วมกับเวทเทรนนิ่งเพื่อคงกล้ามเนื้อ</td>
+            <td class="left">คุมจานอาหารสุขภาพ ๒:๑:๑ อย่างเคร่งครัด ลดของทอด น้ำหวาน และอาหารแปรรูปตามหลัก ๖:๖:๑</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๓. น้ำหนักต่ำกว่าเกณฑ์ และมวลกล้ามเนื้อน้อย</strong></td>
+            <td class="left">จัดโปรแกรมฝึกแรงต้าน (Resistance Training) ๒–๓ วัน/สัปดาห์ เพิ่มน้ำหนักต้านแบบค่อยเป็นค่อยไป</td>
+            <td class="left">เพิ่มพลังงานจากข้าวกล้อง + โปรตีนคุณภาพ (อกไก่ ไข่ ปลา นมจืด) เพิ่มมื้อว่างหลังซ้อมทุกวัน</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๔. ร้อยละน้ำในร่างกายต่ำกว่าเกณฑ์</strong><br/>(ชาย &lt; ๕๕% / หญิง &lt; ๕๐%)</td>
+            <td class="left">จัดช่วงพักดื่มน้ำทุก ๑๕–๒๐ นาทีระหว่างซ้อม และชั่งน้ำหนักก่อน–หลังซ้อมเพื่อประเมินเหงื่อที่เสียไป</td>
+            <td class="left">ดื่มน้ำสะอาดให้ได้ ๒.๒–๓.๐ ลิตร/วัน สังเกตสีปัสสาวะให้เป็นสีเหลืองอ่อนใสอยู่เสมอ</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>รอบการติดตามผลที่แนะนำสำหรับโรงเรียนอบจ.สงขลาพิทยานุสรณ์:</strong>
+        <ul style="margin-bottom:0">
+          <li><strong>นักกีฬาช่วงเก็บตัวแข่งขัน:</strong> ตรวจวัด Fitdays ทุก <strong>๒–๔ สัปดาห์</strong> เพื่อติดตามมวลกล้ามเนื้อและควบคุมรุ่นน้ำหนักอย่างปลอดภัย</li>
+          <li><strong>นักเรียนทั่วไปและบุคลากรสถานศึกษา:</strong> ตรวจวัดภาคเรียนละ <strong>๒ ครั้ง</strong> (ต้นภาคเรียนและปลายภาคเรียน) เพื่อเปรียบเทียบพัฒนาการในรายงานประจำภาคเรียน</li>
+        </ul>
+      </div>
+
+      <div class="page-num-footer">- ๙ -</div>
+    </section>
+
+    <!-- ==================== บรรณานุกรม (ขึ้นหน้าใหม่ชัดเจน) ==================== -->
+    <section class="page-sheet" id="bib">
+      <h1 class="doc-heading">บรรณานุกรม</h1>
+
+      <div class="bib-item">
+        กรมพลศึกษา กระทรวงการท่องเที่ยวและกีฬา. (๒๕๖๒). <em>คู่มือแบบทดสอบและเกณฑ์มาตรฐานสมรรถภาพทางกายของเด็ก เยาวชน และประชาชนไทย</em>. กรุงเทพฯ: สำนักวิทยาศาสตร์การกีฬา กรมพลศึกษา.
+      </div>
+      <div class="bib-item">
+        กรมอนามัย กระทรวงสาธารณสุข. (๒๕๖๓). <em>ปริมาณสารอาหารอ้างอิงที่ควรได้รับประจำวันสำหรับคนไทย พ.ศ. ๒๕๖๓ (Dietary Reference Intake for Thais 2020)</em>. กรุงเทพฯ: สำนักโภชนาการ กรมอนามัย.
+      </div>
+      <div class="bib-item">
+        ชูศักดิ์ เวชแพศย์ และกันยา ปาละวิวัธน์. (๒๕๕๘). <em>สรีรวิทยาของการออกกำลังกาย</em> (พิมพ์ครั้งที่ ๖). กรุงเทพฯ: สำนักพิมพ์แห่งจุฬาลงกรณ์มหาวิทยาลัย.
+      </div>
+      <div class="bib-item">
+        American College of Sports Medicine (ACSM). (2021). <em>ACSM's Guidelines for Exercise Testing and Prescription</em> (11th ed.). Philadelphia: Wolters Kluwer.
+      </div>
+      <div class="bib-item">
+        Haff, G. G., & Triplett, N. T. (Eds.). (2016). <em>Essentials of Strength Training and Conditioning</em> (4th ed.). National Strength and Conditioning Association (NSCA). Champaign, IL: Human Kinetics.
+      </div>
+      <div class="bib-item">
+        Kyle, U. G., Bosaeus, I., De Lorenzo, A. D., Deurenberg, P., Elia, M., Gómez, J. M., et al. (2004). Bioelectrical impedance analysis—Part II: Utilization in clinical practice. <em>Clinical Nutrition</em>, 23(6), 1430–1453.
+      </div>
+      <div class="bib-item">
+        World Health Organization (WHO) Regional Office for the Western Pacific. (2000). <em>The Asia-Pacific Perspective: Redefining Obesity and Its Treatment</em>. Sydney: Health Communications Australia.
+      </div>
+
+      <div class="page-num-footer">- ๑๐ -</div>
+    </section>
+
+    <!-- ==================== ภาคผนวก : แบบบันทึกผลการตรวจวัด Fitdays (A4 แนวนอน / LANDSCAPE) ==================== -->
+    <section class="page-sheet landscape-sheet" id="appendix">
+      <div style="text-align:center" class="no-print"><span class="landscape-badge">📐 หน้ากระดาษ A4 แนวนอน (Landscape ๒๙๗ × ๒๑๐ มม.) — สำหรับบันทึกผลการตรวจวัด Fitdays ครบทั้ง ๘ ตัวชี้วัด</span></div>
+      <h1 class="doc-heading" style="margin-bottom:8pt">ภาคผนวก : แบบบันทึกผลการตรวจวัดองค์ประกอบร่างกายภาคสนาม (Fitdays Body Composition)</h1>
+
+      <p style="font-size:15pt;margin-bottom:7pt">
+        <strong>งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ โรงเรียนอบจ.สงขลาพิทยานุสรณ์</strong> &nbsp;&nbsp;
+        กลุ่ม/ชนิดกีฬา: ................................................ &nbsp;&nbsp;
+        วันที่วัดผล: ....... / ................... / ๒๕๖๙ &nbsp;&nbsp;
+        เวลา: ................. น.
+      </p>
+
+      <table class="norm-table field-sheet">
+        <thead>
+          <tr>
+            <th style="width:4%">ที่</th>
+            <th style="width:27%">ชื่อ – นามสกุล</th>
+            <th style="width:7%">ชั้น / ฝ่าย</th>
+            <th style="width:6%">น้ำหนัก<br/>(กก.)</th>
+            <th style="width:6%">ส่วนสูง<br/>(ซม.)</th>
+            <th style="width:6%">BMI</th>
+            <th style="width:7%">ไขมัน<br/>(%)</th>
+            <th style="width:8%">กล้ามเนื้อ<br/>(กก.)</th>
+            <th style="width:7%">ไขมัน<br/>ช่องท้อง</th>
+            <th style="width:7%">น้ำในกาย<br/>(%)</th>
+            <th style="width:8%">BMR<br/>(kcal)</th>
+            <th style="width:7%">อายุ<br/>ร่างกาย</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>๑</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๒</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๓</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๔</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๕</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๖</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๗</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๘</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๙</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๑๐</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๑๑</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>๑๒</td><td class="left"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:12pt;text-align:center;font-size:15pt">
+        <div>
+          <div style="height:22pt"></div>
+          <div>ลงชื่อ ............................................................ ผู้ตรวจวัดองค์ประกอบร่างกาย</div>
+          <div>(นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์)</div>
+          <div>ผู้ช่วยนักพัฒนาการกีฬา</div>
+        </div>
+        <div>
+          <div style="height:22pt"></div>
+          <div>ลงชื่อ ............................................................ ผู้ฝึกสอน / ผู้รับรอง</div>
+          <div>(...........................................................)</div>
+          <div>ตำแหน่ง ............................................................</div>
+        </div>
+      </div>
+
+      <div class="page-num-footer">- ๑๑ -</div>
+    </section>
+
+  </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const customLogo = localStorage.getItem('skp_custom_logo');
+        if (customLogo) {
+          const slot = document.getElementById('coverLogoSlot');
+          if (slot) slot.innerHTML = `<img src="${customLogo}" style="width:100%;height:100%;object-fit:contain;border-radius:50%" alt="ตราโรงเรียน" />`;
+        }
+      } catch (e) {}
+    });
+
+    function imgToDataUri(imgEl) {
+      return new Promise(resolve => {
+        try {
+          if (!imgEl || !imgEl.complete || imgEl.naturalWidth === 0) return resolve(imgEl?.src || '');
+          const c = document.createElement('canvas');
+          const maxW = 760;
+          const scale = imgEl.naturalWidth > maxW ? maxW / imgEl.naturalWidth : 1;
+          c.width = Math.round(imgEl.naturalWidth * scale);
+          c.height = Math.round(imgEl.naturalHeight * scale);
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(imgEl, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', 0.86));
+        } catch (e) {
+          resolve(imgEl?.src || '');
+        }
+      });
+    }
+
+    async function exportFitdaysManualToWord() {
+      const clone = document.getElementById('fitdaysManualDoc').cloneNode(true);
+      const origImgs = document.querySelectorAll('#fitdaysManualDoc img');
+      const cloneImgs = clone.querySelectorAll('img');
+      for (let i = 0; i < origImgs.length; i++) {
+        const uri = await imgToDataUri(origImgs[i]);
+        if (cloneImgs[i] && uri) {
+          cloneImgs[i].src = uri;
+          cloneImgs[i].setAttribute('width', '520');
+        }
+      }
+      clone.querySelectorAll('.no-print, .page-num-footer').forEach(el => el.remove());
+
+      const landscapeEl = clone.querySelector('.landscape-sheet');
+      const landscapeHtml = landscapeEl ? landscapeEl.outerHTML : '';
+      if (landscapeEl) landscapeEl.remove();
+      const portraitHtml = clone.innerHTML;
+
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>คู่มือองค์ประกอบร่างกาย_Fitdays_นางสาวนัฏฐากานต์</title>
+          <style>
+            @page WordSection1 {
+              size: 21.0cm 29.7cm;
+              margin: 1.5cm 2.0cm 2.0cm 3.0cm;
+              mso-header-margin: 1.0cm;
+              mso-footer-margin: 1.0cm;
+            }
+            @page WordSection2 {
+              size: 29.7cm 21.0cm;
+              mso-page-orientation: landscape;
+              margin: 1.5cm 2.0cm 2.0cm 3.0cm;
+              mso-header-margin: 1.0cm;
+              mso-footer-margin: 1.0cm;
+            }
+            div.WordSection1 { page: WordSection1; }
+            div.WordSection2 { page: WordSection2; }
+            body { font-family: "TH Sarabun New", "TH SarabunPSK", "Sarabun", sans-serif; font-size: 16pt; line-height: 1.38; color: #000; }
+            .page-sheet { page-break-before: always; page-break-after: always; }
+            .page-sheet:first-child { page-break-before: auto; }
+            .cover-page { text-align: center; }
+            .cover-title { font-size: 24.5pt; font-weight: bold; color: #0f2557; }
+            .cover-subtitle { font-size: 18pt; font-weight: bold; color: #0284c7; }
+            .cover-author-box { border: 1pt solid #94a3b8; padding: 10pt; margin: 14pt 0; }
+            h1.doc-heading { text-align: center; font-size: 22pt; font-weight: bold; color: #0f2557; border-bottom: 1.5pt solid #1e3a8a; }
+            h2.sec-heading { font-size: 17.5pt; font-weight: bold; color: #1e3a8a; }
+            p.indent { text-indent: 2.5cm; text-align: justify; }
+            .web-figure { text-align: center; margin: 6pt 0; border: 0.75pt solid #94a3b8; padding: 6pt; }
+            table.norm-table { width: 100%; border-collapse: collapse; font-size: 13.5pt; margin-bottom: 10pt; }
+            table.norm-table th, table.norm-table td { border: 0.75pt solid #334155; padding: 3pt 4pt; text-align: center; }
+            table.norm-table th { background: #1e3a8a; color: #fff; font-weight: bold; }
+            .col-vg { background: #dcfce7; font-weight: bold; }
+            .col-g  { background: #dbeafe; }
+            .col-f  { background: #fef9c3; }
+            .col-vl { background: #fee2e2; }
+            .bib-item { margin-left: 1.5cm; text-indent: -1.5cm; margin-bottom: 6pt; }
+            .sign-right { margin-left: 8cm; text-align: center; margin-top: 20pt; }
+          </style>
+        </head>
+        <body>
+          <div class="WordSection1">${portraitHtml}</div>
+          <br clear="all" style="page-break-before:always;mso-break-type:section-break" />
+          <div class="WordSection2">${landscapeHtml}</div>
+        </body>
+        </html>
+      `;
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'คู่มือองค์ประกอบร่างกาย_Fitdays_นางสาวนัฏฐากานต์_ทิพย์สุราษฎร์.doc';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  </script>
+</body>
+</html>

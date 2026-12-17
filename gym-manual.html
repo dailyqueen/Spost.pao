@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือการบริหารจัดการห้องออกกำลังกายและการบำรุงรักษาอุปกรณ์เชิงป้องกัน (Gym & PM) | นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #0f2557;
+      --accent: #059669;
+      --gold: #d97706;
+      --slate: #334155;
+      --bg: #e2e8f0;
+      --text: #111827;
+      --border: #94a3b8;
+      --sarabun: 'TH Sarabun New', 'TH SarabunPSK', 'Sarabun', sans-serif;
+    }
+
+    * { box-sizing: border-box; font-family: var(--sarabun); }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sarabun);
+      font-size: 16pt;
+      line-height: 1.4;
+    }
+
+    /* Floating Toolbar (No-Print) */
+    .manual-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #0b1b3d 0%, #b45309 100%);
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+    }
+
+    .manual-toolbar-title { font-size: 16pt; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .manual-toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .tbtn, .tbtn-select {
+      font-family: var(--sarabun);
+      font-size: 14pt;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .tbtn-back { background: rgba(255,255,255,0.16); color: #fff; }
+    .tbtn-back:hover { background: rgba(255,255,255,0.26); }
+    .tbtn-select { background: rgba(255,255,255,0.95); color: #0f172a; padding: 6px 10px; }
+    .tbtn-word { background: #0284c7; color: #fff; }
+    .tbtn-word:hover { background: #0369a1; }
+    .tbtn-print { background: #059669; color: #fff; }
+    .tbtn-print:hover { background: #047857; }
+
+    .quick-toc-bar {
+      background: #fff;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      font-size: 13.5pt;
+    }
+    .quick-toc-bar a {
+      color: var(--primary);
+      text-decoration: none;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: #eff6ff;
+      font-weight: 700;
+    }
+    .quick-toc-bar a:hover { background: var(--primary); color: #fff; }
+
+    .book-wrap {
+      margin: 22px auto 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      padding: 0 16px;
+    }
+
+    /* A4 Portrait Sheet */
+    .page-sheet {
+      background: #fff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 1.5cm 2cm 2cm 3cm; /* ซ้าย 3 ซม., ขวา 2 ซม., บน 1.5 ซม., ล่าง 2 ซม. */
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+      position: relative;
+      page-break-before: always;
+      break-before: page;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page-sheet:first-child { page-break-before: auto; break-before: auto; }
+    .page-sheet:last-child { page-break-after: auto; break-after: auto; }
+
+    /* A4 Landscape Sheet */
+    .page-sheet.landscape-sheet {
+      page: landscape_page;
+      width: 297mm;
+      min-height: 210mm;
+      padding: 1.5cm 2cm 2cm 3cm;
+    }
+
+    /* ================= COVER PAGE ================= */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-top: 10px solid var(--primary);
+      border-bottom: 10px solid var(--gold);
+    }
+
+    .cover-frame {
+      border: 2pt double var(--primary);
+      padding: 14mm 10mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-logo { width: 40mm; height: 40mm; margin: 2mm auto 6mm; }
+
+    .cover-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 4pt 18pt;
+      border-radius: 999px;
+      font-size: 16pt;
+      font-weight: 700;
+      margin-bottom: 10pt;
+    }
+
+    .cover-title {
+      font-size: 24pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.3;
+      margin: 6pt 0 8pt;
+    }
+
+    .cover-subtitle {
+      font-size: 17.5pt;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 0 0 10pt;
+    }
+
+    .cover-desc { font-size: 16pt; color: #334155; max-width: 142mm; margin: 0 auto; }
+
+    .cover-divider {
+      width: 90mm;
+      height: 2.5pt;
+      background: linear-gradient(90deg, var(--primary), var(--gold), var(--accent));
+      margin: 12pt auto;
+      border-radius: 999px;
+    }
+
+    .cover-author-box {
+      margin-top: 10pt;
+      padding: 10pt 18pt;
+      border: 1pt solid #cbd5e1;
+      border-radius: 8pt;
+      background: #ffffff;
+      width: 100%;
+    }
+    .cover-author-box .by-label { font-size: 15.5pt; color: #475569; }
+    .cover-author-box .author-name { font-size: 21pt; font-weight: 700; color: var(--primary-dark); margin: 2pt 0; }
+    .cover-author-box .author-role { font-size: 16.5pt; font-weight: 700; color: #059669; }
+
+    .cover-footer { margin-top: 12pt; font-size: 16.5pt; font-weight: 700; color: #0f172a; line-height: 1.42; }
+
+    /* ================= TYPOGRAPHY ================= */
+    h1.doc-heading {
+      text-align: center;
+      font-size: 22pt;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0 0 11pt;
+      padding-bottom: 4pt;
+      border-bottom: 1.5pt solid var(--primary);
+    }
+    h2.sec-heading { font-size: 18pt; font-weight: 700; color: var(--primary); margin: 11pt 0 5pt; page-break-after: avoid; }
+    p { margin: 0 0 6pt; text-align: justify; }
+    p.indent { text-indent: 2.5cm; }
+    ul, ol { margin: 3pt 0 7pt; padding-left: 1.15cm; }
+    li { margin-bottom: 2.5pt; text-align: justify; }
+
+    .toc-row { display: flex; align-items: baseline; margin-bottom: 4.5pt; font-size: 16pt; }
+    .toc-row.toc-main { font-weight: 700; margin-top: 5pt; }
+    .toc-row.toc-sub { padding-left: 11mm; font-weight: 400; }
+    .toc-dots { flex: 1; border-bottom: 1pt dotted #64748b; margin: 0 6pt; }
+
+    .info-box {
+      border: 1pt solid #fcd34d;
+      border-left: 4pt solid var(--gold);
+      background: #fffbeb;
+      padding: 7pt 11pt;
+      border-radius: 4pt;
+      margin: 7pt 0 9pt;
+      page-break-inside: avoid;
+    }
+    .warn-box {
+      border: 1pt solid #fca5a5;
+      border-left: 4pt solid #dc2626;
+      background: #fef2f2;
+      padding: 7pt 11pt;
+      border-radius: 4pt;
+      margin: 7pt 0 9pt;
+      page-break-inside: avoid;
+    }
+
+    .step-card {
+      border: 0.75pt solid #cbd5e1;
+      border-radius: 6pt;
+      padding: 8pt 11pt;
+      margin-bottom: 10pt;
+      page-break-inside: avoid;
+    }
+    .step-card-header {
+      background: #f1f5f9;
+      margin: -8pt -11pt 7pt;
+      padding: 5.5pt 11pt;
+      border-bottom: 0.75pt solid #cbd5e1;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 16.5pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tag-pill { font-size: 13pt; background: var(--gold); color: #fff; padding: 1pt 9pt; border-radius: 999px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+
+    .web-figure {
+      margin: 7pt auto 8pt;
+      padding: 6pt;
+      border: 1pt solid #94a3b8;
+      border-radius: 6pt;
+      background: #f8fafc;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .web-figure img {
+      width: 100%;
+      max-height: 98mm;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+      border: 0.5pt solid #cbd5e1;
+      border-radius: 4pt;
+      background: #fff;
+    }
+    .web-figure.diagram img { width: auto; max-width: 100%; max-height: 66mm; border: none; }
+    .web-figure figcaption { margin-top: 5pt; font-size: 14pt; font-weight: 700; color: #1e3a8a; }
+
+    .table-caption { font-weight: 700; margin: 8pt 0 4pt; color: var(--primary-dark); font-size: 15.5pt; page-break-after: avoid; }
+
+    table.norm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8pt;
+      margin-bottom: 10pt;
+      page-break-inside: avoid;
+    }
+    table.norm-table th, table.norm-table td { border: 0.75pt solid #334155; padding: 3.5pt 5pt; text-align: center; vertical-align: middle; }
+    table.norm-table th { background: #1e3a8a; color: #fff; font-weight: 700; }
+    table.norm-table tbody tr:nth-child(even) { background: #f8fafc; }
+    table.norm-table td.left { text-align: left; }
+
+    .col-vg { background: #dcfce7 !important; font-weight: 700; color: #14532d; }
+    .col-g  { background: #dbeafe !important; color: #1e3a8a; }
+    .col-f  { background: #fef9c3 !important; color: #713f12; }
+    .col-vl { background: #fee2e2 !important; font-weight: 700; color: #7f1d1d; }
+
+    .bib-item { padding-left: 1.5cm; text-indent: -1.5cm; margin-bottom: 7pt; text-align: justify; }
+    .sign-right { margin-top: 22pt; margin-left: 48%; text-align: center; }
+
+    .page-num-footer {
+      position: absolute;
+      bottom: 8mm;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 13.5pt;
+      color: #475569;
+    }
+
+    table.field-sheet { font-size: 13pt; table-layout: fixed; }
+    table.field-sheet td { height: 21pt; }
+
+    .landscape-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 999px;
+      font-size: 12.5pt;
+      font-weight: 700;
+      padding: 1pt 10pt;
+      margin-bottom: 6pt;
+    }
+
+    @media (max-width: 1160px) { .page-sheet.landscape-sheet { width: 100%; min-height: auto; overflow-x: auto; } }
+    @media (max-width: 860px) {
+      .book-wrap { margin: 10px; padding: 0 8px; }
+      .page-sheet { width: 100%; min-height: auto; padding: 18px; }
+      table.norm-table { font-size: 12pt; }
+    }
+
+    @page { size: A4 portrait; margin: 1.5cm 2cm 2cm 3cm; }
+    @page landscape_page { size: A4 landscape; margin: 1.5cm 2cm 2cm 3cm; }
+
+    @media print {
+      body { background: #fff !important; }
+      .manual-toolbar, .quick-toc-bar, .no-print { display: none !important; }
+      .book-wrap { margin: 0 !important; padding: 0 !important; gap: 0 !important; display: block !important; }
+      .page-sheet, .page-sheet.landscape-sheet {
+        width: auto !important; min-height: auto !important; padding: 0 !important;
+        box-shadow: none !important; margin: 0 !important;
+      }
+      .cover-page { min-height: 260mm !important; }
+      .page-num-footer { display: none !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- School Emblem SVG (TH Sarabun) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="skp-logo" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#1e3a8a" stroke-width="5"/>
+        <circle cx="100" cy="100" r="64" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
+        <path id="topArcG" d="M 24,100 A 76,76 0 1,1 176,100" fill="none"/>
+        <path id="botArcG" d="M 22,102 A 78,78 0 0,0 178,102" fill="none"/>
+        <text font-size="14" font-weight="700" fill="#1e3a8a" font-family="TH Sarabun New, TH SarabunPSK, Sarabun, sans-serif">
+          <textPath href="#topArcG" startOffset="50%" text-anchor="middle">โรงเรียนอบจ.สงขลาพิทยานุสรณ์</textPath>
+        </text>
+        <text font-size="13" font-weight="700" fill="#1e3a8a" font-family="TH Sarabun New, TH SarabunPSK, Sarabun, sans-serif">
+          <textPath href="#botArcG" startOffset="50%" text-anchor="middle">องค์การบริหารส่วนจังหวัดสงขลา</textPath>
+        </text>
+        <circle cx="20" cy="100" r="4" fill="#1e3a8a"/>
+        <circle cx="180" cy="100" r="4" fill="#1e3a8a"/>
+        <path d="M 55,122 C 42,100 44,75 56,58 C 52,78 55,100 62,118 Z" fill="#059669"/>
+        <path d="M 145,122 C 158,100 156,75 144,58 C 148,78 145,100 138,118 Z" fill="#059669"/>
+        <path d="M 65,86 L 100,56 L 135,86" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 76,86 L 100,66 L 124,86" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="100" cy="96" rx="18" ry="8" fill="#f59e0b"/>
+        <path d="M 80,104 Q 100,114 120,104 L 112,116 L 88,116 Z" fill="#d97706"/>
+        <rect x="91" y="116" width="18" height="5" rx="2" fill="#b45309"/>
+        <path d="M 72,128 Q 86,124 100,128 T 128,128" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 78,136 Q 90,132 100,136 T 122,136" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 85,144 Q 93,141 100,144 T 115,144" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Toolbar -->
+  <div class="manual-toolbar">
+    <div class="manual-toolbar-title">
+      <span>🏋️ คู่มือการบริหารจัดการห้องออกกำลังกายและบำรุงรักษาอุปกรณ์ (Gym &amp; PM) — โรงเรียนอบจ.สงขลาพิทยานุสรณ์</span>
+    </div>
+    <div class="manual-toolbar-actions">
+      <a href="index.html" class="tbtn tbtn-back">← กลับหน้าหลักระบบ</a>
+      <select class="tbtn-select" onchange="if(this.value) location.href=this.value" aria-label="สลับคู่มือวิชาการทั้ง ๖ หมวด">
+        <option value="">📚 สลับดูคู่มือทั้ง ๖ หมวด...</option>
+        <option value="manual.html">📘 ๑. คู่มือสมรรถภาพทางกาย (DPE)</option>
+        <option value="fitdays-manual.html">📙 ๒. คู่มือองค์ประกอบร่างกาย (Fitdays)</option>
+        <option value="nutrition-manual.html">📗 ๓. คู่มือโภชนาการนักกีฬา (กรมอนามัย)</option>
+        <option value="psychology-manual.html">💜 ๔. คู่มือจิตวิทยาการกีฬา &amp; RPE</option>
+        <option value="injury-manual.html">❤️ ๕. คู่มือการบาดเจ็บ &amp; ฟื้นฟู (RTP)</option>
+        <option value="gym-manual.html" selected>🏋️ ๖. คู่มือห้องออกกำลังกาย &amp; PM</option>
+      </select>
+      <button type="button" class="tbtn tbtn-word" onclick="exportGymManualToWord()">📝 ส่งออก Word (.doc)</button>
+      <button type="button" class="tbtn tbtn-print" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF (A4)</button>
+    </div>
+  </div>
+
+  <!-- Quick Jump Nav -->
+  <nav class="quick-toc-bar">
+    <a href="#cover">หน้าปก</a>
+    <a href="#preface">คำนำ</a>
+    <a href="#toc">สารบัญ</a>
+    <a href="#ch1">บทที่ ๑ กฎความปลอดภัย &amp; หลัก PM</a>
+    <a href="#ch2">บทที่ ๒ ขั้นตอนบันทึกบนเว็บจริง</a>
+    <a href="#ch3">บทที่ ๓ ตารางตรวจเช็ก PM &amp; เกณฑ์สถานะ</a>
+    <a href="#bib">บรรณานุกรม</a>
+    <a href="#appendix">ภาคผนวก (แบบบันทึกแนวนอน A4)</a>
+  </nav>
+
+  <main class="book-wrap" id="gymManualDoc">
+
+    <!-- ==================== หน้าปก ==================== -->
+    <section class="page-sheet cover-page" id="cover">
+      <div class="cover-frame">
+        <div>
+          <div class="cover-logo" id="coverLogoSlot">
+            <svg width="100%" height="100%"><use href="#skp-logo"/></svg>
+          </div>
+          <div class="cover-badge">เอกสารวิชาการงานพัฒนาการกีฬา (ฝ่ายกีฬา)</div>
+          <div class="cover-title">คู่มือการบริหารจัดการห้องออกกำลังกาย<br/>และการบำรุงรักษาอุปกรณ์เชิงป้องกัน (Gym &amp; PM)</div>
+          <div class="cover-subtitle">มาตรฐานความปลอดภัย การบันทึกสถิติผู้เข้าใช้ และแผนบำรุงรักษาอุปกรณ์ (Preventive Maintenance)</div>
+          <div class="cover-divider"></div>
+          <div class="cover-desc">
+            สำหรับนักกีฬาโรงเรียน ๖ ชนิดกีฬา นักเรียนระดับชั้นมัธยมศึกษาปีที่ ๑ – ๖<br/>
+            และบุคลากรในสถานศึกษา โรงเรียนอบจ.สงขลาพิทยานุสรณ์<br/>
+            (พร้อมภาพหน้าจอประกอบขั้นตอนการบันทึกและเชื่อมโยงบันทึกข้อความขอซ่อมบำรุงจากเว็บไซต์จริง)
+          </div>
+        </div>
+
+        <div style="width:100%">
+          <div class="cover-author-box">
+            <div class="by-label">จัดทำโดย</div>
+            <div class="author-name">นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</div>
+            <div class="author-role">ผู้ช่วยนักพัฒนาการกีฬา</div>
+          </div>
+
+          <div class="cover-footer">
+            งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ<br/>
+            โรงเรียนอบจ.สงขลาพิทยานุสรณ์ สังกัดองค์การบริหารส่วนจังหวัดสงขลา<br/>
+            ปีการศึกษา ๒๕๖๙
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== คำนำ ==================== -->
+    <section class="page-sheet" id="preface">
+      <h1 class="doc-heading">คำนำ</h1>
+      <p class="indent">
+        ห้องออกกำลังกาย (Fitness Center) ของโรงเรียนเป็นศูนย์กลางสำคัญในการพัฒนาความแข็งแรงของกล้ามเนื้อ พลังระเบิด และความทนทานของนักกีฬา ๖ ชนิดกีฬา รวมถึงเป็นพื้นที่ส่งเสริมสุขภาพสำหรับนักเรียนทั่วไปและบุคลากรในสถานศึกษา เพื่อให้การใช้งานเกิดความปลอดภัยสูงสุดและยืดอายุการใช้งานของครุภัณฑ์กีฬาอย่างคุ้มค่า จึงจำเป็นต้องมีระบบ<strong>การบำรุงรักษาเชิงป้องกัน (Preventive Maintenance : PM)</strong> และการควบคุมสถิติผู้เข้าใช้อย่างเป็นระบบ
+      </p>
+      <p class="indent">
+        <strong>คู่มือการบริหารจัดการห้องออกกำลังกายและการบำรุงรักษาอุปกรณ์เชิงป้องกัน (Gym &amp; PM)</strong> ฉบับนี้ จัดทำขึ้นเพื่อใช้เป็นแนวทางปฏิบัติมาตรฐานของงานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ โรงเรียนอบจ.สงขลาพิทยานุสรณ์ โดยครอบคลุมกฎระเบียบความปลอดภัยในการใช้ห้องออกกำลังกาย รอบการบำรุงรักษาอุปกรณ์รายวัน–รายสัปดาห์–รายเดือน ขั้นตอนการบันทึกผลบนเว็บไซต์จริงและการเชื่อมโยงข้อมูลอุปกรณ์ชำรุดไปจัดทำบันทึกข้อความขออนุมัติซ่อมบำรุง ตลอดจนตารางตรวจเช็กมาตรฐานของเครื่องออกกำลังกายแต่ละประเภท
+      </p>
+      <p class="indent">
+        ผู้จัดทำหวังเป็นอย่างยิ่งว่า คู่มือฉบับนี้จะช่วยให้การดูแลห้องออกกำลังกายของโรงเรียนเป็นไปตามมาตรฐานความปลอดภัยสากล ลดอุบัติเหตุจากการใช้อุปกรณ์ และสามารถรายงานผลต่อผู้บริหารได้อย่างโปร่งใสและตรวจสอบได้
+      </p>
+
+      <div class="sign-right">
+        <div style="margin-bottom:18pt"></div>
+        <div><strong>นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์</strong></div>
+        <div>ผู้ช่วยนักพัฒนาการกีฬา</div>
+        <div>งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ</div>
+        <div>โรงเรียนอบจ.สงขลาพิทยานุสรณ์</div>
+        <div>ปีการศึกษา ๒๕๖๙</div>
+      </div>
+
+      <div class="page-num-footer">- ก -</div>
+    </section>
+
+    <!-- ==================== สารบัญ ==================== -->
+    <section class="page-sheet" id="toc">
+      <h1 class="doc-heading">สารบัญ</h1>
+
+      <div class="toc-row toc-main"><span>คำนำ</span><span class="toc-dots"></span><span>ก</span></div>
+      <div class="toc-row toc-main"><span>สารบัญ</span><span class="toc-dots"></span><span>ข</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๑ กฎระเบียบความปลอดภัยและหลักการบำรุงรักษาเชิงป้องกัน (PM)</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๑ มาตรฐานความปลอดภัย ๖ ประการในการใช้ห้องออกกำลังกายโรงเรียน</span><span class="toc-dots"></span><span>๑</span></div>
+      <div class="toc-row toc-sub"><span>๑.๒ ความหมายและวงรอบการบำรุงรักษาอุปกรณ์เชิงป้องกัน (PM)</span><span class="toc-dots"></span><span>๒</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๒ ขั้นตอนการบันทึกสถิติและตรวจเช็ก PM บนเว็บไซต์จริง</span><span class="toc-dots"></span><span>๓</span></div>
+      <div class="toc-row toc-sub"><span>๒.๑ ขั้นตอนที่ ๑ การบันทึกสถิติผู้เข้าใช้และสถานะอุปกรณ์ในเมนู "ห้องออกกำลังกาย &amp; PM"</span><span class="toc-dots"></span><span>๓</span></div>
+      <div class="toc-row toc-sub"><span>๒.๒ ขั้นตอนที่ ๒ การตรวจสอบตารางประวัติและออกบันทึกข้อความขอซ่อมบำรุง</span><span class="toc-dots"></span><span>๔</span></div>
+
+      <div class="toc-row toc-main"><span>บทที่ ๓ ตารางรายการตรวจเช็กอุปกรณ์หลักและเกณฑ์ประเมินสถานะ ๓ ระดับ</span><span class="toc-dots"></span><span>๕</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๑ รายการตรวจเช็กบำรุงรักษาเชิงป้องกันแยกตามประเภทอุปกรณ์หลัก</span><span class="toc-dots"></span><span>๕</span></div>
+      <div class="toc-row toc-sub"><span>ตารางที่ ๓.๒ เกณฑ์การกำหนดสถานะอุปกรณ์ ๓ ระดับและมาตรการดำเนินการทันที</span><span class="toc-dots"></span><span>๖</span></div>
+
+      <div class="toc-row toc-main"><span>บรรณานุกรม</span><span class="toc-dots"></span><span>๗</span></div>
+      <div class="toc-row toc-main"><span>ภาคผนวก : แบบบันทึกการใช้ห้องออกกำลังกายและตรวจเช็ก PM (แนวนอน A4)</span><span class="toc-dots"></span><span>๘</span></div>
+
+      <div class="page-num-footer">- ข -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๑ (หน้า ๑) ==================== -->
+    <section class="page-sheet" id="ch1">
+      <h1 class="doc-heading">บทที่ ๑<br/>กฎระเบียบความปลอดภัยและหลักการบำรุงรักษาเชิงป้องกัน (PM)</h1>
+
+      <h2 class="sec-heading">๑.๑ มาตรฐานความปลอดภัย ๖ ประการในการใช้ห้องออกกำลังกายโรงเรียน</h2>
+      <p class="indent">
+        การฝึกด้วยแรงต้านและเครื่องออกกำลังกายไฟฟ้าในระดับมัธยมศึกษาจำเป็นต้องอยู่ภายใต้การกำกับดูแลของครูผู้ฝึกสอนหรือเจ้าหน้าที่งานพัฒนาการกีฬาอย่างเคร่งครัด เพื่อป้องกันอุบัติเหตุจากน้ำหนักตกกระแทก สายสลิงขาด หรือการบาดเจ็บของข้อต่อและกระดูกสันหลัง
+      </p>
+
+      <figure class="web-figure diagram">
+        <img src="assets/gym-manual/gym_pm_inspection.jpg" alt="แผนภาพเจ้าหน้าที่ตรวจเช็กอุปกรณ์ลู่วิ่งไฟฟ้า ชั้นดัมเบล เครื่องเคเบิล และนักกีฬาฝึกยกน้ำหนักอย่างปลอดภัย" />
+        <figcaption>ภาพที่ ๑.๑ การตรวจเช็กบำรุงรักษาเชิงป้องกัน (PM) ภายในห้องออกกำลังกาย — ลู่วิ่งไฟฟ้า, ชั้นดัมเบล, เครื่องบริหารสายสลิง และการจัดท่าฝึกที่ปลอดภัยบนพื้นยาง</figcaption>
+      </figure>
+
+      <ol>
+        <li><strong>การแต่งกายมาตรฐาน:</strong> สวมชุดกีฬาและรองเท้าผ้าใบกีฬาหุ้มส้นที่สะอาดทุกครั้ง ห้ามสวมรองเท้าแตะหรือเดินเท้าเปล่าในโซนฟรีเวท</li>
+        <li><strong>ต้องมีผู้ดูแลและผู้ช่วยเซฟ (Spotter):</strong> ห้ามนักเรียนเข้าใช้ห้องออกกำลังกายโดยลำพัง และต้องมีเพื่อนช่วยจับเซฟทุกครั้งเมื่อยกบาร์เบลหนัก</li>
+        <li><strong>ล็อกสลักน้ำหนักและตัวล็อกแกนบาร์เบลเสมอ:</strong> ตรวจสลักเสียบแผ่นน้ำหนัก (Weight Pin) และตัวล็อกคอลลาร์ก่อนเริ่มยกทุกเซต</li>
+        <li><strong>ใช้คลิปนิรภัยลู่วิ่งไฟฟ้า (Safety Key):</strong> หนีบสายนิรภัยกับเสื้อทุกครั้งก่อนกดเริ่มเดิน–วิ่ง และยืนคร่อมขอบลู่วิ่งก่อนเปิดสวิตช์</li>
+        <li><strong>วางอุปกรณ์คืนชั้นอย่างเรียบร้อย:</strong> ห้ามโยนดัมเบลหรือปล่อยแผ่นน้ำหนักกระแทกแรง จัดเก็บดัมเบลเรียงตามน้ำหนักหลังใช้ทุกครั้ง</li>
+        <li><strong>สุขอนามัยหลังใช้งาน:</strong> เช็ดคราบเหงื่อบนเบาะและด้ามจับด้วยผ้าสะอาดผสมน้ำยาฆ่าเชื้อสูตรอ่อนโยนหลังใช้งานเสร็จทุกครั้ง</li>
+      </ol>
+
+      <div class="page-num-footer">- ๑ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๑ (หน้า ๒) ==================== -->
+    <section class="page-sheet">
+      <h2 class="sec-heading" style="margin-top:0">๑.๒ ความหมายและวงรอบการบำรุงรักษาอุปกรณ์เชิงป้องกัน (Preventive Maintenance : PM)</h2>
+      <p class="indent">
+        <strong>การบำรุงรักษาเชิงป้องกัน (Preventive Maintenance : PM)</strong> คือ การตรวจเช็ก ทำความสะอาด หล่อลื่น และปรับตั้งอุปกรณ์ออกกำลังกายตามรอบเวลาที่กำหนด <em>ก่อนที่อุปกรณ์จะชำรุดเสียหายหรือก่อให้เกิดอันตรายต่อผู้ใช้งาน</em> ช่วยลดค่าใช้จ่ายในการซ่อมใหญ่และทำให้เครื่องออกกำลังกายพร้อมใช้งานตลอดปีการศึกษา แบ่งเป็น ๓ วงรอบมาตรฐาน ดังตารางที่ ๑.๑
+      </p>
+
+      <div class="table-caption">ตารางที่ ๑.๑ วงรอบมาตรฐานการบำรุงรักษาเชิงป้องกัน (PM Schedule) สำหรับห้องออกกำลังกายโรงเรียน</div>
+      <table class="norm-table">
+        <thead>
+          <tr><th style="width:20%">วงรอบการตรวจ</th><th style="width:22%">ผู้รับผิดชอบ</th><th style="width:58%">รายการปฏิบัติหลักที่ต้องดำเนินการ</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-vg"><strong>รายวัน (Daily)</strong><br/>ก่อนเปิด–หลังปิดห้อง</td>
+            <td>เจ้าหน้าที่ / นักกีฬาเวร</td>
+            <td class="left">เช็ดทำความสะอาดเบาะหนัง–ด้ามจับ–จอแสดงผล, ตรวจปุ่มหยุดฉุกเฉินลู่วิ่ง, จัดเรียงดัมเบล/แผ่นน้ำหนักเข้าชั้น, ปิดเบรกเกอร์และเครื่องปรับอากาศหลังใช้งาน</td>
+          </tr>
+          <tr>
+            <td class="col-g"><strong>รายสัปดาห์ (Weekly)</strong><br/>ทุกวันศุกร์</td>
+            <td>ผู้ช่วยนักพัฒนาการกีฬา</td>
+            <td class="left">ตรวจสภาพสายสลิงเคเบิลว่ามีรอยแตก/เป็นขุยหรือไม่, ตรวจความตึงและแนวตรงสายพานลู่วิ่ง, ขันนอต–สกรูจุดหมุน, เช็กสลักเสียบน้ำหนักและแผ่นยางปูพื้น</td>
+          </tr>
+          <tr>
+            <td class="col-f"><strong>รายเดือน (Monthly)</strong><br/>สิ้นเดือนทุกเดือน</td>
+            <td>ผู้ช่วยนักพัฒนาการกีฬา &amp; งานอาคารสถานที่</td>
+            <td class="left">หยอดน้ำมันซิลิโคนหล่อลื่นใต้สายพานลู่วิ่ง, ดูดฝุ่นใต้ฝาครอบมอเตอร์, ตรวจสายไฟ–ปลั๊กกราวด์, สรุปรายงาน PM แนบบันทึกข้อความเสนอผู้อำนวยการ</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>กฎเหล็กด้านความปลอดภัยไฟฟ้าและกลไก:</strong> ห้ามพ่นน้ำยาเคมีที่มีแอลกอฮอล์เข้มข้นหรือน้ำฉีดลงบนหน้าจอดิจิทัลและแผงวงจรลู่วิ่งโดยตรง ให้พ่นลงบนผ้าไมโครไฟเบอร์ก่อนเช็ดเสมอ และให้ถอดปลั๊กไฟก่อนเปิดฝาครอบทำความสะอาดทุกครั้ง
+      </div>
+
+      <div class="page-num-footer">- ๒ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (ขึ้นหน้าใหม่ : ใช้งานเว็บจริง) ==================== -->
+    <section class="page-sheet" id="ch2">
+      <h1 class="doc-heading">บทที่ ๒<br/>ขั้นตอนการบันทึกสถิติและตรวจเช็ก PM บนเว็บไซต์จริง</h1>
+
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๑ ขั้นตอนที่ ๑ : การบันทึกสถิติผู้เข้าใช้และสถานะอุปกรณ์ในเมนู "ห้องออกกำลังกาย &amp; PM"</span>
+          <span class="tag-pill">Step 1</span>
+        </div>
+
+        <figure class="web-figure">
+          <img src="assets/gym-manual/gym_step1_form.png" alt="ภาพหน้าจอจริง เมนูห้องออกกำลังกายและแบบฟอร์มบันทึกสถิติผู้เข้าใช้และการตรวจเช็ก PM" />
+          <figcaption>ภาพที่ ๒.๑ หน้าจอการใช้งานจริง — เมนู "🏋️ ห้องออกกำลังกาย &amp; PM" และแบบฟอร์มบันทึกสถิติผู้เข้าใช้พร้อมสถานะอุปกรณ์</figcaption>
+        </figure>
+
+        <ol>
+          <li>คลิกเมนูด้านซ้าย <strong>🏋️ ห้องออกกำลังกาย &amp; PM</strong> หน้าจอจะแสดงหัวข้อ <em>"สถิติการใช้ห้องออกกำลังกายและการบำรุงรักษาอุปกรณ์เชิงป้องกัน (PM)"</em></li>
+          <li>กรอก <strong>วันที่เข้าใช้/ตรวจเช็ก</strong> และ <strong>ช่วงเวลา</strong> (เช่น <code>16:00 - 18:00</code>)</li>
+          <li>ระบุ <strong>ชนิดกีฬา</strong> (หรือกลุ่มบุคลากร), <strong>ระดับชั้น</strong> และ <strong>จำนวนผู้เข้าใช้ (คน)</strong> เพื่อเก็บสถิติความถี่การใช้ห้องประจำเดือน</li>
+          <li>กรอก <strong>อุปกรณ์ที่ตรวจเช็ก (PM)</strong>, เลือก <strong>สถานะอุปกรณ์</strong> (<code>ปกติพร้อมใช้งาน</code> / <code>ต้องบำรุงรักษา/ซ่อมแซม</code> / <code>งดใช้งานชั่วคราว</code>) และ <strong>รายละเอียดการตรวจสอบ</strong> แล้วกดปุ่ม <strong>+ บันทึกห้องออกกำลังกาย/PM</strong></li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๓ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๒ (หน้า ๒ : ตารางประวัติ & บันทึกข้อความซ่อมบำรุง) ==================== -->
+    <section class="page-sheet">
+      <div class="step-card">
+        <div class="step-card-header">
+          <span>๒.๒ ขั้นตอนที่ ๒ : การตรวจสอบตารางประวัติและออกบันทึกข้อความขอซ่อมบำรุง</span>
+          <span class="tag-pill">Step 2</span>
+        </div>
+
+        <figure class="web-figure">
+          <img src="assets/gym-manual/gym_step2_table.png" alt="ภาพหน้าจอจริง ตารางประวัติการใช้ห้องออกกำลังกายและสถานะอุปกรณ์ PM" />
+          <figcaption>ภาพที่ ๒.๒ หน้าจอการใช้งานจริง — ตารางสถิติการใช้ห้องออกกำลังกายและประวัติการตรวจเช็ก PM แสดงแบดจ์สถานะและปุ่มแก้ไข–ลบ</figcaption>
+        </figure>
+
+        <ol>
+          <li>ตารางด้านล่างจะสรุปรายการตรวจเช็กทั้งหมดพร้อมแบดจ์สีสถานะชัดเจน ได้แก่ <span style="color:#15803d;font-weight:700">สีเขียว (ปกติพร้อมใช้งาน)</span>, <span style="color:#b45309;font-weight:700">สีเหลือง (ต้องบำรุงรักษา/ซ่อมแซม)</span> และ <span style="color:#b91c1c;font-weight:700">สีแดง (งดใช้งานชั่วคราว)</span> พร้อมยอดรวมการตรวจ PM บนการ์ดแดชบอร์ด</li>
+          <li>เมื่อพบอุปกรณ์ชำรุด ให้ถ่ายภาพความเสียหายอัปโหลดไว้ในเมนู <strong>📸 คลังรูปกิจกรรม (ภาคผนวก)</strong> จากนั้นไปที่เมนู <strong>📜 งานสารบรรณ &amp; หนังสือราชการ</strong> เลือกแบบฟอร์ม <em>"บันทึกข้อความขออนุมัติซ่อมบำรุงอุปกรณ์/จัดซื้อพัสดุ"</em> แนบภาพประกอบเป็นภาคผนวกเพื่อเสนอผู้อำนวยการโรงเรียนอนุมัติได้ทันที</li>
+          <li>เมื่อช่างดำเนินการซ่อมเสร็จสมบูรณ์ ให้กลับมากดปุ่ม <strong>แก้ไข</strong> เปลี่ยนสถานะกลับเป็น <code>ปกติพร้อมใช้งาน</code> พร้อมบันทึกวันที่ซ่อมเสร็จไว้เป็นหลักฐานครุภัณฑ์</li>
+        </ol>
+      </div>
+
+      <div class="page-num-footer">- ๔ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ (ขึ้นหน้าใหม่ : ตารางตรวจเช็กอุปกรณ์หลัก) ==================== -->
+    <section class="page-sheet" id="ch3">
+      <h1 class="doc-heading">บทที่ ๓<br/>ตารางรายการตรวจเช็กอุปกรณ์หลักและเกณฑ์ประเมินสถานะ ๓ ระดับ</h1>
+
+      <p class="indent">
+        เพื่อให้การตรวจสอบสภาพครุภัณฑ์กีฬาในห้องออกกำลังกายครอบคลุมทุกจุดเสี่ยงและไม่ตกหล่น เจ้าหน้าที่ผู้ดูแลห้องออกกำลังกายควรตรวจเช็กตามรายการมาตรฐานแยกตามประเภทอุปกรณ์ ดังตารางที่ ๓.๑
+      </p>
+
+      <div class="table-caption">ตารางที่ ๓.๑ รายการตรวจเช็กบำรุงรักษาเชิงป้องกัน (PM Checklist) แยกตามประเภทอุปกรณ์ออกกำลังกายหลัก</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th style="width:22%">ประเภทอุปกรณ์</th>
+            <th style="width:42%">จุดตรวจสอบสำคัญ (Inspection Points)</th>
+            <th style="width:36%">อาการผิดปกติที่ต้องแจ้งซ่อมทันที</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>๑. ลู่วิ่งไฟฟ้า<br/>(Treadmill)</strong></td>
+            <td class="left">แนวตรงและความตึงสายพาน, ความลื่นใต้แผ่นกระดานวิ่ง, คลิปนิรภัย (Safety Key), ปุ่มปรับความเร็ว–ความชัน, สายไฟและปลั๊กกราวด์</td>
+            <td class="left">สายพานเบี้ยวเสียดสีขอบ, มีเสียงดังหรือกลิ่นไหม้จากมอเตอร์, เครื่องกระตุกขณะวิ่ง, ปุ่มหยุดฉุกเฉินไม่ทำงาน</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๒. เครื่องบริหารกล้ามเนื้อสายสลิง<br/>(Cable / Multi-Gym)</strong></td>
+            <td class="left">ปลอกหุ้มลวดสลิงตลอดแนว, ลูกรอก (Pulley) หมุนคล่อง, แกนเหล็กรองแผ่นน้ำหนัก, สลักเสียบน้ำหนัก, ห่วงคล้องคาราบิเนอร์</td>
+            <td class="left">ปลอกสลิงแตกเห็นเส้นลวดเป็นขุย, ลูกรอกฝืดหรือแตก, สลักเสียบน้ำหนักหลวมหลุดง่าย, ห่วงคล้องปิดไม่สนิท</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๓. ชุดดัมเบล บาร์เบล และม้านั่งฝึก<br/>(Free Weights)</strong></td>
+            <td class="left">นอตยึดหัวดัมเบล, ความตรงของแกนบาร์เบล, สปริง/ตัวล็อกคอลลาร์, แกนปรับองศาม้านั่ง, รอยฉีกขาดของเบาะหุ้ม</td>
+            <td class="left">หัวดัมเบลคลอนหลวม, ขาล็อกม้านั่งเอนไม่แน่น (เสี่ยงพับขณะยก), เบาะฉีกขาดลึกจนเห็นโครงเหล็ก</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๔. จักรยานและเครื่องเดินวงรี<br/>(Bike / Elliptical)</strong></td>
+            <td class="left">สายรัดเท้าบนบันไดปั่น, สลักปรับระดับเบาะนั่ง, ระบบปรับแรงต้าน, ความมั่นคงของฐานขาตั้ง</td>
+            <td class="left">บันไดปั่นโยกคลอน, เบาะทรุดขณะปั่น, แรงต้านค้างหรือปรับไม่ได้, เครื่องโยกไม่แนบพื้น</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>๕. สภาพแวดล้อมและพื้นยาง<br/>(Facility &amp; Floor)</strong></td>
+            <td class="left">รอยต่อแผ่นยางปูพื้น, ระบบระบายอากาศ/เครื่องปรับอากาศ, แสงสว่าง, ตู้ปฐมพยาบาลและถังดับเพลิง</td>
+            <td class="left">แผ่นยางเผยอเสี่ยงสะดุดล้ม, พื้นลื่นมีน้ำขัง, ปลั๊กไฟชำรุด, ยา/อุปกรณ์ปฐมพยาบาลหมดอายุ</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-num-footer">- ๕ -</div>
+    </section>
+
+    <!-- ==================== บทที่ ๓ (หน้า ๒ : เกณฑ์สถานะ ๓ ระดับ) ==================== -->
+    <section class="page-sheet">
+      <div class="table-caption">ตารางที่ ๓.๒ เกณฑ์การกำหนดสถานะอุปกรณ์ ๓ ระดับในระบบเว็บไซต์และมาตรการดำเนินการทันที</div>
+      <table class="norm-table">
+        <thead>
+          <tr>
+            <th style="width:24%">สถานะในระบบเว็บไซต์</th>
+            <th style="width:36%">เกณฑ์การพิจารณา</th>
+            <th style="width:40%">มาตรการดำเนินการที่ต้องปฏิบัติทันที</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-vg"><strong>ปกติพร้อมใช้งาน</strong><br/>(แบดจ์สีเขียว)</td>
+            <td class="left">โครงสร้างมั่นคง กลไกหมุนลื่น ระบบไฟฟ้าและระบบนิรภัยทำงานครบสมบูรณ์ทุกจุด ไม่มีเสียงผิดปกติ</td>
+            <td class="left">อนุญาตให้นักกีฬา นักเรียน และบุคลากรใช้งานได้ตามปกติ บันทึกผลลงระบบพร้อมรายละเอียดการเช็ดทำความสะอาด</td>
+          </tr>
+          <tr>
+            <td class="col-f"><strong>ต้องบำรุงรักษา/ซ่อมแซม</strong><br/>(แบดจ์สีเหลือง)</td>
+            <td class="left">พบความสึกหรอระยะเริ่มต้นที่ยังไม่ถึงขั้นอันตรายทันที เช่น สายพานเริ่มแห้ง เบาะขาดเล็กน้อย นอตเริ่มคลาย จอแสดงผลติดขัด</td>
+            <td class="left">ปรับตั้ง/หล่อลื่นเบื้องต้น วางแผนซ่อมบำรุงภายใน ๗ วัน ถ่ายภาพเก็บหลักฐาน และจัดทำบันทึกข้อความขออนุมัติจัดซื้ออะไหล่</td>
+          </tr>
+          <tr>
+            <td class="col-vl"><strong>งดใช้งานชั่วคราว</strong><br/>(แบดจ์สีแดง)</td>
+            <td class="left">พบความชำรุดที่อาจก่อให้เกิดอุบัติเหตุร้ายแรง เช่น สายสลิงแตกเป็นขุย เบาะล็อกไม่ได้ ลู่วิ่งไฟรั่วหรือมอเตอร์มีกลิ่นไหม้</td>
+            <td class="left"><strong>ถอดปลั๊ก/ล็อกสายคล้องทันที!</strong> ติดป้ายชัดเจน <em>"งดใช้งาน อยู่ระหว่างรอซ่อม"</em> แจ้งหัวหน้างานและออกบันทึกข้อความซ่อมเร่งด่วน</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>ตัวชี้วัดมาตรฐานความปลอดภัยห้องออกกำลังกายโรงเรียนอบจ.สงขลาพิทยานุสรณ์:</strong>
+        <ul style="margin-bottom:0">
+          <li>อัตราความพร้อมใช้งานของอุปกรณ์หลัก (Equipment Availability Rate) ต้องไม่ต่ำกว่า <strong>ร้อยละ ๙๕</strong> ตลอดภาคเรียน</li>
+          <li>อัตราการเกิดอุบัติเหตุจากการชำรุดของอุปกรณ์ต้องเป็น <strong>ศูนย์ (Zero Equipment-Related Accidents)</strong></li>
+          <li>มีบันทึกการตรวจเช็ก PM และสถิติจำนวนผู้เข้าใช้ครบถ้วนทุกสัปดาห์ในระบบฐานข้อมูลและรายงานประจำเดือน</li>
+        </ul>
+      </div>
+
+      <div class="page-num-footer">- ๖ -</div>
+    </section>
+
+    <!-- ==================== บรรณานุกรม ==================== -->
+    <section class="page-sheet" id="bib">
+      <h1 class="doc-heading">บรรณานุกรม</h1>
+
+      <div class="bib-item">
+        กรมพลศึกษา กระทรวงการท่องเที่ยวและกีฬา. (๒๕๖๓). <em>มาตรฐานการบริหารจัดการสถานออกกำลังกายและศูนย์วิทยาศาสตร์การกีฬาเพื่อความปลอดภัย</em>. กรุงเทพฯ: กรมพลศึกษา.
+      </div>
+      <div class="bib-item">
+        กรมอนามัย กระทรวงสาธารณสุข. (๒๕๖๔). <em>แนวทางการจัดการด้านสุขอนามัยและความปลอดภัยในสถานออกกำลังกาย (Fitness Center)</em>. กรุงเทพฯ: กองกิจกรรมทางกายเพื่อสุขภาพ กรมอนามัย.
+      </div>
+      <div class="bib-item">
+        American College of Sports Medicine (ACSM). (2019). <em>ACSM's Health/Fitness Facility Standards and Guidelines</em> (5th ed.). Champaign, IL: Human Kinetics.
+      </div>
+      <div class="bib-item">
+        National Strength and Conditioning Association (NSCA). (2017). <em>NSCA's Guide to Program Design and Facility Safety &amp; Maintenance</em>. Champaign, IL: Human Kinetics.
+      </div>
+
+      <div class="page-num-footer">- ๗ -</div>
+    </section>
+
+    <!-- ==================== ภาคผนวก (A4 แนวนอน / LANDSCAPE) ==================== -->
+    <section class="page-sheet landscape-sheet" id="appendix">
+      <div style="text-align:center" class="no-print"><span class="landscape-badge">📐 หน้ากระดาษ A4 แนวนอน (Landscape ๒๙๗ × ๒๑๐ มม.) — แบบบันทึกการใช้ห้องออกกำลังกายและตรวจเช็ก PM</span></div>
+      <h1 class="doc-heading" style="margin-bottom:8pt">ภาคผนวก : แบบบันทึกสถิติการใช้ห้องออกกำลังกายและการบำรุงรักษาอุปกรณ์เชิงป้องกัน (Gym &amp; PM)</h1>
+
+      <p style="font-size:15pt;margin-bottom:7pt">
+        <strong>งานพัฒนาการกีฬา (ฝ่ายกีฬา) กลุ่มบริหารงานวิชาการ โรงเรียนอบจ.สงขลาพิทยานุสรณ์</strong> &nbsp;&nbsp;
+        ประจำเดือน: ....................................... พ.ศ. ๒๕๖๙ &nbsp;&nbsp;
+        สถานที่: ห้องออกกำลังกายโรงเรียน
+      </p>
+
+      <table class="norm-table field-sheet">
+        <thead>
+          <tr>
+            <th style="width:4%">ที่</th>
+            <th style="width:9%">วันที่</th>
+            <th style="width:11%">ช่วงเวลา</th>
+            <th style="width:13%">ชนิดกีฬา / กลุ่มผู้ใช้</th>
+            <th style="width:8%">ระดับชั้น / ฝ่าย</th>
+            <th style="width:6%">จำนวน<br/>(คน)</th>
+            <th style="width:21%">รายการอุปกรณ์ที่ตรวจเช็ก (PM)</th>
+            <th style="width:11%">สถานะอุปกรณ์<br/>(ปกติ/ซ่อม/งดใช้)</th>
+            <th style="width:17%">รายละเอียดการตรวจ / ผู้ตรวจ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>๑</td><td></td><td></td><td class="left"></td><td></td><td></td><td class="left"></td><td></td><td class="left"></td></tr>
+          <tr><td>๒</td><td></td><td></td><td class="left"></td><td></td><td></td><td class="left"></td><td></td><td class="left"></td></tr>
+          <tr><td>๓</td><td></td><td></td><td class="left"></td><td></td><td></td><td class="left"></td><td></td><td class="left"></td></tr>
+          <tr><td>๔</td><td></td><td></td><td class="left"></td><td></td><td></td><td class="left"></td><td></td><td class="left"></td></tr>
+          <tr><td>๕</td><td></td><td></td><td class="left"></td><td></td><td></td><td class="left"></td><td></td><td class="left"></td></tr>
+          <tr><td>๖</td><td></td><td></td><td class="left"></td><td></td><td></td><td class="left"></td><td></td><td class="left"></td></tr>
+          <tr><td>๗</td><td></td><td></td><td class="left"></td><td></td><td></td><td class="left"></td><td></td><td class="left"></td></tr>
+          <tr><td>๘</td><td></td><td></td><td class="left"></td><td></td><td></td><td class="left"></td><td></td><td class="left"></td></tr>
+          <tr><td>๙</td><td></td><td></td><td class="left"></td><td></td><td></td><td class="left"></td><td></td><td class="left"></td></tr>
+          <tr><td>๑๐</td><td></td><td></td><td class="left"></td><td></td><td></td><td class="left"></td><td></td><td class="left"></td></tr>
+          <tr><td>๑๑</td><td></td><td></td><td class="left"></td><td></td><td></td><td class="left"></td><td></td><td class="left"></td></tr>
+          <tr><td>๑๒</td><td></td><td></td><td class="left"></td><td></td><td></td><td class="left"></td><td></td><td class="left"></td></tr>
+        </tbody>
+      </table>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:12pt;text-align:center;font-size:15pt">
+        <div>
+          <div style="height:22pt"></div>
+          <div>ลงชื่อ ............................................................ ผู้ตรวจเช็กและดูแลห้องออกกำลังกาย</div>
+          <div>(นางสาวนัฏฐากานต์ ทิพย์สุราษฎร์)</div>
+          <div>ผู้ช่วยนักพัฒนาการกีฬา</div>
+        </div>
+        <div>
+          <div style="height:22pt"></div>
+          <div>ลงชื่อ ............................................................ หัวหน้างานพัฒนาการกีฬา / ผู้รับรอง</div>
+          <div>(...........................................................)</div>
+          <div>ตำแหน่ง ............................................................</div>
+        </div>
+      </div>
+
+      <div class="page-num-footer">- ๘ -</div>
+    </section>
+
+  </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const customLogo = localStorage.getItem('skp_custom_logo');
+        if (customLogo) {
+          const slot = document.getElementById('coverLogoSlot');
+          if (slot) slot.innerHTML = `<img src="${customLogo}" style="width:100%;height:100%;object-fit:contain;border-radius:50%" alt="ตราโรงเรียน" />`;
+        }
+      } catch (e) {}
+    });
+
+    function imgToDataUri(imgEl) {
+      return new Promise(resolve => {
+        try {
+          if (!imgEl || !imgEl.complete || imgEl.naturalWidth === 0) return resolve(imgEl?.src || '');
+          const c = document.createElement('canvas');
+          const maxW = 760;
+          const scale = imgEl.naturalWidth > maxW ? maxW / imgEl.naturalWidth : 1;
+          c.width = Math.round(imgEl.naturalWidth * scale);
+          c.height = Math.round(imgEl.naturalHeight * scale);
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(imgEl, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', 0.86));
+        } catch (e) { resolve(imgEl?.src || ''); }
+      });
+    }
+
+    async function exportGymManualToWord() {
+      const clone = document.getElementById('gymManualDoc').cloneNode(true);
+      const origImgs = document.querySelectorAll('#gymManualDoc img');
+      const cloneImgs = clone.querySelectorAll('img');
+      for (let i = 0; i < origImgs.length; i++) {
+        const uri = await imgToDataUri(origImgs[i]);
+        if (cloneImgs[i] && uri) {
+          cloneImgs[i].src = uri;
+          cloneImgs[i].setAttribute('width', '520');
+        }
+      }
+      clone.querySelectorAll('.no-print, .page-num-footer').forEach(el => el.remove());
+
+      const landscapeEl = clone.querySelector('.landscape-sheet');
+      const landscapeHtml = landscapeEl ? landscapeEl.outerHTML : '';
+      if (landscapeEl) landscapeEl.remove();
+      const portraitHtml = clone.innerHTML;
+
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>คู่มือห้องออกกำลังกายและPM_นางสาวนัฏฐากานต์</title>
+          <style>
+            @page WordSection1 { size: 21.0cm 29.7cm; margin: 1.5cm 2.0cm 2.0cm 3.0cm; }
+            @page WordSection2 { size: 29.7cm 21.0cm; mso-page-orientation: landscape; margin: 1.5cm 2.0cm 2.0cm 3.0cm; }
+            div.WordSection1 { page: WordSection1; }
+            div.WordSection2 { page: WordSection2; }
+            body { font-family: "TH Sarabun New", "TH SarabunPSK", "Sarabun", sans-serif; font-size: 16pt; line-height: 1.38; color: #000; }
+            .page-sheet { page-break-before: always; page-break-after: always; }
+            .page-sheet:first-child { page-break-before: auto; }
+            .cover-page { text-align: center; }
+            .cover-title { font-size: 24pt; font-weight: bold; color: #0f2557; }
+            .cover-subtitle { font-size: 17.5pt; font-weight: bold; color: #d97706; }
+            .cover-author-box { border: 1pt solid #94a3b8; padding: 10pt; margin: 14pt 0; }
+            h1.doc-heading { text-align: center; font-size: 22pt; font-weight: bold; color: #0f2557; border-bottom: 1.5pt solid #1e3a8a; }
+            h2.sec-heading { font-size: 17.5pt; font-weight: bold; color: #1e3a8a; }
+            p.indent { text-indent: 2.5cm; text-align: justify; }
+            .web-figure { text-align: center; margin: 6pt 0; border: 0.75pt solid #94a3b8; padding: 6pt; }
+            table.norm-table { width: 100%; border-collapse: collapse; font-size: 13.5pt; margin-bottom: 10pt; }
+            table.norm-table th, table.norm-table td { border: 0.75pt solid #334155; padding: 3pt 4pt; text-align: center; }
+            table.norm-table th { background: #1e3a8a; color: #fff; font-weight: bold; }
+            .col-vg { background: #dcfce7; font-weight: bold; }
+            .col-g  { background: #dbeafe; }
+            .col-f  { background: #fef9c3; }
+            .col-vl { background: #fee2e2; font-weight: bold; }
+            .bib-item { margin-left: 1.5cm; text-indent: -1.5cm; margin-bottom: 6pt; }
+            .sign-right { margin-left: 8cm; text-align: center; margin-top: 20pt; }
+          </style>
+        </head>
+        <body>
+          <div class="WordSection1">${portraitHtml}</div>
+          <br clear="all" style="page-break-before:always;mso-break-type:section-break" />
+          <div class="WordSection2">${landscapeHtml}</div>
+        </body>
+        </html>
+      `;
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'คู่มือห้องออกกำลังกายและPM_นางสาวนัฏฐากานต์_ทิพย์สุราษฎร์.doc';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  </script>
+</body>
+</html>
