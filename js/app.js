@@ -149,6 +149,9 @@ function switchTab(tab, btnEl) {
     const matched = document.querySelector(`.nav-item[data-tab="${tab}"]`);
     if (matched) matched.classList.add('active');
   }
+  document.querySelectorAll('#mobileBottomNav .mbn-btn[data-mbtab]').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-mbtab') === tab);
+  });
 
   if (tab === 'memo') {
     renderSarabanPhotoPicker();
@@ -201,7 +204,16 @@ function getEditorDisplayLabel() {
 }
 
 function isEditorUnlocked() {
-  return sessionStorage.getItem('skp_pin_unlocked') === '1';
+  return sessionStorage.getItem('skp_pin_unlocked') === '1' ||
+    localStorage.getItem('skp_pin_unlocked_persist') === '1';
+}
+
+function onMobileAuthNavClick() {
+  if (!isEditorUnlocked()) {
+    openEditorLoginModal();
+  } else {
+    toggleSidebar();
+  }
 }
 
 function updateEditorAuthUI() {
@@ -218,6 +230,9 @@ function updateEditorAuthUI() {
   const sbLoginBtn = document.getElementById('sidebarLoginBtn');
   const topBanner = document.getElementById('editorLoginBanner');
   const lockNotice = document.getElementById('adminLockedNotice');
+  const mbBtn = document.getElementById('mobileNavAuthBtn');
+  const mbIcon = document.getElementById('mobileNavAuthIcon');
+  const mbLbl = document.getElementById('mobileNavAuthLabel');
 
   if (btnLogin) btnLogin.style.display = unlocked ? 'none' : 'inline-flex';
   if (btnProf) {
@@ -230,6 +245,9 @@ function updateEditorAuthUI() {
   if (sbLoginBtn) sbLoginBtn.style.display = unlocked ? 'none' : 'block';
   if (topBanner) topBanner.style.display = unlocked ? 'none' : 'flex';
   if (lockNotice) lockNotice.style.display = unlocked ? 'none' : 'block';
+  if (mbBtn) mbBtn.classList.toggle('unlocked', unlocked);
+  if (mbIcon) mbIcon.textContent = unlocked ? '☰' : '🔐';
+  if (mbLbl) mbLbl.textContent = unlocked ? 'เมนูทั้งหมด' : 'เข้าสู่ระบบ';
 
   if (document.getElementById('settingsUserName')) document.getElementById('settingsUserName').value = profile.name;
   if (document.getElementById('settingsUserRole')) document.getElementById('settingsUserRole').value = profile.role;
@@ -247,9 +265,11 @@ function openEditorLoginModal(profileOnly = false) {
   if (document.getElementById('loginUserPin')) document.getElementById('loginUserPin').value = '';
 
   const pinGrp = document.getElementById('loginPinGroup');
+  const remWrap = document.getElementById('loginRememberWrap');
   const titleEl = document.getElementById('editorLoginTitle');
   const submitBtn = document.getElementById('editorLoginSubmitBtn');
   if (pinGrp) pinGrp.style.display = editorModalProfileOnly ? 'none' : 'flex';
+  if (remWrap) remWrap.style.display = editorModalProfileOnly ? 'none' : 'flex';
   if (titleEl) titleEl.textContent = editorModalProfileOnly ? '👤 เปลี่ยนชื่อผู้เข้าใช้ / ผู้แก้ไขข้อมูล' : '🔐 เข้าสู่ระบบผู้เข้าใช้เพื่อแก้ไขข้อมูล';
   if (submitBtn) submitBtn.textContent = editorModalProfileOnly ? '💾 บันทึกชื่อผู้เข้าใช้' : '✅ ยืนยันเข้าสู่ระบบแก้ไขข้อมูล';
 
@@ -281,17 +301,21 @@ function submitEditorLogin(e) {
       return;
     }
     sessionStorage.setItem('skp_pin_unlocked', '1');
+    const remember = document.getElementById('loginRememberDevice')?.checked ?? true;
+    if (remember) localStorage.setItem('skp_pin_unlocked_persist', '1');
+    else localStorage.removeItem('skp_pin_unlocked_persist');
   }
 
   saveEditorProfile(name, role);
   if (document.getElementById('repAuthor')) document.getElementById('repAuthor').value = name;
   if (document.getElementById('repAuthorRole')) document.getElementById('repAuthorRole').value = role;
   closeEditorLoginModal();
-  showToast(editorModalProfileOnly ? `เปลี่ยนชื่อผู้เข้าใช้เป็น "${name}" แล้ว` : `เข้าสู่ระบบสำเร็จ! ยินดีต้อนรับคุณ ${name} (เปิดสิทธิ์แก้ไขข้อมูลแล้ว)`, 'success');
+  showToast(editorModalProfileOnly ? `เปลี่ยนชื่อผู้เข้าใช้เป็น "${name}" แล้ว` : `เข้าสู่ระบบสำเร็จ! ยินดีต้อนรับคุณ ${name} (แก้ไขได้ทุกหน้าบนอุปกรณ์นี้แล้ว)`, 'success');
 }
 
 function logoutEditorMode() {
   sessionStorage.removeItem('skp_pin_unlocked');
+  localStorage.removeItem('skp_pin_unlocked_persist');
   updateEditorAuthUI();
   showToast('ล็อกระบบเป็นโหมดดูอย่างเดียวแล้ว', 'warn');
 }
@@ -667,6 +691,8 @@ function persistRecord(moduleKey, rec, allowPublic = false) {
       .withSuccessHandler(() => setSyncStatus('● ซิงค์ Google Sheets แล้ว'))
       .withFailureHandler(err => setSyncStatus('⚠️ บันทึกในเครื่องแล้ว (Sheets: ' + err.message + ')', true))
       .saveRecord(moduleKey, rec);
+  } else if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured()) {
+    CloudSync.pushOp({ action: 'saveRecord', moduleKey, record: rec });
   }
 }
 
@@ -689,6 +715,8 @@ function updateItem(moduleKey, updatedObj) {
       .withSuccessHandler(() => setSyncStatus('● อัปเดต Google Sheets แล้ว'))
       .withFailureHandler(err => setSyncStatus('⚠️ แก้ไขในเครื่องแล้ว (Sheets: ' + err.message + ')', true))
       .updateRecord(moduleKey, db[moduleKey][idx]);
+  } else if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured()) {
+    CloudSync.pushOp({ action: 'updateRecord', moduleKey, record: db[moduleKey][idx] });
   }
 }
 
@@ -706,6 +734,8 @@ function deleteItem(moduleKey, id) {
 
   if (isGoogleAppsScript) {
     google.script.run.deleteRecord(moduleKey, id);
+  } else if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured()) {
+    CloudSync.pushOp({ action: 'deleteRecord', moduleKey, id });
   }
 }
 
@@ -873,6 +903,8 @@ function confirmExcelImport() {
       .withSuccessHandler(() => setSyncStatus('● ซิงค์ข้อมูล Excel ขึ้น Google Sheets สำเร็จ'))
       .withFailureHandler(err => setSyncStatus('⚠️ บันทึกในเครื่องแล้ว (Sheets: ' + err.message + ')', true))
       .bulkSaveRecords(moduleKey, rows);
+  } else if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured()) {
+    CloudSync.pushOp({ action: 'bulkSaveRecords', moduleKey, records: rows });
   }
 }
 
@@ -1925,6 +1957,8 @@ function deleteCompetitionItem(id) {
   if (typeof renderCustomReport === 'function' && currentTab === 'reports') renderCustomReport();
   if (isGoogleAppsScript) {
     google.script.run.deleteRecord('COMPETITIONS', id);
+  } else if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured()) {
+    CloudSync.pushOp({ action: 'deleteRecord', moduleKey: 'COMPETITIONS', id });
   }
   showToast('ลบรายการแข่งขันเรียบร้อยแล้ว', 'warn');
 }
@@ -3131,6 +3165,8 @@ function importBackupJSON(e) {
           })
           .withFailureHandler(err => setSyncStatus('⚠️ กู้คืนในเครื่องแล้ว (Sheets: ' + err.message + ')', true))
           .restoreFullDatabase(db);
+      } else if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured()) {
+        CloudSync.pushFullDatabaseNow();
       }
     } catch (err) {
       showToast('ไม่สามารถนำเข้าไฟล์ได้: ' + err.message, 'error');
@@ -3194,9 +3230,49 @@ function applyCustomLogo(src) {
   });
 }
 
+function connectCloudSyncFromUI() {
+  const inp = document.getElementById('cloudSyncUrlInput');
+  const url = (inp?.value || '').trim();
+  if (!url || !/^https?:\/\//i.test(url)) {
+    showToast('กรุณาวางลิงก์ Cloud Sync URL ที่ขึ้นต้นด้วย https://', 'warn');
+    return;
+  }
+  CloudSync.setUrl(url);
+  CloudSync.startAutoPoll();
+  CloudSync.pullAll(false);
+}
+
+function disconnectCloudSyncFromUI() {
+  if (!confirm('ยกเลิกการเชื่อมต่อ Cloud Sync บนอุปกรณ์นี้ใช่หรือไม่? (ข้อมูลในเครื่องยังคงอยู่)')) return;
+  CloudSync.setUrl('');
+  setSyncStatus('● โหมดเว็บพร้อมใช้งาน (Local)');
+  showToast('ยกเลิกการเชื่อมต่อ Cloud Sync แล้ว', 'warn');
+}
+
+function copyCloudShareLink() {
+  const inp = document.getElementById('cloudShareLinkInput');
+  const text = inp ? inp.value : (typeof CloudSync !== 'undefined' ? CloudSync.getShareableLink() : window.location.href);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('คัดลอกลิงก์สำหรับมือถือ/แท็บเล็ต/โน้ตบุ๊คแล้ว — ส่งทาง LINE ได้เลย!', 'success');
+    }).catch(() => {
+      if (inp) { inp.select(); document.execCommand('copy'); }
+      showToast('คัดลอกลิงก์แล้ว!', 'success');
+    });
+  } else if (inp) {
+    inp.select();
+    document.execCommand('copy');
+    showToast('คัดลอกลิงก์แล้ว!', 'success');
+  }
+}
+
 function syncFromGoogleSheets() {
   if (!isGoogleAppsScript) {
-    showToast('ขณะนี้ทำงานในโหมดเว็บออฟไลน์ (บันทึกในเบราว์เซอร์อัตโนมัติ)', 'warn');
+    if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured()) {
+      CloudSync.pullAll(false);
+    } else {
+      showToast('ยังไม่ได้เชื่อมต่อลิงก์ Cloud Sync — วางลิงก์ Google Sheets Web App หรือ Firebase ในกล่องด้านบนเพื่อซิงค์ทุกอุปกรณ์ครับ', 'warn');
+    }
     return;
   }
   setSyncStatus('⏳ กำลังดึงข้อมูลจาก Google Sheets...', true);
@@ -3275,6 +3351,20 @@ window.addEventListener('DOMContentLoaded', () => {
 
   if (isGoogleAppsScript) {
     syncFromGoogleSheets();
+  } else if (typeof CloudSync !== 'undefined') {
+    const syncEl = document.getElementById('syncStatus');
+    if (syncEl) {
+      syncEl.style.cursor = 'pointer';
+      syncEl.title = 'คลิกเพื่อซิงค์ข้อมูลข้ามทุกอุปกรณ์ หรือตั้งค่า Cloud Sync';
+      syncEl.onclick = () => {
+        if (CloudSync.isConfigured()) CloudSync.pullAll(false);
+        else switchTab('admin');
+      };
+    }
+    CloudSync.init();
+    if (!CloudSync.isConfigured()) {
+      setSyncStatus('● พร้อมใช้งานทุกอุปกรณ์ (ตั้งค่าซิงค์ Cloud ↗)');
+    }
   } else {
     setSyncStatus('● โหมดเว็บพร้อมใช้งาน (Local)');
   }

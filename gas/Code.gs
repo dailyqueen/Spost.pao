@@ -61,15 +61,70 @@ const SHEET_CONFIG = {
 };
 
 /**
- * เปิดหน้าเว็บแอปพลิเคชัน
+ * เปิดหน้าเว็บแอปพลิเคชัน หรือตอบกลับข้อมูล JSON API สำหรับเว็บ GitHub Pages / มือถือ / แท็บเล็ต
+ * - GET ?action=getAll  -> ส่งข้อมูลทั้งหมด 12 ชีตเป็น JSON (รองรับการซิงค์ทุกอุปกรณ์)
+ * - GET ปกติ            -> เปิดหน้าเว็บ Index.html
  */
 function doGet(e) {
   setupSheetsIfNeeded();
+  if (e && e.parameter && e.parameter.action) {
+    const action = String(e.parameter.action);
+    try {
+      if (action === 'getAll') {
+        return ContentService
+          .createTextOutput(JSON.stringify({ status: 'ok', data: getAllDashboardData(), updatedAt: new Date().toISOString() }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+      if (action === 'ping') {
+        return ContentService
+          .createTextOutput(JSON.stringify({ status: 'ok', message: 'SKP Sports Cloud API Ready', sheets: Object.keys(SHEET_CONFIG).length }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+    } catch (err) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'error', message: err.message }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+  }
   return HtmlService.createTemplateFromFile('Index')
     .evaluate()
     .setTitle('งานพัฒนาการกีฬา & งานสารบรรณ โรงเรียนอบจ.สงขลาพิทยานุสรณ์')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1.0')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+/**
+ * รับคำสั่งบันทึก/แก้ไข/ลบ/นำเข้าแบบกลุ่มจากทุกอุปกรณ์ (GitHub Pages / โน้ตบุ๊ค / โทรศัพท์ / แท็บเล็ต)
+ */
+function doPost(e) {
+  try {
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+    const body = JSON.parse(raw);
+    const action = body.action || '';
+    let result = { status: 'ok' };
+
+    if (action === 'saveRecord') {
+      result = saveRecord(body.moduleKey, body.record || {});
+    } else if (action === 'updateRecord') {
+      result = updateRecord(body.moduleKey, body.record || {});
+    } else if (action === 'deleteRecord') {
+      result = deleteRecord(body.moduleKey, body.id);
+    } else if (action === 'bulkSaveRecords') {
+      result = bulkSaveRecords(body.moduleKey, body.records || []);
+    } else if (action === 'restoreFullDatabase') {
+      result = restoreFullDatabase(body.db || {});
+    } else {
+      result = { status: 'error', message: 'Unknown action: ' + action };
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify(result))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
 }
 
 /**

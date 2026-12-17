@@ -2,9 +2,13 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ระบบงานพัฒนาการกีฬา & งานสารบรรณ | โรงเรียนอบจ.สงขลาพิทยานุสรณ์</title>
   <meta name="description" content="ระบบฐานข้อมูลติดตามศักยภาพนักกีฬา วิทยาศาสตร์การกีฬา และระบบร่าง-ตรวจสอบหนังสือราชการตามระเบียบงานสารบรรณ โรงเรียนอบจ.สงขลาพิทยานุสรณ์" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
@@ -1385,13 +1389,35 @@
             </div>
 
             <div style="border:1px solid var(--border);border-radius:12px;padding:16px;">
-              <h4 style="margin-top:0;color:var(--primary)">สำรองข้อมูล & เชื่อมต่อ Google Sheets</h4>
+              <h4 style="margin-top:0;color:var(--primary)">☁️ เชื่อมต่อฐานข้อมูลกลางซิงค์ทุกอุปกรณ์ (โน้ตบุ๊ค / โทรศัพท์ / แท็บเล็ต)</h4>
               <p style="font-size:12.5px;color:var(--muted);margin-top:0">
-                รองรับทั้งการใช้งานบนเว็บเบราว์เซอร์โดยตรง (LocalStorage) และโหมดเชื่อมต่อ Google Apps Script (`gas/Code.gs`)
+                รองรับการแก้ไขพร้อมกันทุกเครื่องทุกที่ผ่าน <strong>Google Sheets Cloud API (gas/Code.gs)</strong> หรือ <strong>Firebase Realtime Database</strong> — แค่ใส่ลิงก์ครั้งเดียวหรือสแกน QR Code
               </p>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+              <div id="cloudSyncStatusBadge" style="margin-bottom:10px"></div>
+              <div class="form-group" style="margin-bottom:8px">
+                <label>ลิงก์ Cloud Sync API (Google Apps Script Web App URL หรือ Firebase RTDB URL)</label>
+                <input id="cloudSyncUrlInput" placeholder="https://script.google.com/macros/s/.../exec หรือ https://...-default-rtdb.firebaseio.com" />
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+                <button type="button" class="btn btn-primary btn-sm" onclick="connectCloudSyncFromUI()">☁️ เชื่อมต่อ &amp; ซิงค์ทุกเครื่อง</button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="CloudSync.pushFullDatabaseNow()">⬆️ อัปโหลดข้อมูลทั้งหมดขึ้น Cloud</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="CloudSync.pullAll(false)">🔄 ดึงข้อมูลล่าสุด</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="disconnectCloudSyncFromUI()">ตัดการเชื่อมต่อ</button>
+              </div>
+              <div id="cloudShareBox" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:12px">
+                <div style="font-weight:700;font-size:12.8px;color:var(--primary);margin-bottom:6px">📱 แชร์ลิงก์ / QR Code เปิดใช้งานและแก้ไขบนโทรศัพท์ แท็บเล็ต และโน้ตบุ๊คทุกเครื่อง</div>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+                  <img id="cloudQrImg" alt="QR Code เปิดใช้งานบนมือถือและแท็บเล็ต" style="width:110px;height:110px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:4px" />
+                  <div style="flex:1;min-width:190px">
+                    <input id="cloudShareLinkInput" readonly style="width:100%;font-size:12px;margin-bottom:6px;background:#fff" />
+                    <button type="button" class="btn btn-info btn-sm" onclick="copyCloudShareLink()">📋 คัดลอกลิงก์ส่งให้ครู/เจ้าหน้าที่ (เชื่อมอัตโนมัติ)</button>
+                    <div style="font-size:11.5px;color:var(--muted);margin-top:5px">สแกน QR Code หรือเปิดลิงก์นี้บนมือถือ/แท็บเล็ต แล้วเข้าสู่ระบบด้วยรหัสตั้งต้น <strong>1234</strong> เพื่อแก้ไขข้อมูลได้ทันทีจากทุกที่</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding-top:8px;border-top:1px dashed var(--border)">
                 <button class="btn btn-accent btn-sm" onclick="seedSampleFromUI()">✨ เติมข้อมูลตัวอย่าง</button>
-                <button class="btn btn-outline btn-sm" onclick="syncFromGoogleSheets()">🔄 ซิงค์ Google Sheets</button>
+                <button class="btn btn-outline btn-sm" onclick="syncFromGoogleSheets()">🔄 ซิงค์ฐานข้อมูล</button>
                 <button class="btn btn-info btn-sm" onclick="exportBackupJSON()">💾 สำรอง JSON</button>
               </div>
               <div class="form-group">
@@ -1590,11 +1616,15 @@
           <label>ตำแหน่ง / บทบาท (ไม่บังคับ)</label>
           <input id="loginUserRole" placeholder="เช่น ผู้ช่วยนักพัฒนาการกีฬา / ครูผู้ฝึกสอน" />
         </div>
-        <div class="form-group" id="loginPinGroup" style="margin-bottom:14px">
+        <div class="form-group" id="loginPinGroup" style="margin-bottom:10px">
           <label>รหัสผ่านสิทธิ์แก้ไขข้อมูล (PIN)</label>
-          <input type="password" id="loginUserPin" placeholder="กรอกรหัสผ่าน (รหัสตั้งต้น: 1234)" autocomplete="off" style="font-size:15px;padding:9px 11px;letter-spacing:2px" />
+          <input type="password" inputmode="numeric" id="loginUserPin" placeholder="กรอกรหัสผ่าน (รหัสตั้งต้น: 1234)" autocomplete="off" style="font-size:16px;padding:10px 12px;letter-spacing:2px" />
           <small style="color:var(--muted);font-size:11.5px">💡 รหัสผ่านตั้งต้นคือ <strong>1234</strong> — เปลี่ยนรหัสผ่านใหม่ได้ในเมนู "ตั้งค่าหลังบ้าน"</small>
         </div>
+        <label id="loginRememberWrap" style="display:flex;align-items:center;gap:8px;font-size:12.8px;color:var(--text-secondary);margin-bottom:14px;cursor:pointer">
+          <input type="checkbox" id="loginRememberDevice" checked style="width:18px;height:18px" />
+          <span>จำการเข้าสู่ระบบบนอุปกรณ์นี้ (มือถือ / แท็บเล็ต / โน้ตบุ๊ค เปิดมาแก้ไขได้ทันที)</span>
+        </label>
         <div style="display:flex;justify-content:flex-end;gap:8px">
           <button type="button" class="btn btn-outline" onclick="closeEditorLoginModal()">ยกเลิก</button>
           <button type="submit" class="btn btn-accent" id="editorLoginSubmitBtn">✅ ยืนยันเข้าสู่ระบบแก้ไขข้อมูล</button>
@@ -1664,6 +1694,15 @@
     </div>
   </div>
 
+  <!-- ================= MOBILE / TABLET BOTTOM QUICK BAR (<= 768px) ================= -->
+  <nav class="mobile-bottom-nav no-print" id="mobileBottomNav" aria-label="แถบเมนูด่วนมือถือและแท็บเล็ต">
+    <button type="button" class="mbn-btn" data-mbtab="overview" onclick="switchTab('overview')"><span>📊</span><small>ภาพรวม</small></button>
+    <button type="button" class="mbn-btn" data-mbtab="athletes" onclick="switchTab('athletes')"><span>👥</span><small>ทะเบียน</small></button>
+    <button type="button" class="mbn-btn" data-mbtab="fitness" onclick="switchTab('fitness')"><span>🏃</span><small>ทดสอบ</small></button>
+    <button type="button" class="mbn-btn" data-mbtab="reports" onclick="switchTab('reports')"><span>📋</span><small>รายงาน</small></button>
+    <button type="button" class="mbn-btn mbn-auth" id="mobileNavAuthBtn" onclick="onMobileAuthNavClick()"><span id="mobileNavAuthIcon">🔐</span><small id="mobileNavAuthLabel">เข้าสู่ระบบ</small></button>
+  </nav>
+
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer"></div>
 
@@ -1673,6 +1712,7 @@
   <script src="js/saraban-engine.js"></script>
   <script src="js/nutrition-doh.js"></script>
   <script src="js/report-builder.js"></script>
+  <script src="js/cloud-sync.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

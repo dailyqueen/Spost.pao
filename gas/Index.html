@@ -2,9 +2,13 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ระบบงานพัฒนาการกีฬา & งานสารบรรณ | โรงเรียนอบจ.สงขลาพิทยานุสรณ์</title>
   <meta name="description" content="ระบบฐานข้อมูลติดตามศักยภาพนักกีฬา วิทยาศาสตร์การกีฬา และระบบร่าง-ตรวจสอบหนังสือราชการตามระเบียบงานสารบรรณ โรงเรียนอบจ.สงขลาพิทยานุสรณ์" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
@@ -1997,6 +2001,139 @@ table.sig-align-table td.sig-date-col {
     padding: 8px;
     justify-content: flex-start;
   }
+  .topbar {
+    height: auto;
+    min-height: 60px;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .topbar-right {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .filter-bar {
+    gap: 8px;
+  }
+  .filter-bar input,
+  .filter-bar select {
+    flex: 1 1 150px;
+    min-height: 40px;
+  }
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-card,
+  .modal-box {
+    width: 95vw !important;
+    max-width: 95vw !important;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .action-btns .btn {
+    min-height: 36px;
+    padding: 6px 11px;
+  }
+}
+
+/* ================= MOBILE BOTTOM QUICK BAR (PHONE / SMALL TABLET) ================= */
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 68px;
+  }
+  .content {
+    padding: 12px 10px 84px;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .kpi-card {
+    padding: 12px;
+  }
+  .kpi-value {
+    font-size: 24px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+  .btn {
+    min-height: 40px;
+  }
+  .btn-sm {
+    min-height: 36px;
+  }
+  .btn-login-hero {
+    width: 100%;
+    justify-content: center;
+  }
+  .editor-login-banner {
+    padding: 12px 14px;
+  }
+  .card {
+    padding: 14px 12px;
+  }
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    background: #0f2557;
+    border-top: 2px solid #2563eb;
+    padding: 5px 4px calc(5px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.25);
+  }
+  .mbn-btn {
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 5px 2px;
+    border-radius: 8px;
+    font-family: inherit;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .mbn-btn small {
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .mbn-btn.active {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+  .mbn-btn.mbn-auth {
+    color: #fbbf24;
+  }
+  .mbn-btn.mbn-auth.unlocked {
+    color: #6ee7b7;
+  }
 }
 
 /* ================= PROMINENT EDITOR LOGIN BANNER & BUTTONS ================= */
@@ -3598,13 +3735,35 @@ table.sig-align-table td.sig-date-col {
             </div>
 
             <div style="border:1px solid var(--border);border-radius:12px;padding:16px;">
-              <h4 style="margin-top:0;color:var(--primary)">สำรองข้อมูล & เชื่อมต่อ Google Sheets</h4>
+              <h4 style="margin-top:0;color:var(--primary)">☁️ เชื่อมต่อฐานข้อมูลกลางซิงค์ทุกอุปกรณ์ (โน้ตบุ๊ค / โทรศัพท์ / แท็บเล็ต)</h4>
               <p style="font-size:12.5px;color:var(--muted);margin-top:0">
-                รองรับทั้งการใช้งานบนเว็บเบราว์เซอร์โดยตรง (LocalStorage) และโหมดเชื่อมต่อ Google Apps Script (`gas/Code.gs`)
+                รองรับการแก้ไขพร้อมกันทุกเครื่องทุกที่ผ่าน <strong>Google Sheets Cloud API (gas/Code.gs)</strong> หรือ <strong>Firebase Realtime Database</strong> — แค่ใส่ลิงก์ครั้งเดียวหรือสแกน QR Code
               </p>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+              <div id="cloudSyncStatusBadge" style="margin-bottom:10px"></div>
+              <div class="form-group" style="margin-bottom:8px">
+                <label>ลิงก์ Cloud Sync API (Google Apps Script Web App URL หรือ Firebase RTDB URL)</label>
+                <input id="cloudSyncUrlInput" placeholder="https://script.google.com/macros/s/.../exec หรือ https://...-default-rtdb.firebaseio.com" />
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+                <button type="button" class="btn btn-primary btn-sm" onclick="connectCloudSyncFromUI()">☁️ เชื่อมต่อ &amp; ซิงค์ทุกเครื่อง</button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="CloudSync.pushFullDatabaseNow()">⬆️ อัปโหลดข้อมูลทั้งหมดขึ้น Cloud</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="CloudSync.pullAll(false)">🔄 ดึงข้อมูลล่าสุด</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="disconnectCloudSyncFromUI()">ตัดการเชื่อมต่อ</button>
+              </div>
+              <div id="cloudShareBox" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:12px">
+                <div style="font-weight:700;font-size:12.8px;color:var(--primary);margin-bottom:6px">📱 แชร์ลิงก์ / QR Code เปิดใช้งานและแก้ไขบนโทรศัพท์ แท็บเล็ต และโน้ตบุ๊คทุกเครื่อง</div>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+                  <img id="cloudQrImg" alt="QR Code เปิดใช้งานบนมือถือและแท็บเล็ต" style="width:110px;height:110px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:4px" />
+                  <div style="flex:1;min-width:190px">
+                    <input id="cloudShareLinkInput" readonly style="width:100%;font-size:12px;margin-bottom:6px;background:#fff" />
+                    <button type="button" class="btn btn-info btn-sm" onclick="copyCloudShareLink()">📋 คัดลอกลิงก์ส่งให้ครู/เจ้าหน้าที่ (เชื่อมอัตโนมัติ)</button>
+                    <div style="font-size:11.5px;color:var(--muted);margin-top:5px">สแกน QR Code หรือเปิดลิงก์นี้บนมือถือ/แท็บเล็ต แล้วเข้าสู่ระบบด้วยรหัสตั้งต้น <strong>1234</strong> เพื่อแก้ไขข้อมูลได้ทันทีจากทุกที่</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding-top:8px;border-top:1px dashed var(--border)">
                 <button class="btn btn-accent btn-sm" onclick="seedSampleFromUI()">✨ เติมข้อมูลตัวอย่าง</button>
-                <button class="btn btn-outline btn-sm" onclick="syncFromGoogleSheets()">🔄 ซิงค์ Google Sheets</button>
+                <button class="btn btn-outline btn-sm" onclick="syncFromGoogleSheets()">🔄 ซิงค์ฐานข้อมูล</button>
                 <button class="btn btn-info btn-sm" onclick="exportBackupJSON()">💾 สำรอง JSON</button>
               </div>
               <div class="form-group">
@@ -3803,11 +3962,15 @@ table.sig-align-table td.sig-date-col {
           <label>ตำแหน่ง / บทบาท (ไม่บังคับ)</label>
           <input id="loginUserRole" placeholder="เช่น ผู้ช่วยนักพัฒนาการกีฬา / ครูผู้ฝึกสอน" />
         </div>
-        <div class="form-group" id="loginPinGroup" style="margin-bottom:14px">
+        <div class="form-group" id="loginPinGroup" style="margin-bottom:10px">
           <label>รหัสผ่านสิทธิ์แก้ไขข้อมูล (PIN)</label>
-          <input type="password" id="loginUserPin" placeholder="กรอกรหัสผ่าน (รหัสตั้งต้น: 1234)" autocomplete="off" style="font-size:15px;padding:9px 11px;letter-spacing:2px" />
+          <input type="password" inputmode="numeric" id="loginUserPin" placeholder="กรอกรหัสผ่าน (รหัสตั้งต้น: 1234)" autocomplete="off" style="font-size:16px;padding:10px 12px;letter-spacing:2px" />
           <small style="color:var(--muted);font-size:11.5px">💡 รหัสผ่านตั้งต้นคือ <strong>1234</strong> — เปลี่ยนรหัสผ่านใหม่ได้ในเมนู "ตั้งค่าหลังบ้าน"</small>
         </div>
+        <label id="loginRememberWrap" style="display:flex;align-items:center;gap:8px;font-size:12.8px;color:var(--text-secondary);margin-bottom:14px;cursor:pointer">
+          <input type="checkbox" id="loginRememberDevice" checked style="width:18px;height:18px" />
+          <span>จำการเข้าสู่ระบบบนอุปกรณ์นี้ (มือถือ / แท็บเล็ต / โน้ตบุ๊ค เปิดมาแก้ไขได้ทันที)</span>
+        </label>
         <div style="display:flex;justify-content:flex-end;gap:8px">
           <button type="button" class="btn btn-outline" onclick="closeEditorLoginModal()">ยกเลิก</button>
           <button type="submit" class="btn btn-accent" id="editorLoginSubmitBtn">✅ ยืนยันเข้าสู่ระบบแก้ไขข้อมูล</button>
@@ -3876,6 +4039,15 @@ table.sig-align-table td.sig-date-col {
       </div>
     </div>
   </div>
+
+  <!-- ================= MOBILE / TABLET BOTTOM QUICK BAR (<= 768px) ================= -->
+  <nav class="mobile-bottom-nav no-print" id="mobileBottomNav" aria-label="แถบเมนูด่วนมือถือและแท็บเล็ต">
+    <button type="button" class="mbn-btn" data-mbtab="overview" onclick="switchTab('overview')"><span>📊</span><small>ภาพรวม</small></button>
+    <button type="button" class="mbn-btn" data-mbtab="athletes" onclick="switchTab('athletes')"><span>👥</span><small>ทะเบียน</small></button>
+    <button type="button" class="mbn-btn" data-mbtab="fitness" onclick="switchTab('fitness')"><span>🏃</span><small>ทดสอบ</small></button>
+    <button type="button" class="mbn-btn" data-mbtab="reports" onclick="switchTab('reports')"><span>📋</span><small>รายงาน</small></button>
+    <button type="button" class="mbn-btn mbn-auth" id="mobileNavAuthBtn" onclick="onMobileAuthNavClick()"><span id="mobileNavAuthIcon">🔐</span><small id="mobileNavAuthLabel">เข้าสู่ระบบ</small></button>
+  </nav>
 
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer"></div>
@@ -6890,6 +7062,365 @@ function sendCustomReportToSaraban() {
   <script>
 /**
  * =====================================================================
+ * Multi-Device Real-Time Cloud Sync Engine (js/cloud-sync.js)
+ * ซิงค์ฐานข้อมูลข้ามทุกอุปกรณ์ (โน้ตบุ๊ค / โทรศัพท์ / แท็บเล็ต) แบบเรียลไทม์
+ * รองรับ:
+ *   1) Google Sheets Apps Script Web App API (ฟรี ไม่จำกัด — gas/Code.gs)
+ *   2) Firebase Realtime Database REST URL (*.firebaseio.com / *.firebasedatabase.app)
+ *   3) ลิงก์แชร์เชื่อมต่ออัตโนมัติ (?sync=...) + QR Code + คิวออฟไลน์เมื่อเน็ตหลุด
+ * =====================================================================
+ */
+
+const CloudSync = (() => {
+  const URL_STORAGE_KEY = 'skp_cloud_sync_url_v1';
+  const QUEUE_STORAGE_KEY = 'skp_cloud_sync_queue_v1';
+  const LAST_SYNC_KEY = 'skp_cloud_last_sync_v1';
+  const DEFAULT_CLOUD_URL = ''; // ใส่ลิงก์ Web App API หรือ Firebase URL เพื่อเชื่อมต่อทุกเครื่องเป็นค่าตั้งต้นได้ทันที
+
+  let pollTimer = null;
+  let isSyncing = false;
+
+  function detectProvider(url) {
+    const u = String(url || '').trim();
+    if (!u) return 'none';
+    if (u.includes('script.google.com') || u.includes('script.googleusercontent.com')) return 'gas';
+    if (u.includes('firebaseio.com') || u.includes('firebasedatabase.app')) return 'firebase';
+    return 'custom';
+  }
+
+  function getUrl() {
+    const saved = (localStorage.getItem(URL_STORAGE_KEY) || '').trim();
+    return saved || DEFAULT_CLOUD_URL;
+  }
+
+  function setUrl(url) {
+    const clean = String(url || '').trim();
+    if (!clean) {
+      localStorage.removeItem(URL_STORAGE_KEY);
+    } else {
+      localStorage.setItem(URL_STORAGE_KEY, clean);
+    }
+    updateCloudUI();
+  }
+
+  function isConfigured() {
+    return Boolean(getUrl());
+  }
+
+  function getQueue() {
+    try {
+      const raw = localStorage.getItem(QUEUE_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveQueue(q) {
+    try {
+      localStorage.setItem(QUEUE_STORAGE_KEY, JSON.stringify(q || []));
+    } catch (e) {
+      console.warn('CloudSync queue save error:', e);
+    }
+  }
+
+  function enqueueOp(op) {
+    const q = getQueue();
+    q.push({ ...op, queuedAt: Date.now() });
+    saveQueue(q);
+  }
+
+  /** ตรวจสอบพารามิเตอร์ ?sync=... ใน URL เพื่อเชื่อมต่อฐานข้อมูลกลางอัตโนมัติเมื่อเปิดจากลิงก์แชร์/QR */
+  function checkUrlParamAutoConnect() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const syncParam = params.get('sync');
+      if (syncParam && /^https?:\/\//i.test(syncParam.trim())) {
+        setUrl(syncParam.trim());
+        // ลบ ?sync= ออกจากแถบที่อยู่เพื่อความสะอาด
+        const cleanUrl = window.location.origin + window.location.pathname;
+        window.history.replaceState({}, document.title, cleanUrl);
+        if (typeof showToast === 'function') {
+          showToast('☁️ เชื่อมต่อฐานข้อมูลกลางทุกอุปกรณ์อัตโนมัติแล้ว กำลังดึงข้อมูลล่าสุด...', 'success');
+        }
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function getShareableLink() {
+    const u = getUrl();
+    const base = window.location.origin + window.location.pathname;
+    if (!u) return base;
+    return `${base}?sync=${encodeURIComponent(u)}`;
+  }
+
+  /** สร้าง Firebase endpoint ที่ถูกต้อง (.json) */
+  function firebaseEndpoint(baseUrl) {
+    const trimmed = baseUrl.replace(/\/+$/, '');
+    if (trimmed.endsWith('.json')) return trimmed;
+    return `${trimmed}/skp_sports_db_v4.json`;
+  }
+
+  /** ส่งคำสั่งเขียนขึ้น Cloud */
+  async function sendPayload(payload) {
+    const url = getUrl();
+    if (!url) return false;
+    const provider = detectProvider(url);
+
+    if (provider === 'firebase') {
+      const res = await fetch(firebaseEndpoint(url), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...db, _updatedAt: Date.now() })
+      });
+      if (!res.ok) throw new Error(`Firebase HTTP ${res.status}`);
+      return true;
+    }
+
+    // Google Apps Script Web App API (ใช้ text/plain เพื่อหลีกเลี่ยง CORS preflight บนมือถือ/เบราว์เซอร์ทุกชนิด)
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error(`Cloud API HTTP ${res.status}`);
+    const text = await res.text();
+    try {
+      const json = JSON.parse(text);
+      if (json && json.status === 'error') throw new Error(json.message || 'Cloud error');
+    } catch (parseErr) {
+      if (parseErr.message && parseErr.message !== 'Unexpected token') {
+        // กรณีตอบกลับไม่ใช่ JSON เช่น redirect page ให้เช็กว่า status 200
+      }
+    }
+    return true;
+  }
+
+  /** ดึงข้อมูลทั้งหมดจาก Cloud มาอัปเดตหน้าจอ */
+  async function pullAll(silent = false) {
+    const url = getUrl();
+    if (!url || isSyncing) return false;
+    if (!navigator.onLine) {
+      if (typeof setSyncStatus === 'function') setSyncStatus('📴 ออฟไลน์ (บันทึกในเครื่องรอซิงค์)', true);
+      return false;
+    }
+
+    isSyncing = true;
+    if (!silent && typeof setSyncStatus === 'function') {
+      setSyncStatus('⏳ กำลังซิงค์ข้อมูลจาก Cloud...', true);
+    }
+
+    try {
+      // ส่งคิวออฟไลน์ที่ค้างไว้ก่อนดึงข้อมูลล่าสุด
+      await flushQueue();
+
+      const provider = detectProvider(url);
+      let remoteData = null;
+
+      if (provider === 'firebase') {
+        const res = await fetch(firebaseEndpoint(url), { cache: 'no-store' });
+        if (!res.ok) throw new Error(`Firebase HTTP ${res.status}`);
+        remoteData = await res.json();
+      } else {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}action=getAll&_t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`Cloud API HTTP ${res.status}`);
+        const json = await res.json();
+        remoteData = json && json.data ? json.data : json;
+      }
+
+      if (remoteData && typeof remoteData === 'object') {
+        const keys = ['ATHLETES', 'STAFF', 'FITNESS', 'FITDAYS', 'PSYCHOLOGY', 'INJURIES', 'GYM_PM', 'NUTRITION', 'ACTIVITY_PHOTOS', 'OFFICIAL_DOCS', 'MONTHLY_REPORTS', 'COMPETITIONS'];
+        const remoteTotal = keys.reduce((s, k) => s + (Array.isArray(remoteData[k]) ? remoteData[k].length : 0), 0);
+        const localTotal = keys.reduce((s, k) => s + (Array.isArray(db[k]) ? db[k].length : 0), 0);
+
+        // หาก Cloud ยังว่างเปล่า แต่ในเครื่องมีข้อมูลจริง (เช่น 403 นักเรียน) ให้ถาม/อัปโหลดขึ้น Cloud แทนที่จะทับให้ว่าง
+        if (remoteTotal === 0 && localTotal > 0) {
+          if (typeof setSyncStatus === 'function') setSyncStatus('☁️ Cloud ยังว่าง — กด "อัปโหลดข้อมูลทั้งหมดขึ้น Cloud"', true);
+          isSyncing = false;
+          updateCloudUI();
+          return false;
+        }
+
+        keys.forEach(k => {
+          if (Array.isArray(remoteData[k])) db[k] = remoteData[k];
+        });
+        if (typeof migrateLegacyRecords === 'function') migrateLegacyRecords();
+        if (typeof saveLocal === 'function') saveLocal();
+        if (typeof renderAll === 'function') renderAll();
+        localStorage.setItem(LAST_SYNC_KEY, new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+        if (typeof setSyncStatus === 'function') {
+          setSyncStatus(`☁️ ซิงค์ทุกอุปกรณ์แล้ว (${localStorage.getItem(LAST_SYNC_KEY)})`);
+        }
+        if (!silent && typeof showToast === 'function') {
+          showToast('☁️ ซิงค์ข้อมูลล่าสุดจากฐานข้อมูลกลางทุกอุปกรณ์เรียบร้อยแล้ว', 'success');
+        }
+        updateCloudUI();
+        return true;
+      }
+      return false;
+    } catch (err) {
+      if (!silent && typeof showToast === 'function') {
+        showToast('ซิงค์ Cloud ไม่สำเร็จ: ' + err.message, 'warn');
+      }
+      if (typeof setSyncStatus === 'function') {
+        setSyncStatus('⚠️ ซิงค์ Cloud ขัดข้อง (เก็บในเครื่องแล้ว)', true);
+      }
+      return false;
+    } finally {
+      isSyncing = false;
+    }
+  }
+
+  /** ส่งรายการแก้ไขไปยัง Cloud (พร้อมคิวออฟไลน์อัตโนมัติ) */
+  async function pushOp(op) {
+    if (!isConfigured()) return false;
+    if (!navigator.onLine) {
+      enqueueOp(op);
+      if (typeof setSyncStatus === 'function') setSyncStatus(`📴 บันทึกในเครื่อง (รอซิงค์ ${getQueue().length} รายการ)`, true);
+      return false;
+    }
+    try {
+      if (typeof setSyncStatus === 'function') setSyncStatus('⏳ กำลังซิงค์ขึ้น Cloud...', true);
+      await sendPayload(op);
+      localStorage.setItem(LAST_SYNC_KEY, new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+      if (typeof setSyncStatus === 'function') {
+        setSyncStatus(`☁️ ซิงค์ทุกอุปกรณ์แล้ว (${localStorage.getItem(LAST_SYNC_KEY)})`);
+      }
+      updateCloudUI();
+      return true;
+    } catch (err) {
+      enqueueOp(op);
+      if (typeof setSyncStatus === 'function') {
+        setSyncStatus(`⚠️ รอซิงค์ใหม่ (${getQueue().length} รายการ)`, true);
+      }
+      return false;
+    }
+  }
+
+  async function flushQueue() {
+    const q = getQueue();
+    if (!q.length || !isConfigured() || !navigator.onLine) return;
+    const remaining = [];
+    for (const op of q) {
+      try {
+        await sendPayload(op);
+      } catch {
+        remaining.push(op);
+      }
+    }
+    saveQueue(remaining);
+  }
+
+  async function pushFullDatabaseNow() {
+    if (!isConfigured()) {
+      if (typeof showToast === 'function') showToast('กรุณาวางลิงก์ Cloud Sync URL ก่อนอัปโหลด', 'warn');
+      return false;
+    }
+    try {
+      if (typeof setSyncStatus === 'function') setSyncStatus('⏳ กำลังอัปโหลดข้อมูลทั้งหมดขึ้น Cloud...', true);
+      await sendPayload({ action: 'restoreFullDatabase', db });
+      localStorage.setItem(LAST_SYNC_KEY, new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+      if (typeof setSyncStatus === 'function') {
+        setSyncStatus(`☁️ อัปโหลดขึ้น Cloud แล้ว (${localStorage.getItem(LAST_SYNC_KEY)})`);
+      }
+      if (typeof showToast === 'function') {
+        showToast('☁️ อัปโหลดข้อมูลทั้งหมด (รวมนักเรียน 403+ คน) ขึ้น Cloud สำเร็จ! ทุกอุปกรณ์เห็นข้อมูลตรงกันทันที', 'success');
+      }
+      updateCloudUI();
+      return true;
+    } catch (err) {
+      if (typeof showToast === 'function') showToast('อัปโหลดขึ้น Cloud ไม่สำเร็จ: ' + err.message, 'error');
+      return false;
+    }
+  }
+
+  function isUserEditingNow() {
+    const active = document.activeElement;
+    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.isContentEditable)) {
+      return true;
+    }
+    if (document.querySelector('.modal.show')) return true;
+    return false;
+  }
+
+  function startAutoPoll() {
+    if (pollTimer) clearInterval(pollTimer);
+    if (!isConfigured()) return;
+    pollTimer = setInterval(() => {
+      if (document.visibilityState === 'visible' && navigator.onLine && !isUserEditingNow()) {
+        pullAll(true);
+      }
+    }, 20000);
+  }
+
+  function updateCloudUI() {
+    const url = getUrl();
+    const provider = detectProvider(url);
+    const inp = document.getElementById('cloudSyncUrlInput');
+    if (inp && document.activeElement !== inp) inp.value = url;
+
+    const badge = document.getElementById('cloudSyncStatusBadge');
+    if (badge) {
+      if (url) {
+        const provLabel = provider === 'firebase' ? 'Firebase Realtime DB' : 'Google Sheets Cloud API';
+        const last = localStorage.getItem(LAST_SYNC_KEY) || 'พร้อมใช้งาน';
+        badge.innerHTML = `<span class="badge badge-green">☁️ เชื่อมต่อ ${provLabel} แล้ว</span> <small style="color:var(--muted)">อัปเดตล่าสุด: ${last}</small>`;
+      } else {
+        badge.innerHTML = `<span class="badge badge-yellow">📱 โหมดเก็บข้อมูลในเครื่องนี้</span> <small style="color:var(--muted)">วางลิงก์ Cloud API ด้านล่างเพื่อซิงค์โน้ตบุ๊ค/มือถือ/แท็บเล็ตพร้อมกันทุกเครื่อง</small>`;
+      }
+    }
+
+    const shareBox = document.getElementById('cloudShareBox');
+    const shareInp = document.getElementById('cloudShareLinkInput');
+    const qrImg = document.getElementById('cloudQrImg');
+    const link = getShareableLink();
+    if (shareBox) shareBox.style.display = 'block';
+    if (shareInp) shareInp.value = link;
+    if (qrImg) {
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(link)}`;
+    }
+  }
+
+  function init() {
+    const autoConnected = checkUrlParamAutoConnect();
+    updateCloudUI();
+
+    window.addEventListener('online', () => {
+      if (isConfigured()) pullAll(true);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && isConfigured() && !isUserEditingNow()) {
+        pullAll(true);
+      }
+    });
+
+    if (isConfigured()) {
+      startAutoPoll();
+      pullAll(!autoConnected);
+    }
+  }
+
+  return {
+    getUrl,
+    setUrl,
+    isConfigured,
+    getShareableLink,
+    pullAll,
+    pushOp,
+    pushFullDatabaseNow,
+    startAutoPoll,
+    updateCloudUI,
+    init
+  };
+})();
+
+</script>
+  <script>
+/**
+ * =====================================================================
  * ระบบฐานข้อมูลและติดตามศักยภาพนักกีฬา + ระบบงานสารบรรณราชการ
  * งานพัฒนาการกีฬา โรงเรียนอบจ.สงขลาพิทยานุสรณ์
  * =====================================================================
@@ -7039,6 +7570,9 @@ function switchTab(tab, btnEl) {
     const matched = document.querySelector(`.nav-item[data-tab="${tab}"]`);
     if (matched) matched.classList.add('active');
   }
+  document.querySelectorAll('#mobileBottomNav .mbn-btn[data-mbtab]').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-mbtab') === tab);
+  });
 
   if (tab === 'memo') {
     renderSarabanPhotoPicker();
@@ -7091,7 +7625,16 @@ function getEditorDisplayLabel() {
 }
 
 function isEditorUnlocked() {
-  return sessionStorage.getItem('skp_pin_unlocked') === '1';
+  return sessionStorage.getItem('skp_pin_unlocked') === '1' ||
+    localStorage.getItem('skp_pin_unlocked_persist') === '1';
+}
+
+function onMobileAuthNavClick() {
+  if (!isEditorUnlocked()) {
+    openEditorLoginModal();
+  } else {
+    toggleSidebar();
+  }
 }
 
 function updateEditorAuthUI() {
@@ -7108,6 +7651,9 @@ function updateEditorAuthUI() {
   const sbLoginBtn = document.getElementById('sidebarLoginBtn');
   const topBanner = document.getElementById('editorLoginBanner');
   const lockNotice = document.getElementById('adminLockedNotice');
+  const mbBtn = document.getElementById('mobileNavAuthBtn');
+  const mbIcon = document.getElementById('mobileNavAuthIcon');
+  const mbLbl = document.getElementById('mobileNavAuthLabel');
 
   if (btnLogin) btnLogin.style.display = unlocked ? 'none' : 'inline-flex';
   if (btnProf) {
@@ -7120,6 +7666,9 @@ function updateEditorAuthUI() {
   if (sbLoginBtn) sbLoginBtn.style.display = unlocked ? 'none' : 'block';
   if (topBanner) topBanner.style.display = unlocked ? 'none' : 'flex';
   if (lockNotice) lockNotice.style.display = unlocked ? 'none' : 'block';
+  if (mbBtn) mbBtn.classList.toggle('unlocked', unlocked);
+  if (mbIcon) mbIcon.textContent = unlocked ? '☰' : '🔐';
+  if (mbLbl) mbLbl.textContent = unlocked ? 'เมนูทั้งหมด' : 'เข้าสู่ระบบ';
 
   if (document.getElementById('settingsUserName')) document.getElementById('settingsUserName').value = profile.name;
   if (document.getElementById('settingsUserRole')) document.getElementById('settingsUserRole').value = profile.role;
@@ -7137,9 +7686,11 @@ function openEditorLoginModal(profileOnly = false) {
   if (document.getElementById('loginUserPin')) document.getElementById('loginUserPin').value = '';
 
   const pinGrp = document.getElementById('loginPinGroup');
+  const remWrap = document.getElementById('loginRememberWrap');
   const titleEl = document.getElementById('editorLoginTitle');
   const submitBtn = document.getElementById('editorLoginSubmitBtn');
   if (pinGrp) pinGrp.style.display = editorModalProfileOnly ? 'none' : 'flex';
+  if (remWrap) remWrap.style.display = editorModalProfileOnly ? 'none' : 'flex';
   if (titleEl) titleEl.textContent = editorModalProfileOnly ? '👤 เปลี่ยนชื่อผู้เข้าใช้ / ผู้แก้ไขข้อมูล' : '🔐 เข้าสู่ระบบผู้เข้าใช้เพื่อแก้ไขข้อมูล';
   if (submitBtn) submitBtn.textContent = editorModalProfileOnly ? '💾 บันทึกชื่อผู้เข้าใช้' : '✅ ยืนยันเข้าสู่ระบบแก้ไขข้อมูล';
 
@@ -7171,17 +7722,21 @@ function submitEditorLogin(e) {
       return;
     }
     sessionStorage.setItem('skp_pin_unlocked', '1');
+    const remember = document.getElementById('loginRememberDevice')?.checked ?? true;
+    if (remember) localStorage.setItem('skp_pin_unlocked_persist', '1');
+    else localStorage.removeItem('skp_pin_unlocked_persist');
   }
 
   saveEditorProfile(name, role);
   if (document.getElementById('repAuthor')) document.getElementById('repAuthor').value = name;
   if (document.getElementById('repAuthorRole')) document.getElementById('repAuthorRole').value = role;
   closeEditorLoginModal();
-  showToast(editorModalProfileOnly ? `เปลี่ยนชื่อผู้เข้าใช้เป็น "${name}" แล้ว` : `เข้าสู่ระบบสำเร็จ! ยินดีต้อนรับคุณ ${name} (เปิดสิทธิ์แก้ไขข้อมูลแล้ว)`, 'success');
+  showToast(editorModalProfileOnly ? `เปลี่ยนชื่อผู้เข้าใช้เป็น "${name}" แล้ว` : `เข้าสู่ระบบสำเร็จ! ยินดีต้อนรับคุณ ${name} (แก้ไขได้ทุกหน้าบนอุปกรณ์นี้แล้ว)`, 'success');
 }
 
 function logoutEditorMode() {
   sessionStorage.removeItem('skp_pin_unlocked');
+  localStorage.removeItem('skp_pin_unlocked_persist');
   updateEditorAuthUI();
   showToast('ล็อกระบบเป็นโหมดดูอย่างเดียวแล้ว', 'warn');
 }
@@ -7557,6 +8112,8 @@ function persistRecord(moduleKey, rec, allowPublic = false) {
       .withSuccessHandler(() => setSyncStatus('● ซิงค์ Google Sheets แล้ว'))
       .withFailureHandler(err => setSyncStatus('⚠️ บันทึกในเครื่องแล้ว (Sheets: ' + err.message + ')', true))
       .saveRecord(moduleKey, rec);
+  } else if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured()) {
+    CloudSync.pushOp({ action: 'saveRecord', moduleKey, record: rec });
   }
 }
 
@@ -7579,6 +8136,8 @@ function updateItem(moduleKey, updatedObj) {
       .withSuccessHandler(() => setSyncStatus('● อัปเดต Google Sheets แล้ว'))
       .withFailureHandler(err => setSyncStatus('⚠️ แก้ไขในเครื่องแล้ว (Sheets: ' + err.message + ')', true))
       .updateRecord(moduleKey, db[moduleKey][idx]);
+  } else if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured()) {
+    CloudSync.pushOp({ action: 'updateRecord', moduleKey, record: db[moduleKey][idx] });
   }
 }
 
@@ -7596,6 +8155,8 @@ function deleteItem(moduleKey, id) {
 
   if (isGoogleAppsScript) {
     google.script.run.deleteRecord(moduleKey, id);
+  } else if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured()) {
+    CloudSync.pushOp({ action: 'deleteRecord', moduleKey, id });
   }
 }
 
@@ -7763,6 +8324,8 @@ function confirmExcelImport() {
       .withSuccessHandler(() => setSyncStatus('● ซิงค์ข้อมูล Excel ขึ้น Google Sheets สำเร็จ'))
       .withFailureHandler(err => setSyncStatus('⚠️ บันทึกในเครื่องแล้ว (Sheets: ' + err.message + ')', true))
       .bulkSaveRecords(moduleKey, rows);
+  } else if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured()) {
+    CloudSync.pushOp({ action: 'bulkSaveRecords', moduleKey, records: rows });
   }
 }
 
@@ -8815,6 +9378,8 @@ function deleteCompetitionItem(id) {
   if (typeof renderCustomReport === 'function' && currentTab === 'reports') renderCustomReport();
   if (isGoogleAppsScript) {
     google.script.run.deleteRecord('COMPETITIONS', id);
+  } else if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured()) {
+    CloudSync.pushOp({ action: 'deleteRecord', moduleKey: 'COMPETITIONS', id });
   }
   showToast('ลบรายการแข่งขันเรียบร้อยแล้ว', 'warn');
 }
@@ -10021,6 +10586,8 @@ function importBackupJSON(e) {
           })
           .withFailureHandler(err => setSyncStatus('⚠️ กู้คืนในเครื่องแล้ว (Sheets: ' + err.message + ')', true))
           .restoreFullDatabase(db);
+      } else if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured()) {
+        CloudSync.pushFullDatabaseNow();
       }
     } catch (err) {
       showToast('ไม่สามารถนำเข้าไฟล์ได้: ' + err.message, 'error');
@@ -10084,9 +10651,49 @@ function applyCustomLogo(src) {
   });
 }
 
+function connectCloudSyncFromUI() {
+  const inp = document.getElementById('cloudSyncUrlInput');
+  const url = (inp?.value || '').trim();
+  if (!url || !/^https?:\/\//i.test(url)) {
+    showToast('กรุณาวางลิงก์ Cloud Sync URL ที่ขึ้นต้นด้วย https://', 'warn');
+    return;
+  }
+  CloudSync.setUrl(url);
+  CloudSync.startAutoPoll();
+  CloudSync.pullAll(false);
+}
+
+function disconnectCloudSyncFromUI() {
+  if (!confirm('ยกเลิกการเชื่อมต่อ Cloud Sync บนอุปกรณ์นี้ใช่หรือไม่? (ข้อมูลในเครื่องยังคงอยู่)')) return;
+  CloudSync.setUrl('');
+  setSyncStatus('● โหมดเว็บพร้อมใช้งาน (Local)');
+  showToast('ยกเลิกการเชื่อมต่อ Cloud Sync แล้ว', 'warn');
+}
+
+function copyCloudShareLink() {
+  const inp = document.getElementById('cloudShareLinkInput');
+  const text = inp ? inp.value : (typeof CloudSync !== 'undefined' ? CloudSync.getShareableLink() : window.location.href);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('คัดลอกลิงก์สำหรับมือถือ/แท็บเล็ต/โน้ตบุ๊คแล้ว — ส่งทาง LINE ได้เลย!', 'success');
+    }).catch(() => {
+      if (inp) { inp.select(); document.execCommand('copy'); }
+      showToast('คัดลอกลิงก์แล้ว!', 'success');
+    });
+  } else if (inp) {
+    inp.select();
+    document.execCommand('copy');
+    showToast('คัดลอกลิงก์แล้ว!', 'success');
+  }
+}
+
 function syncFromGoogleSheets() {
   if (!isGoogleAppsScript) {
-    showToast('ขณะนี้ทำงานในโหมดเว็บออฟไลน์ (บันทึกในเบราว์เซอร์อัตโนมัติ)', 'warn');
+    if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured()) {
+      CloudSync.pullAll(false);
+    } else {
+      showToast('ยังไม่ได้เชื่อมต่อลิงก์ Cloud Sync — วางลิงก์ Google Sheets Web App หรือ Firebase ในกล่องด้านบนเพื่อซิงค์ทุกอุปกรณ์ครับ', 'warn');
+    }
     return;
   }
   setSyncStatus('⏳ กำลังดึงข้อมูลจาก Google Sheets...', true);
@@ -10165,6 +10772,20 @@ window.addEventListener('DOMContentLoaded', () => {
 
   if (isGoogleAppsScript) {
     syncFromGoogleSheets();
+  } else if (typeof CloudSync !== 'undefined') {
+    const syncEl = document.getElementById('syncStatus');
+    if (syncEl) {
+      syncEl.style.cursor = 'pointer';
+      syncEl.title = 'คลิกเพื่อซิงค์ข้อมูลข้ามทุกอุปกรณ์ หรือตั้งค่า Cloud Sync';
+      syncEl.onclick = () => {
+        if (CloudSync.isConfigured()) CloudSync.pullAll(false);
+        else switchTab('admin');
+      };
+    }
+    CloudSync.init();
+    if (!CloudSync.isConfigured()) {
+      setSyncStatus('● พร้อมใช้งานทุกอุปกรณ์ (ตั้งค่าซิงค์ Cloud ↗)');
+    }
   } else {
     setSyncStatus('● โหมดเว็บพร้อมใช้งาน (Local)');
   }
