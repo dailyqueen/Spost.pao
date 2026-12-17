@@ -7380,7 +7380,17 @@ const CloudSync = (() => {
     if (shareBox) shareBox.style.display = 'block';
     if (shareInp) shareInp.value = link;
     if (qrImg) {
-      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(link)}`;
+      const encoded = encodeURIComponent(link);
+      qrImg.onerror = () => {
+        if (!qrImg.dataset.fb1) {
+          qrImg.dataset.fb1 = '1';
+          qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encoded}`;
+        } else {
+          qrImg.style.display = 'none';
+        }
+      };
+      qrImg.style.display = 'block';
+      qrImg.src = `https://quickchart.io/qr?size=160&margin=1&text=${encoded}`;
     }
   }
 
