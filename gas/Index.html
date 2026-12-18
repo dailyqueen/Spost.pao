@@ -7075,7 +7075,7 @@ const CloudSync = (() => {
   const URL_STORAGE_KEY = 'skp_cloud_sync_url_v1';
   const QUEUE_STORAGE_KEY = 'skp_cloud_sync_queue_v1';
   const LAST_SYNC_KEY = 'skp_cloud_last_sync_v1';
-  const DEFAULT_CLOUD_URL = ''; // ใส่ลิงก์ Web App API หรือ Firebase URL เพื่อเชื่อมต่อทุกเครื่องเป็นค่าตั้งต้นได้ทันที
+  const DEFAULT_CLOUD_URL = 'https://skp-sports-pao-default-rtdb.asia-southeast1.firebasedatabase.app'; // ฐานข้อมูลสาธารณะกลาง Firebase (Singapore) ซิงค์ทุกเครื่องอัตโนมัติ
 
   let pollTimer = null;
   let isSyncing = false;
@@ -7233,6 +7233,12 @@ const CloudSync = (() => {
 
       if (remoteData && typeof remoteData === 'object') {
         const keys = ['ATHLETES', 'STAFF', 'FITNESS', 'FITDAYS', 'PSYCHOLOGY', 'INJURIES', 'GYM_PM', 'NUTRITION', 'ACTIVITY_PHOTOS', 'OFFICIAL_DOCS', 'MONTHLY_REPORTS', 'COMPETITIONS'];
+        // Firebase ไม่เก็บอาร์เรย์ว่างหรือบางครั้งแปลงเป็น Object จึงแปลงให้เป็น Array เสมอ
+        keys.forEach(k => {
+          if (remoteData[k] && !Array.isArray(remoteData[k]) && typeof remoteData[k] === 'object') {
+            remoteData[k] = Object.values(remoteData[k]).filter(Boolean);
+          }
+        });
         const remoteTotal = keys.reduce((s, k) => s + (Array.isArray(remoteData[k]) ? remoteData[k].length : 0), 0);
         const localTotal = keys.reduce((s, k) => s + (Array.isArray(db[k]) ? db[k].length : 0), 0);
 
@@ -7245,7 +7251,7 @@ const CloudSync = (() => {
         }
 
         keys.forEach(k => {
-          if (Array.isArray(remoteData[k])) db[k] = remoteData[k];
+          db[k] = Array.isArray(remoteData[k]) ? remoteData[k] : [];
         });
         if (typeof migrateLegacyRecords === 'function') migrateLegacyRecords();
         if (typeof saveLocal === 'function') saveLocal();
@@ -7353,7 +7359,7 @@ const CloudSync = (() => {
       if (document.visibilityState === 'visible' && navigator.onLine && !isUserEditingNow()) {
         pullAll(true);
       }
-    }, 20000);
+    }, 10000);
   }
 
   function updateCloudUI() {
